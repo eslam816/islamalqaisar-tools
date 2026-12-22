@@ -4,194 +4,80 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="موقع خدمات إسلام القيصر: أدوات وحاسبات عربية مجانية — حاسبة زكاة وميراث، خصم، حساب العمر، ضغط صور وتحويلها PDF، QR، تفقيط أرقام، وأدوات يومية ومتقدمة كتير في مكان واحد." />
-<link rel="icon" href="data:," />
-<title>خدمات إسلام القيصر — أدوات وحاسبات مجانية</title>
+<title>خدمات إسلام القيصر | منصة الأدوات الرقمية العربية</title>
+<meta name="description" content="منصة عربية متكاملة فيها أكثر من 150 أداة مجانية: أدوات PDF، تحويل وضغط الصور، سيرة ذاتية، حاسبة زكاة وميراث، QR وباركود، فيديو وصوت، Excel، نصوص وحاسبات — كلها تعمل على جهازك وبدون تسجيل." />
+<meta name="keywords" content="أدوات مجانية, أدوات PDF, ضغط صور, تحويل ملفات, حاسبة زكاة, حاسبة ميراث, سيرة ذاتية, QR, تفقيط, أدوات عربية" />
+<meta name="author" content="إسلام القيصر" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://islamalqaisar.live/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="خدمات إسلام القيصر" />
+<meta property="og:title" content="خدمات إسلام القيصر | منصة الأدوات الرقمية العربية" />
+<meta property="og:description" content="أكثر من 150 أداة عربية مجانية لتحويل الملفات وتحرير الصور وإنشاء المستندات ومعالجة PDF والفيديو — بدون تسجيل، وملفاتك لا تغادر جهازك." />
+<meta property="og:url" content="https://islamalqaisar.live/" />
+<meta property="og:locale" content="ar_EG" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="خدمات إسلام القيصر | منصة الأدوات الرقمية العربية" />
+<meta name="twitter:description" content="أكثر من 150 أداة عربية مجانية: PDF، صور، سيرة ذاتية، زكاة وميراث، QR، فيديو وصوت، Excel وحاسبات." />
+<meta name="theme-color" content="#07493d" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e5d'/%3E%3Cpath d='M12 44h40M15 44l-3-20 11 9 9-16 9 16 11-9-3 20z' fill='none' stroke='%23f0b254' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"خدمات إسلام القيصر","alternateName":"Islam Al Qaisar Tools","url":"https://islamalqaisar.live/","inLanguage":"ar","description":"منصة أدوات رقمية عربية مجانية: PDF وصور وسيرة ذاتية وحاسبات وأدوات ملفات تعمل على جهاز المستخدم.","publisher":{"@type":"Person","name":"إسلام القيصر","email":"islam@islamalqaisar.live"}}
+</script>
 <style>
 :root{
-  --bg:#eef3f1; --surface:#ffffff; --surface2:#e3ede9; --ink:#12211d; --muted:#55706a;
-  --line:#d3e0da; --brand:#0b6e5d; --brand-ink:#ffffff; --brand-dark:#084f43;
+  --bg:#f3f7f5; --surface:#ffffff; --surface2:#e8f0ec; --ink:#0e201b; --muted:#4f6a62;
+  --line:#d9e4de; --brand:#0b6e5d; --brand-ink:#ffffff; --brand-dark:#07493d; --brand-deep:#053a30;
   --accent:#e8a13a; --accent-ink:#3a2703; --danger:#b3372f; --ok:#0b6e5d;
-  --shadow:0 10px 30px rgba(8,60,50,.10); --radius:16px;
+  --shadow-sm:0 2px 10px rgba(7,60,48,.07); --shadow:0 14px 36px rgba(7,60,48,.13);
+  --radius:16px; --side-w:282px; --header-h:66px;
 }
 @media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0a1412; --surface:#122019; --surface2:#182a21; --ink:#e8f2ee; --muted:#9db8ae;
-    --line:#24443a; --brand:#12a184; --brand-ink:#04150f; --brand-dark:#0b6e5d;
-    --accent:#f0b254; --accent-ink:#2a1c02; --danger:#ff8a80; --ok:#2fd3ae;
-    --shadow:0 10px 30px rgba(0,0,0,.45);
-  }
+  :root{--bg:#0a1512;--surface:#111f1a;--surface2:#182a21;--ink:#e9f3ef;--muted:#9db8ae;
+    --line:#234034;--brand:#14a98a;--brand-ink:#04150f;--brand-dark:#0b6e5d;--brand-deep:#06362c;
+    --accent:#f0b254;--accent-ink:#2a1c02;--danger:#ff8a80;--ok:#2fd3ae;
+    --shadow-sm:0 2px 10px rgba(0,0,0,.35);--shadow:0 14px 36px rgba(0,0,0,.5)}
 }
+:root[data-theme="dark"]{--bg:#0a1512;--surface:#111f1a;--surface2:#182a21;--ink:#e9f3ef;--muted:#9db8ae;--line:#234034;--brand:#14a98a;--brand-ink:#04150f;--brand-dark:#0b6e5d;--brand-deep:#06362c;--accent:#f0b254;--accent-ink:#2a1c02;--danger:#ff8a80;--ok:#2fd3ae;--shadow-sm:0 2px 10px rgba(0,0,0,.35);--shadow:0 14px 36px rgba(0,0,0,.5)}
+:root[data-theme="light"]{--bg:#f3f7f5;--surface:#ffffff;--surface2:#e8f0ec;--ink:#0e201b;--muted:#4f6a62;--line:#d9e4de;--brand:#0b6e5d;--brand-ink:#ffffff;--brand-dark:#07493d;--brand-deep:#053a30;--accent:#e8a13a;--accent-ink:#3a2703;--danger:#b3372f;--ok:#0b6e5d;--shadow-sm:0 2px 10px rgba(7,60,48,.07);--shadow:0 14px 36px rgba(7,60,48,.13)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0; background:var(--bg); color:var(--ink);
-  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif; line-height:1.7;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 h1,h2,h3{font-family:"Cairo",sans-serif;line-height:1.35}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-.wrap{max-width:1140px;margin:0 auto;padding:0 16px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+svg{display:block}
+.mark{width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:linear-gradient(140deg,var(--brand),var(--brand-dark));display:grid;place-items:center;color:var(--accent);box-shadow:var(--shadow-sm)}
+.mark svg{width:27px;height:27px}
 
-/* top bar */
-.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.topbar-in{display:flex;align-items:center;gap:12px;padding:10px 16px;max-width:1140px;margin:0 auto}
-.mark{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:linear-gradient(140deg,var(--brand),var(--brand-dark));display:grid;place-items:center;color:#fff}
-.mark svg{width:26px;height:26px}
-.topbar nav{margin-inline-start:auto;display:flex;gap:8px}
-.topbar nav button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600}
-.topbar nav button:hover{border-color:var(--brand);color:var(--brand)}
-
-/* hero */
-.hero{background:linear-gradient(150deg,var(--brand-dark),var(--brand) 60%,#0e8a6f);color:#fff;overflow:hidden;position:relative}
-.hero::after{content:"";position:absolute;inset:auto -120px -190px auto;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.08)}
-.hero-in{position:relative;z-index:1;padding:44px 16px 38px;max-width:1140px;margin:0 auto}
-.hero h1{margin:0 0 8px;font-size:clamp(1.7rem,5.4vw,2.9rem);font-weight:900}
-.hero p{margin:0 0 22px;max-width:640px;color:#dff2ec;font-size:1.05rem}
-.searchbox{display:flex;gap:8px;max-width:640px;background:#fff;border-radius:14px;padding:6px;box-shadow:var(--shadow)}
-.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#12211d;padding:10px 12px;font-size:1.05rem;min-height:44px}
-.searchbox button{min-height:44px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:800;padding:0 22px}
-.hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 16px;font-weight:700}
-.stat b{font-family:"Cairo";font-size:1.15rem}
-.popular{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.popular span{color:#cdeadd;font-weight:600}
-.popular button{min-height:38px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;padding:4px 14px;font-weight:600}
-.popular button:hover{background:rgba(255,255,255,.16)}
-
-/* categories + cards */
-.cat-head{display:flex;align-items:center;gap:12px;margin:34px 0 14px}
-.cat-ico{width:46px;height:46px;border-radius:13px;background:var(--surface2);color:var(--brand);display:grid;place-items:center;flex:0 0 46px}
-.cat-ico svg{width:26px;height:26px}
-.cat-head h2{margin:0;font-size:1.45rem;font-weight:800}
-.cat-head p{margin:0;color:var(--muted);font-size:.95rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.card{text-align:start;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:6px;min-height:132px;transition:border-color .15s,transform .15s;width:100%}
-.card:hover{border-color:var(--brand);transform:translateY(-2px)}
-.card .t{font-family:"Cairo";font-weight:800;font-size:1.12rem;display:flex;align-items:center;gap:8px}
-.hot{font-size:.72rem;font-weight:800;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 9px;font-family:"IBM Plex Sans Arabic"}
-.card .d{color:var(--muted);font-size:.94rem;line-height:1.6}
-.card .go{margin-top:auto;color:var(--brand);font-weight:800;font-size:.92rem}
-.empty{display:none;text-align:center;padding:48px 16px;color:var(--muted)}
-.empty b{display:block;font-family:"Cairo";font-size:1.3rem;color:var(--ink);margin-bottom:6px}
-
-/* tool view */
-#toolView{display:none;padding:26px 0 10px}
-.back{min-height:44px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 18px;font-weight:800}
-.back:hover{border-color:var(--brand);color:var(--brand)}
-.tool-box{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:26px;margin-top:16px;box-shadow:var(--shadow)}
-.tool-box h2{margin:0 0 4px;font-size:1.7rem;font-weight:900}
-.tool-box .desc{color:var(--muted);margin:0 0 20px}
-.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.field{display:flex;flex-direction:column;gap:6px}
-.field.wide{grid-column:1/-1}
-.field label{font-weight:700;font-size:.96rem}
-.field input,.field select,.field textarea{
-  min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);
-  padding:10px 14px;outline:0;width:100%;
-}
-.field textarea{min-height:130px;resize:vertical;line-height:1.8}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand)}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.btn{min-height:50px;border-radius:12px;border:0;padding:10px 30px;font-weight:800;font-size:1.05rem;background:var(--brand);color:var(--brand-ink)}
-.btn:hover{background:var(--brand-dark)}
-.btn.ghost{background:var(--surface2);color:var(--ink)}
-.result{display:none;margin-top:22px;background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:20px}
-.result.show{display:block}
-.result .big{font-family:"Cairo";font-size:1.9rem;font-weight:900;color:var(--brand);line-height:1.4;word-break:break-word}
-.result table{width:100%;border-collapse:collapse;margin-top:8px}
-.result td{padding:7px 4px;border-bottom:1px dashed var(--line)}
-.result td:last-child{text-align:end;font-weight:800;white-space:nowrap}
-.result td:first-child{color:var(--muted)}
-.result .note{color:var(--muted);font-size:.92rem;margin-top:10px}
-.result .out-text{white-space:pre-wrap;word-break:break-word;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;line-height:1.9}
-.err{display:none;margin-top:18px;background:color-mix(in srgb,var(--danger) 10%,var(--surface));border:1.5px solid var(--danger);color:var(--danger);border-radius:12px;padding:14px 18px;font-weight:700}
-.err.show{display:block}
-#qrOut{display:grid;place-items:center;padding:10px}
-#qrOut img,#qrOut canvas{background:#fff;padding:12px;border-radius:12px;max-width:100%}
-.timer-face{font-family:"Cairo";font-size:clamp(3rem,12vw,4.6rem);font-weight:900;text-align:center;color:var(--brand);direction:ltr;line-height:1.2}
-.related{margin-top:30px}
-.related h3{font-size:1.25rem;margin:0 0 12px}
-
-footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 34px;color:var(--muted);text-align:center;font-size:.95rem}
-@media (max-width:560px){
-  .topbar-in{gap:8px;padding:8px 10px}
-  .mark{width:36px;height:36px;flex-basis:36px}
-  .topbar nav{gap:4px}
-  .topbar nav button{min-height:38px;padding:4px 9px;font-size:.85rem;white-space:nowrap}
-  .grid{grid-template-columns:1fr 1fr;gap:10px}
-  .card{padding:14px;min-height:124px}
-  .card .t{font-size:1rem}
-  .card .d{font-size:.86rem}
-  .tool-box{padding:20px 16px}
-  .topbar nav button{padding:6px 10px;font-size:.9rem}
-}
-@media (max-width:380px){ .grid{grid-template-columns:1fr} }
-
-:root[data-theme="dark"]{--bg:#0a1412;--surface:#122019;--surface2:#182a21;--ink:#e8f2ee;--muted:#9db8ae;--line:#24443a;--brand:#12a184;--brand-ink:#04150f;--brand-dark:#0b6e5d;--accent:#f0b254;--accent-ink:#2a1c02;--danger:#ff8a80;--ok:#2fd3ae;--shadow:0 10px 30px rgba(0,0,0,.45)}
-:root[data-theme="light"]{--bg:#eef3f1;--surface:#ffffff;--surface2:#e3ede9;--ink:#12211d;--muted:#55706a;--line:#d3e0da;--brand:#0b6e5d;--brand-ink:#ffffff;--brand-dark:#084f43;--accent:#e8a13a;--accent-ink:#3a2703;--danger:#b3372f;--ok:#0b6e5d;--shadow:0 10px 30px rgba(8,60,50,.10)}
-.fresh{font-size:.72rem;font-weight:800;background:var(--brand);color:var(--brand-ink);border-radius:999px;padding:1px 9px;font-family:"IBM Plex Sans Arabic"}
-.card{position:relative}
-.fav{position:absolute;top:10px;inset-inline-end:12px;font-size:1.25rem;line-height:1;color:var(--muted);padding:6px;z-index:2}
-.fav.on{color:var(--accent)}
-.card .t{padding-inline-end:30px}
-#recentRow{display:none;margin-top:18px}
-#recentRow h3{margin:0 0 10px;font-size:1.1rem}
-.recent-chips{display:flex;flex-wrap:wrap;gap:8px}
-.recent-chips button{min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);padding:4px 16px;font-weight:700}
-.recent-chips button:hover{border-color:var(--brand);color:var(--brand)}
-.tool-box.dragover{outline:3px dashed var(--brand);outline-offset:-8px}
-.drop-hint{color:var(--muted);font-size:.9rem;margin-top:14px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
-@media (max-width:560px){
-  .topbar-in{flex-wrap:wrap;row-gap:6px}
-  .topbar nav{flex-wrap:wrap;justify-content:flex-end;min-width:0}
-}
-.card .t{flex-wrap:wrap}
-.grid>*{min-width:0}
-.card{min-width:0;overflow-wrap:break-word}
-.fields{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
-
-/* ---------- sidebar layout ---------- */
-:root{--side-w:272px}
-#menuBtn{display:none;width:42px;height:42px;flex:0 0 42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);align-items:center;justify-content:center;color:var(--ink)}
-#menuBtn svg{width:22px;height:22px}
-#menuBtn:hover{border-color:var(--brand);color:var(--brand)}
-.sidebar{position:fixed;top:0;bottom:0;inset-inline-start:0;width:var(--side-w);z-index:60;background:var(--surface);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.32,.72,.24,1)}
+/* ---------- sidebar ---------- */
+.sidebar{position:fixed;top:0;bottom:0;inset-inline-start:0;width:var(--side-w);z-index:70;background:var(--surface);border-inline-end:1px solid var(--line);display:flex;flex-direction:column}
 .side-head{display:flex;align-items:center;gap:12px;padding:16px 18px 14px;border-bottom:1px solid var(--line)}
-.side-head .mark{width:40px;height:40px;flex-basis:40px}
-.side-title{font-family:"Cairo",sans-serif;font-weight:800;font-size:1.05rem;line-height:1.3}
-.side-count{color:var(--muted);font-size:.85rem}
-#sideClose{display:none;margin-inline-start:auto;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:1.05rem;line-height:1}
+.side-title{font-family:"Cairo",sans-serif;font-weight:900;font-size:1.02rem;line-height:1.3}
+.side-count{color:var(--muted);font-size:.84rem}
+#sideClose{display:none;margin-inline-start:auto;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:1rem;line-height:1}
 #sideClose:hover{border-color:var(--brand);color:var(--brand)}
 .side-nav{flex:1;overflow-y:auto;padding:12px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .side-nav::-webkit-scrollbar{width:6px}
 .side-nav::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.side-sec{font-size:.8rem;font-weight:700;color:var(--muted);padding:14px 12px 6px}
 .side-item{display:flex;align-items:center;gap:11px;width:100%;min-height:46px;padding:8px 12px;margin-bottom:2px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-weight:600;text-align:start;position:relative;transition:background .18s,color .18s}
-.side-item svg{width:21px;height:21px;flex:0 0 21px;color:var(--muted);transition:color .18s}
+.side-item>svg{width:21px;height:21px;flex:0 0 21px;color:var(--muted);transition:color .18s}
 .side-item .nm{flex:1;min-width:0;line-height:1.4}
 .side-item .ct{font-size:.78rem;font-weight:700;color:var(--muted);background:var(--surface2);border-radius:999px;padding:1px 9px}
 .side-item:hover{background:var(--surface2)}
-.side-item:hover svg{color:var(--brand)}
+.side-item:hover>svg{color:var(--brand)}
 .side-item.on{background:color-mix(in srgb,var(--brand) 13%,var(--surface));color:var(--brand);font-weight:800}
-.side-item.on svg{color:var(--brand)}
+.side-item.on>svg{color:var(--brand)}
 .side-item.on .ct{background:color-mix(in srgb,var(--brand) 18%,var(--surface));color:var(--brand)}
 .side-item.on::before{content:"";position:absolute;inset-inline-start:-12px;top:9px;bottom:9px;width:4px;border-radius:99px;background:var(--brand)}
-.side-foot{padding:14px 18px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;display:flex;gap:8px;align-items:center}
-.side-foot .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:0 0 8px}
 .side-item .chev{width:16px;height:16px;flex:0 0 16px;color:var(--muted);transition:transform .22s}
 .side-item.open .chev{transform:rotate(180deg)}
 .side-tools{margin:2px 0 10px;padding-inline-start:32px}
@@ -200,44 +86,284 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 34px;colo
 .side-tool.on{background:color-mix(in srgb,var(--brand) 13%,var(--surface));color:var(--brand);font-weight:800}
 .side-tool .favstar{color:var(--accent);font-size:.85rem}
 .side-viewall{color:var(--brand);font-weight:800}
-@media (prefers-reduced-motion:reduce){.side-item .chev{transition:none}}
+.side-foot{padding:13px 18px;border-top:1px solid var(--line);color:var(--muted);font-size:.87rem;display:flex;gap:8px;align-items:center}
+.side-foot .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:0 0 8px}
+#sideOverlay{position:fixed;inset:0;z-index:65;background:rgba(5,30,24,.52);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s}
 
-/* welcome (quiet home screen) */
-#welcome{padding:34px 0 8px}
-#welcome h2{margin:0 0 6px;font-size:clamp(1.4rem,4vw,1.9rem);font-weight:900}
-#welcome p{margin:0 0 20px;color:var(--muted);max-width:620px}
-#welcomeBtn{display:none;margin-bottom:22px}
-.welcome-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.wcat{display:flex;align-items:center;gap:12px;text-align:start;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:14px 16px;width:100%;transition:border-color .15s}
-.wcat:hover{border-color:var(--brand)}
-.wcat .cat-ico{width:44px;height:44px;flex-basis:44px}
-.wcat-tx{display:flex;flex-direction:column;line-height:1.45;min-width:0}
-.wcat-tx b{font-family:"Cairo",sans-serif;font-weight:800;font-size:1.02rem}
+/* ---------- header ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:14px;min-height:var(--header-h);padding:8px 20px;max-width:1180px;margin:0 auto}
+#menuBtn{display:none;width:42px;height:42px;flex:0 0 42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);align-items:center;justify-content:center;color:var(--ink)}
+#menuBtn svg{width:22px;height:22px}
+#menuBtn:hover{border-color:var(--brand);color:var(--brand)}
+.brand{display:flex;align-items:center;gap:11px;background:none;border:0;padding:0;text-align:start;color:var(--ink)}
+.brand-tx{display:flex;flex-direction:column;line-height:1.25}
+.brand-tx b{font-family:"Cairo",sans-serif;font-weight:900;font-size:1.06rem}
+.brand-tx small{color:var(--muted);font-size:.78rem;font-weight:600}
+.topnav{display:flex;gap:4px;margin-inline-start:auto;align-items:center}
+.topnav button{min-height:42px;padding:6px 13px;border-radius:999px;border:1px solid transparent;background:transparent;font-weight:700;color:var(--ink);white-space:nowrap;transition:background .15s,color .15s}
+.topnav button:hover{background:var(--surface2);color:var(--brand)}
+.topnav button.on{background:color-mix(in srgb,var(--brand) 13%,var(--surface));color:var(--brand)}
+.icon-btn{width:42px;height:42px;flex:0 0 42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink);font-weight:800;font-size:.88rem}
+.icon-btn svg{width:20px;height:20px}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand)}
+#langBtn{width:auto;flex-basis:auto;padding:0 13px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:24px;margin-top:20px;
+  background:linear-gradient(140deg,var(--brand-deep) 0%,var(--brand-dark) 48%,var(--brand) 115%)}
+.hero::before{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.13) 1.2px,transparent 1.3px);background-size:26px 26px;
+  mask-image:linear-gradient(115deg,transparent 30%,#000 95%);-webkit-mask-image:linear-gradient(115deg,transparent 30%,#000 95%)}
+.hero::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;inset-inline-end:-190px;top:-290px;border:70px solid rgba(255,255,255,.06)}
+.hero-in{position:relative;z-index:1;padding:46px 40px 40px;max-width:820px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 14px;font-size:.86rem;font-weight:700;margin-bottom:16px}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hero h1{margin:0 0 10px;font-size:clamp(1.85rem,5vw,3rem);font-weight:900}
+.hero h1 .hl{color:var(--accent)}
+.hero p{margin:0 0 24px;max-width:640px;color:#dcf0e8;font-size:1.06rem}
+.search-wrap{position:relative;max-width:660px}
+.searchbox{display:flex;gap:8px;background:#fff;border-radius:16px;padding:6px;box-shadow:0 18px 40px rgba(3,40,32,.35)}
+.searchbox .s-ico{align-self:center;margin-inline-start:10px;color:#5b7a70;flex:0 0 auto}
+.searchbox .s-ico svg{width:22px;height:22px}
+.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#10211c;padding:10px 4px;font-size:1.05rem;min-height:48px}
+.searchbox input::placeholder{color:#7d968d}
+.searchbox>button{min-height:48px;border:0;border-radius:11px;background:var(--accent);color:var(--accent-ink);font-weight:800;padding:0 26px;font-size:1.02rem;transition:filter .15s}
+.searchbox>button:hover{filter:brightness(1.06)}
+.search-kbd{position:absolute;inset-inline-end:118px;top:50%;transform:translateY(-50%);color:#8aa79c;font-size:.78rem;border:1px solid #d7e4de;border-radius:6px;padding:1px 7px;background:#f4f8f6;pointer-events:none}
+.suggest{position:absolute;top:calc(100% + 8px);inset-inline:0;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:none;z-index:30;max-height:420px;overflow-y:auto}
+.suggest.show{display:block}
+.suggest .sg-cat{font-size:.8rem;font-weight:800;color:var(--muted);padding:12px 16px 4px}
+.suggest button{display:flex;align-items:center;gap:11px;width:100%;text-align:start;background:none;border:0;padding:10px 16px;min-height:52px}
+.suggest button:hover,.suggest button.active{background:var(--surface2)}
+.suggest .sg-ico{width:36px;height:36px;flex:0 0 36px;border-radius:10px;display:grid;place-items:center}
+.suggest .sg-ico svg{width:20px;height:20px}
+.suggest .sg-tx{display:flex;flex-direction:column;line-height:1.4;min-width:0}
+.suggest .sg-tx b{font-family:"Cairo",sans-serif;font-weight:800;font-size:.98rem}
+.suggest .sg-tx small{color:var(--muted);font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.suggest .sg-none{padding:18px 16px;color:var(--muted);font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.cta{min-height:50px;border-radius:13px;padding:10px 24px;font-weight:800;font-size:1rem;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;transition:background .15s}
+.cta:hover{background:rgba(255,255,255,.14)}
+.cta.primary{background:#fff;color:var(--brand-dark);border-color:#fff}
+.cta.primary:hover{background:#eaf5f0}
+.popular{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.popular span{color:#cdeadd;font-weight:600;font-size:.94rem}
+.popular button{min-height:38px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.06);color:#fff;padding:4px 15px;font-weight:600;transition:background .15s}
+.popular button:hover{background:rgba(255,255,255,.18)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:0;margin-top:28px;border-top:1px solid rgba(255,255,255,.22);padding-top:20px}
+.hstat{padding-inline-end:26px;margin-inline-end:26px;border-inline-end:1px solid rgba(255,255,255,.22)}
+.hstat:last-child{border-inline-end:0}
+.hstat b{font-family:"Cairo",sans-serif;font-size:1.5rem;font-weight:900;display:block;line-height:1.2}
+.hstat span{color:#cdeadd;font-size:.88rem;font-weight:600}
+
+/* ---------- sections & cards ---------- */
+section.block{margin-top:40px;scroll-margin-top:calc(var(--header-h) + 14px)}
+.sec-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:16px}
+.sec-head .tx{flex:1;min-width:0}
+.sec-head h2{margin:0;font-size:1.5rem;font-weight:900}
+.sec-head p{margin:2px 0 0;color:var(--muted);font-size:.96rem}
+.view-all{min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);padding:6px 18px;font-weight:800;color:var(--brand);white-space:nowrap;transition:border-color .15s}
+.view-all:hover{border-color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:14px}
+.grid>*{min-width:0}
+.card{position:relative;text-align:start;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px;min-height:158px;width:100%;min-width:0;overflow-wrap:break-word;transition:border-color .18s,transform .18s,box-shadow .18s}
+.card:hover{border-color:color-mix(in srgb,var(--cc,var(--brand)) 55%,var(--line));transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.card-top{display:flex;align-items:flex-start;gap:10px}
+.card-ico{width:46px;height:46px;flex:0 0 46px;border-radius:13px;display:grid;place-items:center;color:var(--cc,var(--brand));background:color-mix(in srgb,var(--cc,var(--brand)) 13%,var(--surface))}
+.card-ico svg{width:25px;height:25px}
+.card-badges{display:flex;flex-wrap:wrap;gap:5px;margin-inline-start:auto;padding-inline-end:26px;justify-content:flex-end}
+.badge{font-size:.72rem;font-weight:800;border-radius:999px;padding:2px 10px;line-height:1.5}
+.badge.free,.badge.catb{background:color-mix(in srgb,var(--brand) 13%,var(--surface));color:var(--brand)}
+.badge.hot{background:var(--accent);color:var(--accent-ink)}
+.badge.fresh{background:var(--brand);color:var(--brand-ink)}
+.fav{position:absolute;top:12px;inset-inline-end:12px;width:34px;height:34px;display:grid;place-items:center;font-size:1.2rem;line-height:1;color:var(--muted);z-index:2;border-radius:9px}
+.fav:hover{background:var(--surface2)}
+.fav.on{color:var(--accent)}
+.card .t{font-family:"Cairo",sans-serif;font-weight:800;font-size:1.1rem;line-height:1.45}
+.card .d{color:var(--muted);font-size:.93rem;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .go{margin-top:auto;color:var(--cc,var(--brand));font-weight:800;font-size:.92rem;display:inline-flex;align-items:center;gap:6px}
+.card .go svg{width:16px;height:16px;transition:transform .18s}
+html[dir="rtl"] .card:hover .go svg{transform:translateX(-3px)}
+html[dir="ltr"] .card:hover .go svg{transform:translateX(3px)}
+.cat-head{display:flex;align-items:center;gap:13px;margin:36px 0 15px}
+.cat-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:0 0 48px;color:var(--cc,var(--brand));background:color-mix(in srgb,var(--cc,var(--brand)) 13%,var(--surface))}
+.cat-ico svg{width:26px;height:26px}
+.cat-head h2{margin:0;font-size:1.42rem;font-weight:900}
+.cat-head p{margin:0;color:var(--muted);font-size:.94rem}
+.cats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:14px}
+.wcat{display:flex;align-items:center;gap:13px;text-align:start;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px;width:100%;min-height:86px;transition:border-color .18s,transform .18s,box-shadow .18s}
+.wcat:hover{border-color:color-mix(in srgb,var(--cc,var(--brand)) 55%,var(--line));transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.wcat-tx{display:flex;flex-direction:column;line-height:1.45;min-width:0;flex:1}
+.wcat-tx b{font-family:"Cairo",sans-serif;font-weight:800;font-size:1.03rem}
 .wcat-tx small{color:var(--muted);font-size:.86rem}
-@media (max-width:1023.5px){#welcomeBtn{display:inline-block}}
-@media (max-width:560px){.welcome-cats{grid-template-columns:1fr 1fr;gap:10px}.wcat{padding:12px}.wcat .cat-ico{display:none}}
-#sideOverlay{position:fixed;inset:0;z-index:55;background:rgba(6,24,20,.5);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s}
-#catalog,#welcome{scroll-margin-top:84px}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.wcat .ct{font-size:.8rem;font-weight:800;color:var(--cc,var(--brand));background:color-mix(in srgb,var(--cc,var(--brand)) 12%,var(--surface));border-radius:999px;padding:2px 11px;white-space:nowrap}
+.empty{display:none;text-align:center;padding:54px 16px;color:var(--muted);background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);margin-top:24px}
+.empty b{display:block;font-family:"Cairo",sans-serif;font-size:1.32rem;color:var(--ink);margin-bottom:6px}
+#recentRow{display:none;margin-top:26px}
+#recentRow h3{margin:0 0 10px;font-size:1.08rem}
+.recent-chips{display:flex;flex-wrap:wrap;gap:8px}
+.recent-chips button{min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);padding:5px 17px;font-weight:700;transition:border-color .15s,color .15s}
+.recent-chips button:hover{border-color:var(--brand);color:var(--brand)}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:44px}
+.trust-item{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px}
+.trust-item .ti-ico{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--brand) 13%,var(--surface));color:var(--brand);display:grid;place-items:center;margin-bottom:11px}
+.trust-item .ti-ico svg{width:24px;height:24px}
+.trust-item b{font-family:"Cairo",sans-serif;font-weight:800;display:block;margin-bottom:3px}
+.trust-item p{margin:0;color:var(--muted);font-size:.92rem}
+
+/* ---------- tool view ---------- */
+#toolView{display:none;padding:24px 0 6px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:7px;color:var(--muted);font-size:.92rem;font-weight:600;margin-bottom:14px}
+.crumbs button{background:none;border:0;padding:2px 2px;color:var(--brand);font-weight:700;min-height:34px}
+.crumbs button:hover{text-decoration:underline}
+.crumbs .sep{opacity:.55}
+.tool-head{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow-sm)}
+.tool-head .card-ico{width:58px;height:58px;flex-basis:58px;border-radius:16px}
+.tool-head .card-ico svg{width:31px;height:31px}
+.tool-head .th-tx{flex:1;min-width:0}
+.tool-head h2{margin:0 0 3px;font-size:clamp(1.4rem,3.4vw,1.85rem);font-weight:900}
+.tool-head .desc{color:var(--muted);margin:0 0 10px}
+.tool-head .card-badges{padding-inline-end:0;margin-inline-start:0;justify-content:flex-start}
+.tool-head-actions{display:flex;gap:8px;flex:0 0 auto}
+.tool-box{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:26px;margin-top:14px;box-shadow:var(--shadow-sm)}
+.tool-box.dragover{outline:3px dashed var(--brand);outline-offset:-8px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:15px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.wide{grid-column:1/-1}
+.field label{font-weight:700;font-size:.97rem}
+.field input,.field select,.field textarea{min-height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 14px;outline:0;width:100%;transition:border-color .15s}
+.field textarea{min-height:132px;resize:vertical;line-height:1.85}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand)}
+.field input[type="range"]{padding:0;accent-color:var(--brand)}
+.dropzone{border:2px dashed var(--line);border-radius:16px;background:var(--bg);padding:26px 18px;text-align:center;transition:border-color .18s,background .18s;cursor:pointer}
+.dropzone:hover,.dropzone:focus-within{border-color:var(--brand)}
+.dropzone.over{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 8%,var(--bg))}
+.dropzone .dz-ico{width:52px;height:52px;margin:0 auto 10px;border-radius:15px;background:color-mix(in srgb,var(--brand) 13%,var(--surface));color:var(--brand);display:grid;place-items:center}
+.dropzone .dz-ico svg{width:27px;height:27px}
+.dropzone b{font-family:"Cairo",sans-serif;font-weight:800;display:block}
+.dropzone small{color:var(--muted)}
+.dropzone input[type="file"]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.file-list{margin-top:12px;display:flex;flex-direction:column;gap:7px;text-align:start}
+.file-chip{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:8px 13px;font-size:.92rem}
+.file-chip svg{width:19px;height:19px;color:var(--brand);flex:0 0 19px}
+.file-chip .fn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.file-chip .fs{color:var(--muted);white-space:nowrap;font-size:.85rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{min-height:52px;border-radius:13px;border:0;padding:11px 32px;font-weight:800;font-size:1.05rem;background:var(--brand);color:var(--brand-ink);display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:background .15s,opacity .15s}
+.btn:hover{background:var(--brand-dark)}
+.btn:disabled{opacity:.65;cursor:wait}
+.btn.ghost{background:var(--surface2);color:var(--ink)}
+.btn.ghost:hover{background:color-mix(in srgb,var(--brand) 16%,var(--surface2))}
+.spinner{width:19px;height:19px;border-radius:50%;border:2.5px solid color-mix(in srgb,currentColor 30%,transparent);border-top-color:currentColor;animation:spin .7s linear infinite;flex:0 0 19px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drop-hint{color:var(--muted);font-size:.9rem;margin-top:14px}
+.err{display:none;margin-top:18px;background:color-mix(in srgb,var(--danger) 10%,var(--surface));border:1.5px solid var(--danger);color:var(--danger);border-radius:13px;padding:14px 18px;font-weight:700}
+.err.show{display:block}
+.result{scroll-margin-top:calc(var(--header-h) + 16px);display:none;margin-top:22px;background:var(--surface2);border:1.5px solid var(--line);border-radius:16px;padding:22px}
+.result.show{display:block;animation:rise .3s ease}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.result .big{font-family:"Cairo",sans-serif;font-size:1.85rem;font-weight:900;color:var(--brand);line-height:1.45;word-break:break-word}
+.result table{width:100%;border-collapse:collapse;margin-top:8px}
+.result td{padding:8px 4px;border-bottom:1px dashed var(--line)}
+.result td:last-child{text-align:end;font-weight:800;white-space:nowrap}
+.result td:first-child{color:var(--muted)}
+.result .note{color:var(--muted);font-size:.92rem;margin-top:11px}
+.result .out-text{white-space:pre-wrap;word-break:break-word;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:15px;line-height:1.9;margin-top:10px}
+.result img,.result canvas{max-width:100%;height:auto}
+#qrOut{display:grid;place-items:center;padding:10px}
+#qrOut img,#qrOut canvas{background:#fff;padding:12px;border-radius:12px;max-width:100%}
+.timer-face{font-family:"Cairo",sans-serif;font-size:clamp(3rem,12vw,4.6rem);font-weight:900;text-align:center;color:var(--brand);direction:ltr;line-height:1.2}
+.related{margin-top:34px}
+.related h3{font-size:1.28rem;margin:0 0 13px;font-weight:900}
+.back{min-height:46px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 20px;font-weight:800;margin-top:16px;transition:border-color .15s,color .15s}
+.back:hover{border-color:var(--brand);color:var(--brand)}
+
+/* ---------- footer / modal / toast / bottom nav ---------- */
+footer{border-top:1px solid var(--line);margin-top:56px;padding:36px 0 30px;background:var(--surface)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.foot-brand{display:flex;gap:12px;align-items:flex-start}
+.foot-brand b{font-family:"Cairo",sans-serif;font-weight:900;font-size:1.05rem;display:block}
+.foot-brand p{margin:4px 0 0;color:var(--muted);font-size:.92rem;max-width:340px}
+footer h3{margin:0 0 11px;font-size:1rem;font-weight:800}
+.foot-links{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.foot-links button,.foot-links a{background:none;border:0;padding:4px 0;color:var(--muted);font-weight:600;text-decoration:none;text-align:start;min-height:34px}
+.foot-links button:hover,.foot-links a:hover{color:var(--brand)}
+.foot-bottom{border-top:1px solid var(--line);margin-top:28px;padding-top:18px;color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+dialog.modal{border:1.5px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);max-width:min(640px,92vw);width:100%;padding:0;box-shadow:var(--shadow)}
+dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
+.modal-in{padding:28px;max-height:82vh;overflow-y:auto}
+.modal-in h2{margin:0 0 12px;font-size:1.4rem;font-weight:900}
+.modal-in p,.modal-in li{color:var(--muted)}
+.modal-in b{color:var(--ink)}
+.modal-close{margin-top:18px}
+#toast{position:fixed;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline:0;margin:0 auto;width:fit-content;max-width:92vw;background:var(--ink);color:var(--bg);border-radius:999px;padding:11px 24px;font-weight:700;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;text-align:center}
+#toast.show{opacity:1;transform:none}
+.bottom-nav{display:none}
+
+/* ---------- layout breakpoints ---------- */
 @media (min-width:1024px){
   body{padding-inline-start:var(--side-w)}
-  .topbar-in,.hero-in{max-width:none;padding-inline:28px}
-  .wrap{max-width:1180px;padding-inline:28px}
+  .topbar-in{padding-inline:26px}
+  .wrap{padding-inline:26px}
 }
 @media (max-width:1023.5px){
   #menuBtn{display:inline-flex}
   #sideClose{display:block}
-  .sidebar{width:min(304px,86vw);box-shadow:var(--shadow);display:none}
+  .sidebar{width:min(308px,87vw);box-shadow:var(--shadow);display:none}
   body.side-open .sidebar{display:flex}
   html[dir="rtl"] body.side-open .sidebar{animation:sideInRtl .3s cubic-bezier(.32,.72,.24,1)}
   html[dir="ltr"] body.side-open .sidebar{animation:sideInLtr .3s cubic-bezier(.32,.72,.24,1)}
   body.side-open #sideOverlay{opacity:1;pointer-events:auto}
   body.side-open{overflow:hidden}
+  .brand-tx small{display:none}
+  .bottom-nav{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:60;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 8px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottom-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;border-radius:12px;padding:7px 2px;color:var(--muted);font-weight:700;font-size:.8rem;min-height:54px}
+  .bottom-nav button svg{width:23px;height:23px}
+  .bottom-nav button.on{color:var(--brand);background:color-mix(in srgb,var(--brand) 11%,transparent)}
+  body{padding-bottom:calc(74px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #toast{bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
 @keyframes sideInRtl{from{transform:translateX(105%)}to{transform:translateX(0)}}
 @keyframes sideInLtr{from{transform:translateX(-105%)}to{transform:translateX(0)}}
-@media (prefers-reduced-motion:reduce){.sidebar,#sideOverlay,.side-item{transition:none;animation:none}}
-
+@media (max-width:820px){
+  .topnav .nav-link{display:none}
+  .hero-in{padding:34px 22px 30px}
+  .search-kbd{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .tool-head{flex-wrap:wrap;padding:20px}
+  .tool-box{padding:20px 16px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 14px}
+  .topbar-in{padding:8px 12px;gap:9px}
+  .brand .mark{width:38px;height:38px;flex-basis:38px}
+  .brand-tx b{font-size:.96rem}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card{padding:14px;min-height:150px}
+  .card .t{font-size:.99rem}
+  .card .d{font-size:.85rem}
+  .card-ico{width:40px;height:40px;flex-basis:40px}
+  .badge.free{display:none}
+  .cats-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .wcat{padding:13px;min-height:78px}
+  .wcat .cat-ico{display:none}
+  .searchbox>button{padding:0 18px}
+  .hstat{padding-inline-end:16px;margin-inline-end:16px}
+  .hstat b{font-size:1.25rem}
+  .foot-grid{grid-template-columns:1fr}
+  .sec-head h2{font-size:1.3rem}
+  .tool-head-actions{flex-basis:100%;justify-content:flex-start}
+  .tool-head .card-ico{width:50px;height:50px;flex-basis:50px}
+  .result .big{font-size:1.5rem}
+  .result td:last-child{white-space:normal}
+}
+@media (max-width:380px){.grid{grid-template-columns:1fr}.cats-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card,.wcat,.side-item .chev,.result.show,.sidebar,#sideOverlay,#toast{transition:none;animation:none}
+  .spinner{animation-duration:1.6s}
+}
 </style>
 </head>
 <body>
@@ -248,7 +374,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18h18M4 18l-1-9 5 4 4-7 4 7 5-4-1 9z"/></svg>
     </div>
     <div>
-      <div class="side-title" id="sideTitle">قائمة الأدوات</div>
+      <div class="side-title" id="sideTitle">خدمات إسلام القيصر</div>
       <div class="side-count" id="sideCount"></div>
     </div>
     <button type="button" id="sideClose" aria-label="إغلاق القائمة">✕</button>
@@ -261,57 +387,94 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <header class="topbar">
   <div class="topbar-in">
     <button type="button" id="menuBtn" aria-label="فتح قائمة الأقسام" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18h18M4 18l-1-9 5 4 4-7 4 7 5-4-1 9z"/></svg>
-    </div>
-    <nav>
-      <button type="button" id="navTools">كل الأدوات</button>
-      <button type="button" id="langBtn" aria-label="English">EN</button>
-      <button type="button" id="themeBtn" aria-label="تبديل الوضع الليلي">🌙</button>
+    <button type="button" class="brand" id="brandBtn" aria-label="خدمات إسلام القيصر — الرئيسية">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18h18M4 18l-1-9 5 4 4-7 4 7 5-4-1 9z"/></svg></span>
+      <span class="brand-tx"><b id="brandName">خدمات إسلام القيصر</b><small id="brandTag">منصة الأدوات الرقمية العربية</small></span>
+    </button>
+    <nav class="topnav" aria-label="التنقل الرئيسي">
+      <button type="button" class="nav-link" id="navHome">الرئيسية</button>
+      <button type="button" class="nav-link" id="navTools">جميع الأدوات</button>
+      <button type="button" class="nav-link" id="navHot">الأكثر استخدامًا</button>
+      <button type="button" class="nav-link" id="navFresh">الأدوات الجديدة</button>
+      <button type="button" class="nav-link" id="navFav">المفضلة</button>
+      <button type="button" class="icon-btn" id="langBtn" aria-label="English">EN</button>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي"></button>
     </nav>
   </div>
 </header>
 
-<section class="hero" id="hero">
-  <div class="hero-in">
-    <h1 id="heroTitle">كل الأدوات اللي محتاجها.. في مكان واحد</h1>
-    <p id="heroText">دوّر على الأداة اللي محتاجها وافتحها على طول — مجاناً ومن غير تسجيل.</p>
-    <form class="searchbox" id="searchForm">
-      <input id="searchInput" type="search" placeholder="دوّر على أداة… مثال: زكاة، PDF، سيرة ذاتية، ضغط صورة" aria-label="ابحث عن أداة">
-      <button type="submit" id="searchBtn">ابحث</button>
-    </form>
-    <div class="hero-stats">
-      <div class="stat"><b id="statTools">–</b> <span id="statToolsLabel">أداة مجانية</span></div>
-      <div class="stat"><b id="statCats">–</b> <span id="statCatsLabel">أقسام</span></div>
-      <div class="stat" id="statNoSignup">بدون تسجيل</div>
-      <div class="stat" id="statPrivacy">بياناتك ما بتطلعش من جهازك</div>
-    </div>
-    <div class="popular" id="popularRow"><span id="popularLabel">ابدأ من هنا:</span></div>
-  </div>
-</section>
-
 <main class="wrap">
   <div id="homeView">
+    <section class="hero" id="hero">
+      <div class="hero-in">
+        <span class="hero-badge"><span class="dot" aria-hidden="true"></span><span id="heroBadge">منصة عربية مجانية بالكامل</span></span>
+        <h1 id="heroTitle">كل أدواتك الرقمية <span class="hl">في مكان واحد</span></h1>
+        <p id="heroText">منصة عربية متكاملة لتحويل الملفات وتحرير الصور وإنشاء المستندات ومعالجة PDF والفيديو، بأدوات مجانية وسهلة وسريعة — وملفاتك لا تغادر جهازك.</p>
+        <form class="searchbox search-wrap" id="searchForm" role="search" autocomplete="off">
+          <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+          <input id="searchInput" type="search" placeholder="دوّر على أداة… مثال: زكاة، PDF، سيرة ذاتية، ضغط صورة" aria-label="ابحث عن أداة" aria-expanded="false" aria-controls="suggestBox">
+          <span class="search-kbd" aria-hidden="true">Ctrl K</span>
+          <button type="submit" id="searchBtn">ابحث</button>
+          <div class="suggest" id="suggestBox" role="listbox" aria-label="اقتراحات البحث"></div>
+        </form>
+        <div class="hero-cta">
+          <button type="button" class="cta primary" id="ctaAll">استكشف جميع الأدوات</button>
+          <button type="button" class="cta" id="ctaHot">الأدوات الأكثر استخدامًا</button>
+        </div>
+        <div class="popular" id="popularRow"><span id="popularLabel">ابدأ من هنا:</span></div>
+        <div class="hero-stats">
+          <div class="hstat"><b id="statTools">–</b><span id="statToolsLabel">أداة مجانية</span></div>
+          <div class="hstat"><b id="statCats">–</b><span id="statCatsLabel">قسمًا متخصصًا</span></div>
+          <div class="hstat"><b id="statFree">100%</b><span id="statNoSignup">مجاني وبدون تسجيل</span></div>
+        </div>
+      </div>
+    </section>
+
     <div id="recentRow"><h3 id="recentTitle">آخر أدوات فتحتها</h3><div class="recent-chips" id="recentChips"></div></div>
-    <div id="welcome">
-      <h2 id="welcomeTitle">اختار أداتك من القائمة الجانبية</h2>
-      <p id="welcomeText">الشاشة هادية لحد ما تختار: افتح القائمة الجانبية، اختار القسم، وبعدين اضغط على الأداة اللي محتاجها وهتفتح هنا على طول. أو دوّر عليها من البحث اللي فوق، أو اختار قسم من هنا:</p>
-      <button type="button" class="btn" id="welcomeBtn">افتح القائمة الجانبية</button>
-      <div class="welcome-cats" id="welcomeCats"></div>
-    </div>
-    <div id="catalog"></div>
-    <div class="empty" id="emptyState">
-      <b>ما لقيناش أداة بالاسم ده</b>
-      جرّب كلمة تانية، أو اختار قسم من القائمة الجانبية.
+
+    <div id="homeSections">
+      <section class="block" id="catsSection">
+        <div class="sec-head"><div class="tx"><h2 id="catsTitle">أقسام الخدمات</h2><p id="catsText">اختار القسم اللي محتاجه، أو افتح الأداة مباشرة من القائمة الجانبية.</p></div></div>
+        <div class="cats-grid" id="catsGrid"></div>
+      </section>
+
+      <section class="block" id="hotSection">
+        <div class="sec-head"><div class="tx"><h2 id="hotTitle">الأدوات الأكثر استخدامًا</h2><p id="hotText">الأدوات اللي الناس بتفتحها كل يوم.</p></div>
+        <button type="button" class="view-all" data-goto="hot" id="hotAll">عرض الكل</button></div>
+        <div class="grid" id="hotGrid"></div>
+      </section>
+
+      <section class="block" id="freshSection">
+        <div class="sec-head"><div class="tx"><h2 id="freshTitle">أدوات جديدة</h2><p id="freshText">أحدث الأدوات المضافة للمنصة.</p></div>
+        <button type="button" class="view-all" data-goto="fresh" id="freshAll">عرض الكل</button></div>
+        <div class="grid" id="freshGrid"></div>
+      </section>
+
+      <div class="trust" id="trustRow"></div>
     </div>
 
+    <div id="catalog"></div>
+    <div class="empty" id="emptyState">
+      <b id="emptyTitle">ما لقيناش أداة بالاسم ده</b>
+      <span id="emptyText">جرّب كلمة تانية، أو اختار قسم من القائمة الجانبية.</span>
+    </div>
   </div>
 
   <div id="toolView">
-    <button class="back" type="button" id="backBtn">→ رجوع</button>
+    <nav class="crumbs" id="crumbs" aria-label="مسار التنقل"></nav>
+    <div class="tool-head">
+      <div class="card-ico" id="toolIco" aria-hidden="true"></div>
+      <div class="th-tx">
+        <h2 id="toolTitle"></h2>
+        <p class="desc" id="toolDesc"></p>
+        <div class="card-badges" id="toolBadges"></div>
+      </div>
+      <div class="tool-head-actions">
+        <button type="button" class="icon-btn" id="toolFavBtn" aria-label="المفضلة" title="المفضلة"></button>
+        <button type="button" class="icon-btn" id="toolShareBtn" aria-label="مشاركة الأداة" title="مشاركة الأداة"></button>
+      </div>
+    </div>
     <div class="tool-box">
-      <h2 id="toolTitle"></h2>
-      <p class="desc" id="toolDesc"></p>
       <form id="toolForm" novalidate>
         <div class="fields" id="toolFields"></div>
         <div class="actions" id="toolActions">
@@ -321,12 +484,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           <button class="btn ghost" type="button" id="shareBtn" style="display:none">شارك النتيجة</button>
         </div>
       </form>
-      <p class="drop-hint" id="dropHint" style="display:none">تقدر تسحب ملفك وتفلته هنا بدل ما تدوّر عليه.</p>
+      <p class="drop-hint" id="dropHint" style="display:none">تقدر تسحب ملفك وتفلته هنا بدل ما تدوّر عليه. الملف بيتمعالج على جهازك ومش بيتبعت لأي خادم.</p>
       <div class="err" id="toolErr" role="alert"></div>
       <div class="result" id="toolResult" aria-live="polite"></div>
     </div>
+    <button class="back" type="button" id="backBtn">→ رجوع لكل الأدوات</button>
     <div class="related">
-      <h3 id="relatedTitle">أدوات تانية في نفس القسم</h3>
+      <h3 id="relatedTitle">أدوات مرتبطة</h3>
       <div class="grid" id="relatedGrid"></div>
     </div>
   </div>
@@ -334,9 +498,75 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 <footer>
   <div class="wrap">
-    <div>أدوات وحاسبات عربية مجانية — النتائج للإرشاد العام.</div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18h18M4 18l-1-9 5 4 4-7 4 7 5-4-1 9z"/></svg></span>
+        <div><b id="footBrand">خدمات إسلام القيصر</b><p id="footText">منصة أدوات رقمية عربية مجانية. ملفاتك تُعالج داخل متصفحك ولا تُرفع إلى أي خادم.</p></div>
+      </div>
+      <div>
+        <h3 id="footCatsTitle">أقسام الخدمات</h3>
+        <div class="foot-links" id="footCats"></div>
+      </div>
+      <div>
+        <h3 id="footLinksTitle">روابط مهمة</h3>
+        <div class="foot-links">
+          <button type="button" data-modal="aboutModal" id="footAbout">من نحن</button>
+          <button type="button" data-modal="privacyModal" id="footPrivacy">سياسة الخصوصية</button>
+          <button type="button" data-modal="termsModal" id="footTerms">شروط الاستخدام</button>
+          <a href="mailto:islam@islamalqaisar.live" id="footMail">islam@islamalqaisar.live</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span id="footCopy">© إسلام القيصر — جميع الحقوق محفوظة</span>
+      <span id="footNote">النتائج إرشادية، راجعها قبل الاعتماد عليها في قرارات مهمة.</span>
+    </div>
   </div>
 </footer>
+
+<nav class="bottom-nav" id="bottomNav" aria-label="التنقل السريع">
+  <button type="button" data-bnav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></button>
+  <button type="button" data-bnav="cats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>الأقسام</span></button>
+  <button type="button" data-bnav="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>بحث</span></button>
+  <button type="button" data-bnav="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg><span>المفضلة</span></button>
+</nav>
+
+<dialog class="modal" id="aboutModal" aria-labelledby="aboutTitle">
+  <div class="modal-in">
+    <h2 id="aboutTitle">من نحن</h2>
+    <p><b>خدمات إسلام القيصر</b> منصة أدوات رقمية عربية مجانية، هدفها إن أي حد يقدر ينجز شغله اليومي — تحويل ملفات، تحرير صور، إنشاء سيرة ذاتية، حسابات مالية وشرعية، وأدوات دراسة وشغل — من مكان واحد وبالعربي، من غير تسجيل ومن غير ما ملفاته تطلع من جهازه.</p>
+    <p>للتواصل والاقتراحات: <a href="mailto:islam@islamalqaisar.live">islam@islamalqaisar.live</a></p>
+    <button type="button" class="btn ghost modal-close" data-close>إغلاق</button>
+  </div>
+</dialog>
+
+<dialog class="modal" id="privacyModal" aria-labelledby="privacyTitle">
+  <div class="modal-in">
+    <h2 id="privacyTitle">سياسة الخصوصية</h2>
+    <p><b>معالجة محلية بالكامل:</b> كل الأدوات في المنصة تعمل داخل متصفحك. الملفات التي تختارها (PDF، صور، Excel، فيديو، صوت) لا تُرفع إلى أي خادم ولا تغادر جهازك، وتُحذف من الذاكرة بمجرد إغلاق الصفحة.</p>
+    <p><b>لا حسابات ولا تتبع:</b> لا نطلب تسجيلًا، ولا نجمع بيانات شخصية، ولا نستخدم أدوات تتبع إعلانية. المفضلة وسجل آخر الأدوات يُحفظان في جلسة التصفح الحالية فقط.</p>
+    <p><b>خدمات خارجية:</b> تُحمَّل خطوط ومكتبات برمجية مفتوحة المصدر من شبكات توصيل محتوى (CDN) عند الحاجة إليها لتشغيل أداة معينة، دون إرسال ملفاتك إليها.</p>
+    <p>لأي استفسار عن الخصوصية: <a href="mailto:islam@islamalqaisar.live">islam@islamalqaisar.live</a></p>
+    <button type="button" class="btn ghost modal-close" data-close>إغلاق</button>
+  </div>
+</dialog>
+
+<dialog class="modal" id="termsModal" aria-labelledby="termsTitle">
+  <div class="modal-in">
+    <h2 id="termsTitle">شروط الاستخدام</h2>
+    <p>استخدامك للمنصة يعني موافقتك على الشروط التالية:</p>
+    <ul>
+      <li>الأدوات مجانية للاستخدام الشخصي والمهني، والنتائج <b>إرشادية</b> — راجعها قبل الاعتماد عليها في قرارات مالية أو شرعية أو قانونية مهمة.</li>
+      <li>أنت مسؤول عن الملفات التي تعالجها وعن امتلاكك حق استخدامها وتعديلها.</li>
+      <li>حسابات الزكاة والميراث مبنية على القواعد المشهورة، وللحالات الخاصة يُرجع لأهل العلم.</li>
+      <li>لا نتحمل مسؤولية أي ضرر ناتج عن استخدام النتائج دون مراجعة.</li>
+    </ul>
+    <button type="button" class="btn ghost modal-close" data-close>إغلاق</button>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
 <script>
 "use strict";
 /* ---------- helpers ---------- */
@@ -1146,12 +1376,15 @@ TOOLS.push(
   var cost=Math.max(base,chargeable*per);
   return big("تكلفة الشحن التقديرية: "+fmt(cost)+" جنيه")+rows([["الوزن الحجمي",fmt(vol,2)+" كجم"],["الوزن المحاسَب عليه",fmt(chargeable,2)+" كجم"]])
    +note("الوزن الحجمي = الطول×العرض×الارتفاع÷5000، وشركات الشحن بتحاسب على الأكبر بينه وبين الفعلي غالباً.");}},
-{id:"electricity",cat:"money",fresh:1,title:"حاسبة استهلاك وفاتورة الكهرباء",desc:"احسب استهلاك أي جهاز وفاتورتك الشهرية بسعر الكيلووات اللي تدخله من فاتورتك.",kw:"كهرباء فاتورة استهلاك كيلووات جهاز تكييف",
- fields:[F.n("watts","قدرة الجهاز (وات)"),F.n("hours","ساعات التشغيل يومياً"),F.n("days","أيام في الشهر","","30"),F.n("price","سعر الكيلووات ساعة (جنيه)")],
- run:function(v){var w=pos(num(v.watts),"القدرة"),h=pos(num(v.hours),"الساعات"),d=num(v.days)||30,p=need(num(v.price),"سعر الكيلووات");
-  var kwh=w/1000*h*d;
-  return big("الاستهلاك الشهري: "+fmt(kwh,1)+" كيلووات ساعة")+rows([["التكلفة الشهرية",fmt(kwh*p)+" جنيه"],["التكلفة اليومية",fmt(kwh*p/d)+" جنيه"],["التكلفة السنوية",fmt(kwh*p*12)+" جنيه"]])
-   +note("سعر الكيلووات من إدخالك لأن الشرائح بتتغير؛ خده من آخر فاتورة.");}},
+{id:"fuelcost",cat:"money",fresh:1,title:"حاسبة تكلفة المشوار والبنزين",desc:"احسب تكلفة أي مشوار بالعربية من المسافة واستهلاك البنزين وسعر اللتر، وقسّمها على الركاب.",kw:"بنزين مشوار سفر عربية تكلفة لتر استهلاك وقود طريق",
+ fields:[F.n("km","المسافة (كيلومتر)"),F.n("per100","استهلاك العربية (لتر لكل 100 كم)","","8"),F.n("price","سعر لتر البنزين (جنيه)"),F.n("people","عدد الركاب للمشاركة (اختياري)","","1"),F.s("roundtrip","المشوار",[["one","ذهاب فقط"],["round","ذهاب وعودة"]])],
+ run:function(v){var km=pos(num(v.km),"المسافة"),per=need(num(v.per100),"الاستهلاك"),p=need(num(v.price),"سعر اللتر"),people=Math.max(1,num(v.people)||1);
+  if(per<=0)throw "استهلاك البنزين لازم يكون أكبر من صفر.";
+  var dist=v.roundtrip==="round"?km*2:km;
+  var liters=dist*per/100,cost=liters*p;
+  return big("تكلفة المشوار: "+fmt(cost)+" جنيه")+rows([["المسافة المحسوبة",fmt(dist)+" كم"],["البنزين المطلوب",fmt(liters,1)+" لتر"],
+   ["تكلفة الكيلومتر",fmt(cost/dist,2)+" جنيه"],["نصيب كل راكب ("+fmt(people)+")",fmt(cost/people)+" جنيه"]])
+   +note("الاستهلاك الفعلي بيختلف حسب الزحمة والتكييف وحالة العربية؛ دخّل متوسط استهلاك عربيتك.");}},
 {id:"wedding",cat:"money",fresh:1,title:"حاسبة ميزانية الزواج",desc:"اجمع بنود تجهيز الزواج وشوف الإجمالي واللي ناقصك وادّخارك الشهري اللازم.",kw:"زواج فرح ميزانية تجهيز شبكة قاعة",
  fields:[F.n("gold","ذهب وشبكة","","0"),F.n("hall","قاعة وفرح","","0"),F.n("furniture","أثاث وأجهزة","","0"),
   F.n("clothes","ملابس ومستلزمات","","0"),F.n("other","بنود أخرى","","0"),F.n("saved","اللي ادّخرته لحد دلوقتي","","0"),F.n("months","فاضل كام شهر على الموعد؟","","12")],
@@ -1895,67 +2128,106 @@ TOOLS.push(
    +note("استخراج بقواعد على جهازك، راجعه وبعدين انقله لأداة مولّد السيرة الذاتية عشان يطلع بقالب جديد.");}}
 );
 
-/* ---------- catalog rendering ---------- */
-var activeCat=null, query=""; /* null = quiet home screen, no tools shown until picked */
+/* ---------- platform UI ---------- */
+var activeCat=null, query=""; /* null = home; "all"|"hot"|"fresh"|"fav"|catId = catalog */
 var openCats={};
 var favTools={}, recentTools=[];
-function toolCard(t){
-  return '<button type="button" class="card" data-tool="'+t.id+'">'
-    +'<span class="fav'+(favTools[t.id]?" on":"")+'" data-fav="'+t.id+'" role="button" aria-label="المفضلة" title="ضيف للمفضلة">'
-    +(favTools[t.id]?"★":"☆")+"</span>"
-    +'<span class="t">'+esc(toolTitle(t))+(t.hot?' <span class="hot">'+(LANG==="en"?"Popular":"أداة شائعة")+"</span>":"")
-    +(t.fresh?' <span class="fresh">'+(LANG==="en"?"New":"جديد")+"</span>":"")+"</span>"
-    +'<span class="d">'+esc(t.desc)+"</span>"
-    +'<span class="go">'+(LANG==="en"?"Open tool →":"افتح الأداة ←")+"</span></button>";
-}
-function renderNav(){
-  renderSidebar();
-  renderWelcomeCats();
-}
-function renderWelcomeCats(){
-  var box=$("welcomeCats");if(!box)return;
-  function tile(id,icon,name,count){
-    return '<button type="button" class="wcat" data-wcat="'+id+'">'
-      +'<span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
-      +icon+'</svg></span><span class="wcat-tx"><b>'+esc(name)+"</b><small>"
-      +fmt(count)+" "+(LANG==="en"?"tools":"أداة")+"</small></span></button>";
-  }
-  var html=tile("all",SIDE_ICONS.all,LANG==="en"?"All tools":"كل الأدوات",TOOLS.length);
-  CATS.forEach(function(c){
-    var n=TOOLS.filter(function(t){return t.cat===c.id;}).length;
-    html+=tile(c.id,c.icon,catName(c),n);
-  });
-  box.innerHTML=html;
-}
-var SIDE_ICONS={
+var current=null, lastResultText="", timerId=null;
+var CAT_COLORS={money:"#0b6e5d",time:"#2563eb",text:"#7c3aed",media:"#db2777",units:"#0891b2",
+ health:"#dc2626",study:"#d97706",pdf:"#b91c1c",data:"#059669",video:"#9333ea",web:"#0284c7",
+ business:"#4f46e5",advanced:"#b45309"};
+function catColor(id){return CAT_COLORS[id]||"#0b6e5d";}
+function svgIcon(paths,w){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(w||1.8)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+"</svg>";}
+var UI_ICONS={
+ home:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
  all:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
- fav:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/>'};
+ hot:'<path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1-3.5 2 1.2 3 3.2 3 5.5a8 8 0 1 1-16 0c0-4 3.5-6 5-9 1.2 1.8 2 2.7 3 3z"/>',
+ fresh:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/>',
+ fav:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/>',
+ arrow:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+ arrowLtr:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ upload:'<path d="M12 16V5M7 9l5-5 5 5"/><path d="M4 19h16"/>',
+ file:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',
+ share:'<circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.8l6.9-4M8.3 13.2l6.9 4"/>',
+ shield:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ bolt:'<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>',
+ gift:'<rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4 0-4-2.5S12 3 12 8zM12 8s4 0 4-2.5S12 3 12 8z"/>',
+ phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+ moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/>'
+};
+function L(ar,en){return LANG==="en"?en:ar;}
+function badgesHtml(t){
+  var h='<span class="badge free">'+L("مجاني","Free")+"</span>";
+  if(t.hot)h+='<span class="badge hot">'+L("الأكثر استخدامًا","Popular")+"</span>";
+  if(t.fresh)h+='<span class="badge fresh">'+L("جديد","New")+"</span>";
+  return h;
+}
+function toolCard(t){
+  var c=CATS.filter(function(x){return x.id===t.cat;})[0];
+  return '<button type="button" class="card" data-tool="'+t.id+'" style="--cc:'+catColor(t.cat)+'">'
+    +'<span class="fav'+(favTools[t.id]?" on":"")+'" data-fav="'+t.id+'" role="button" tabindex="-1" aria-label="'+L("المفضلة","Favorite")+'" title="'+L("ضيف للمفضلة","Add to favorites")+'">'
+    +(favTools[t.id]?"★":"☆")+"</span>"
+    +'<span class="card-top"><span class="card-ico">'+svgIcon(c?c.icon:"")+'</span>'
+    +'<span class="card-badges">'+badgesHtml(t)+"</span></span>"
+    +'<span class="t">'+esc(toolTitle(t))+"</span>"
+    +'<span class="d">'+esc(t.desc)+"</span>"
+    +'<span class="go">'+L("استخدم الأداة","Use tool")+svgIcon(LANG==="en"?UI_ICONS.arrowLtr:UI_ICONS.arrow,2.2)+"</span></button>";
+}
+function bindCards(root){
+  if(!root)return;
+  root.querySelectorAll("[data-fav]").forEach(function(el){
+    el.addEventListener("click",function(e){
+      e.stopPropagation();e.preventDefault();
+      toggleFav(el.getAttribute("data-fav"));
+    });
+  });
+  root.querySelectorAll("[data-tool]").forEach(function(el){
+    el.addEventListener("click",function(){openTool(el.getAttribute("data-tool"));});
+  });
+}
+var toastTimer=null;
+function toast(msg){
+  var el=$("toast");el.textContent=msg;el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){el.classList.remove("show");},2600);
+}
+function toggleFav(id){
+  if(favTools[id]){delete favTools[id];toast(L("اتشالت من المفضلة","Removed from favorites"));}
+  else{favTools[id]=1;toast(L("اتضافت للمفضلة ★","Added to favorites ★"));}
+  renderSidebar();renderHome();renderCatalog();syncToolFav();
+}
+
+/* ---------- sidebar ---------- */
 function sideItem(id,icon,name,count){
   return '<button type="button" class="side-item'+(activeCat===id?" on":"")+'" data-side-cat="'+id+'"'
     +(activeCat===id?' aria-current="true"':"")
-    +'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
-    +icon+'</svg><span class="nm">'+esc(name)+'</span>'
+    +">"+svgIcon(icon)+'<span class="nm">'+esc(name)+'</span>'
     +(count!==null?'<span class="ct">'+fmt(count)+"</span>":"")+"</button>";
 }
 function renderSidebar(){
   var nav=$("sideNav");if(!nav)return;
   var keepScroll=nav.scrollTop;
-  var html=sideItem("all",SIDE_ICONS.all,LANG==="en"?"All tools":"كل الأدوات",TOOLS.length);
-  html+=sideItem("fav",SIDE_ICONS.fav,LANG==="en"?"Favorites":"المفضلة",Object.keys(favTools).length);
+  var html='<div class="side-sec">'+L("التنقل","Navigate")+"</div>"
+    +sideItem("home",UI_ICONS.home,L("الرئيسية","Home"),null)
+    +sideItem("all",UI_ICONS.all,L("جميع الأدوات","All tools"),TOOLS.length)
+    +sideItem("hot",UI_ICONS.hot,L("الأكثر استخدامًا","Most used"),TOOLS.filter(function(t){return t.hot;}).length)
+    +sideItem("fresh",UI_ICONS.fresh,L("الأدوات الجديدة","New tools"),TOOLS.filter(function(t){return t.fresh;}).length)
+    +sideItem("fav",UI_ICONS.fav,L("المفضلة","Favorites"),Object.keys(favTools).length)
+    +'<div class="side-sec">'+L("أقسام الخدمات","Categories")+"</div>";
   CATS.forEach(function(c){
     var tools=TOOLS.filter(function(t){return t.cat===c.id;});
     var open=!!openCats[c.id];
     html+='<button type="button" class="side-item'+(activeCat===c.id?" on":"")+(open?" open":"")
       +'" data-side-toggle="'+c.id+'" aria-expanded="'+(open?"true":"false")+'">'
-      +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
-      +c.icon+'</svg><span class="nm">'+esc(catName(c))+'</span>'
+      +svgIcon(c.icon)+'<span class="nm">'+esc(catName(c))+'</span>'
       +'<span class="ct">'+fmt(tools.length)+"</span>"
-      +'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
+      +'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
       +"</button>";
     if(open){
       html+='<div class="side-tools">'
         +'<button type="button" class="side-tool side-viewall" data-side-cat="'+c.id+'">'
-        +(LANG==="en"?"View all in this category":"عرض كل أدوات القسم")+"</button>"
+        +L("عرض كل أدوات القسم","View all in this category")+"</button>"
         +tools.map(function(t){
           return '<button type="button" class="side-tool'
             +(current&&current.id===t.id?" on":"")+'" data-side-tool="'+t.id+'"'
@@ -1969,18 +2241,7 @@ function renderSidebar(){
   });
   nav.innerHTML=html;
   nav.scrollTop=keepScroll;
-  $("sideCount").textContent=fmt(TOOLS.length)+" "+(LANG==="en"?"free tools":"أداة مجانية");
-}
-function scrollToCatalog(){
-  $("catalog").scrollIntoView({behavior:"smooth",block:"start"});
-}
-function selectCat(id){
-  activeCat=id;query="";$("searchInput").value="";
-  if(id!=="all"&&id!=="fav")openCats[id]=true;
-  if(current)closeTool();
-  renderNav();renderCatalog();
-  closeSidebar();
-  setTimeout(scrollToCatalog,60);
+  $("sideCount").textContent=fmt(TOOLS.length)+" "+L("أداة مجانية","free tools");
 }
 function openSidebar(){
   document.body.classList.add("side-open");
@@ -1993,53 +2254,44 @@ function closeSidebar(){
   $("menuBtn").setAttribute("aria-expanded","false");
 }
 
-function normAr(s){
-  return String(s).toLowerCase().replace(/[إأآ]/g,"ا").replace(/ة/g,"ه")
-    .replace(/ى/g,"ي").replace(/[ً-ٰٟ]/g,"");
-}
-function matches(t){
-  if(activeCat==="fav"&&!favTools[t.id])return false;
-  if(activeCat&&activeCat!=="all"&&activeCat!=="fav"&&t.cat!==activeCat)return false;
-  if(!query)return true;
-  var hay=normAr(t.title+" "+t.desc+" "+(t.kw||"")+" "+(EN_TITLES[t.id]||""));
-  return normAr(query).split(/\s+/).every(function(w){return hay.indexOf(w)>-1;});
-}
-function renderCatalog(){
-  var welcome=!activeCat&&!query;
-  $("welcome").style.display=welcome?"block":"none";
-  if(welcome){
-    $("catalog").innerHTML="";
-    $("emptyState").style.display="none";
-    return;
+/* ---------- home ---------- */
+function renderHome(){
+  var cats=$("catsGrid");
+  if(cats){
+    cats.innerHTML=CATS.map(function(c){
+      var n=TOOLS.filter(function(t){return t.cat===c.id;}).length;
+      return '<button type="button" class="wcat" data-wcat="'+c.id+'" style="--cc:'+catColor(c.id)+'">'
+        +'<span class="cat-ico">'+svgIcon(c.icon)+'</span>'
+        +'<span class="wcat-tx"><b>'+esc(catName(c))+"</b><small>"+esc(catDesc(c))+"</small></span>"
+        +'<span class="ct">'+fmt(n)+" "+L("أداة","tools")+"</span></button>";
+    }).join("");
   }
-  var html="",shown=0;
-  CATS.forEach(function(c){
-    var tools=TOOLS.filter(function(t){return t.cat===c.id&&matches(t);});
-    if(!tools.length)return;
-    shown+=tools.length;
-    html+='<section><div class="cat-head"><div class="cat-ico">'+catIcon(c.id)+"</div><div><h2>"
-      +catName(c)+"</h2><p>"+catDesc(c)+"</p></div></div>"
-      +'<div class="grid">'+tools.map(toolCard).join("")+"</div></section>";
-  });
-  $("catalog").innerHTML=html;
-  $("emptyState").style.display=shown?"none":"block";
-  bindCards($("catalog"));
-}
-function bindCards(root){
-  root.querySelectorAll("[data-fav]").forEach(function(el){
-    el.addEventListener("click",function(e){
-      e.stopPropagation();
-      var id=el.getAttribute("data-fav");
-      if(favTools[id])delete favTools[id];else favTools[id]=1;
-      renderCatalog();renderSidebar();
-    });
-  });
-  root.querySelectorAll("[data-tool]").forEach(function(el){
-    el.addEventListener("click",function(){openTool(el.getAttribute("data-tool"));});
-  });
+  var hot=$("hotGrid");
+  if(hot){hot.innerHTML=TOOLS.filter(function(t){return t.hot;}).slice(0,8).map(toolCard).join("");bindCards(hot);}
+  var fresh=$("freshGrid");
+  if(fresh){fresh.innerHTML=TOOLS.filter(function(t){return t.fresh;}).slice(0,8).map(toolCard).join("");bindCards(fresh);}
+  var trust=$("trustRow");
+  if(trust){
+    var items=[
+      [UI_ICONS.shield,L("خصوصية كاملة","Full privacy"),L("ملفاتك تُعالج داخل متصفحك ولا تُرفع إلى أي خادم.","Your files are processed in your browser and never uploaded.")],
+      [UI_ICONS.gift,L("مجاني بدون تسجيل","Free, no sign-up"),L("كل الأدوات متاحة فورًا، بدون حساب وبدون حدود مصطنعة.","Every tool is available instantly, no account needed.")],
+      [UI_ICONS.bolt,L("سريع وخفيف","Fast & light"),L("المكتبات الثقيلة تُحمَّل فقط عند فتح الأداة التي تحتاجها.","Heavy libraries load only when a tool needs them.")],
+      [UI_ICONS.phone,L("يعمل على كل الأجهزة","Works everywhere"),L("تجربة مصممة للموبايل والتابلت والكمبيوتر بالعربي والإنجليزي.","Designed for phone, tablet and desktop, in Arabic & English.")]
+    ];
+    trust.innerHTML=items.map(function(it){
+      return '<div class="trust-item"><div class="ti-ico">'+svgIcon(it[0])+"</div><b>"+esc(it[1])+"</b><p>"+esc(it[2])+"</p></div>";
+    }).join("");
+  }
+  var fc=$("footCats");
+  if(fc){
+    fc.innerHTML=CATS.slice(0,7).map(function(c){
+      return '<button type="button" data-wcat="'+c.id+'">'+esc(catName(c))+"</button>";
+    }).join("");
+  }
+  renderRecent();
 }
 function renderRecent(){
-  var row=$("recentRow");
+  var row=$("recentRow");if(!row)return;
   if(!recentTools.length){row.style.display="none";return;}
   row.style.display="block";
   $("recentChips").innerHTML=recentTools.map(function(id){
@@ -2049,8 +2301,177 @@ function renderRecent(){
   bindCards($("recentChips"));
 }
 
+/* ---------- search ---------- */
+function normAr(s){
+  return String(s).toLowerCase().replace(/[إأآ]/g,"ا").replace(/ة/g,"ه")
+    .replace(/ى/g,"ي").replace(/[ً-ٰٟ]/g,"").replace(/ؤ/g,"و").replace(/ئ/g,"ي");
+}
+function editDist(a,b){
+  if(Math.abs(a.length-b.length)>1)return 2;
+  var i,j,prev=[],cur=[];
+  for(j=0;j<=b.length;j++)prev[j]=j;
+  for(i=1;i<=a.length;i++){
+    cur=[i];
+    for(j=1;j<=b.length;j++){
+      cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    }
+    prev=cur;
+  }
+  return prev[b.length];
+}
+function wordHit(hayWords,w){
+  for(var i=0;i<hayWords.length;i++){
+    var h=hayWords[i];
+    if(h.indexOf(w)>-1||w.indexOf(h)>-1&&h.length>=3)return true;
+    if(w.length>=4&&h.length>=4&&editDist(h,w)<=1)return true;
+  }
+  return false;
+}
+function toolHay(t){
+  return normAr(t.title+" "+t.desc+" "+(t.kw||"")+" "+(EN_TITLES[t.id]||"")+" "+t.id);
+}
+function matchesQuery(t){
+  if(!query)return true;
+  var hay=toolHay(t),hayWords=hay.split(/[\s،,()\-–/]+/).filter(Boolean);
+  return normAr(query).split(/\s+/).filter(Boolean).every(function(w){
+    return hay.indexOf(w)>-1||wordHit(hayWords,w);
+  });
+}
+function matches(t){
+  if(activeCat==="fav"&&!favTools[t.id])return false;
+  if(activeCat==="hot"&&!t.hot)return false;
+  if(activeCat==="fresh"&&!t.fresh)return false;
+  if(activeCat&&["all","fav","hot","fresh"].indexOf(activeCat)<0&&t.cat!==activeCat)return false;
+  return matchesQuery(t);
+}
+function searchScore(t,q){
+  var title=normAr(t.title),en=normAr(EN_TITLES[t.id]||""),hay=toolHay(t);
+  var score=0;
+  q.split(/\s+/).filter(Boolean).forEach(function(w){
+    if(title.indexOf(w)>-1)score+=6;
+    if(en.indexOf(w)>-1)score+=5;
+    if(hay.indexOf(w)>-1)score+=2;
+  });
+  if(t.hot)score+=1;
+  return score;
+}
+var suggestIdx=-1;
+function renderSuggest(){
+  var box=$("suggestBox"),q=normAr(query);
+  suggestIdx=-1;
+  if(!q){box.className="suggest";box.innerHTML="";$("searchInput").setAttribute("aria-expanded","false");return;}
+  var hits=TOOLS.filter(function(t){return matchesQuery(t);})
+    .sort(function(a,b){return searchScore(b,q)-searchScore(a,q);}).slice(0,9);
+  if(!hits.length){
+    box.innerHTML='<div class="sg-none">'+L("ما لقيناش أداة بالاسم ده — جرّب كلمة أقصر أو مرادف تاني.","No tool found — try a shorter word or a synonym.")+"</div>";
+  }else{
+    var html="",lastCat=null;
+    hits.forEach(function(t){
+      var c=CATS.filter(function(x){return x.id===t.cat;})[0];
+      if(t.cat!==lastCat){html+='<div class="sg-cat">'+esc(c?catName(c):"")+"</div>";lastCat=t.cat;}
+      html+='<button type="button" role="option" data-suggest="'+t.id+'">'
+        +'<span class="sg-ico" style="color:'+catColor(t.cat)+';background:color-mix(in srgb,'+catColor(t.cat)+' 13%,var(--surface))">'
+        +svgIcon(c?c.icon:"")+'</span><span class="sg-tx"><b>'+esc(toolTitle(t))+"</b><small>"+esc(t.desc)+"</small></span></button>";
+    });
+    box.innerHTML=html;
+    box.querySelectorAll("[data-suggest]").forEach(function(el){
+      el.addEventListener("click",function(){hideSuggest();openTool(el.getAttribute("data-suggest"));});
+    });
+  }
+  box.className="suggest show";
+  $("searchInput").setAttribute("aria-expanded","true");
+}
+function hideSuggest(){
+  var box=$("suggestBox");box.className="suggest";suggestIdx=-1;
+  $("searchInput").setAttribute("aria-expanded","false");
+}
+function moveSuggest(dir){
+  var items=$("suggestBox").querySelectorAll("[data-suggest]");
+  if(!items.length)return;
+  suggestIdx=(suggestIdx+dir+items.length)%items.length;
+  items.forEach(function(el,i){el.classList.toggle("active",i===suggestIdx);});
+  items[suggestIdx].scrollIntoView({block:"nearest"});
+}
+
+/* ---------- catalog / navigation ---------- */
+function viewHead(icon,title,desc,color){
+  return '<div class="cat-head" style="--cc:'+(color||"var(--brand)")+'"><div class="cat-ico">'+svgIcon(icon)
+    +"</div><div><h2>"+esc(title)+"</h2><p>"+esc(desc)+"</p></div></div>";
+}
+function renderCatalog(){
+  var home=!activeCat&&!query;
+  $("homeSections").style.display=home?"block":"none";
+  var cat=$("catalog");
+  if(home){cat.innerHTML="";$("emptyState").style.display="none";syncNav();return;}
+  var html="",shown=0;
+  if(query||activeCat==="all"){
+    CATS.forEach(function(c){
+      var tools=TOOLS.filter(function(t){return t.cat===c.id&&matches(t);});
+      if(!tools.length)return;
+      shown+=tools.length;
+      html+='<section>'+viewHead(c.icon,catName(c),catDesc(c),catColor(c.id))
+        +'<div class="grid">'+tools.map(toolCard).join("")+"</div></section>";
+    });
+  }else{
+    var tools=TOOLS.filter(matches);shown=tools.length;
+    var head=null;
+    if(activeCat==="hot")head=viewHead(UI_ICONS.hot,L("الأدوات الأكثر استخدامًا","Most used tools"),L("الأدوات اللي الناس بتفتحها كل يوم.","The tools people open every day."));
+    else if(activeCat==="fresh")head=viewHead(UI_ICONS.fresh,L("أدوات جديدة","New tools"),L("أحدث الأدوات المضافة للمنصة.","The latest tools added to the platform."));
+    else if(activeCat==="fav")head=viewHead(UI_ICONS.fav,L("المفضلة","Favorites"),L("الأدوات اللي علّمت عليها بنجمة.","Tools you starred for quick access."));
+    else{
+      var c=CATS.filter(function(x){return x.id===activeCat;})[0];
+      if(c)head=viewHead(c.icon,catName(c),catDesc(c),catColor(c.id));
+    }
+    if(tools.length)html='<section>'+(head||"")+'<div class="grid">'+tools.map(toolCard).join("")+"</div></section>";
+    else if(activeCat==="fav")html='<section>'+(head||"")+"</section>";
+  }
+  cat.innerHTML=html;
+  var empty=$("emptyState");
+  if(!shown){
+    empty.style.display="block";
+    $("emptyTitle").textContent=activeCat==="fav"&&!query
+      ?L("لسه ما ضفتش أدوات للمفضلة","No favorites yet")
+      :L("ما لقيناش أداة بالاسم ده","No tool found");
+    $("emptyText").textContent=activeCat==="fav"&&!query
+      ?L("اضغط على النجمة ☆ على أي أداة وهتظهر هنا.","Tap the ☆ star on any tool and it will appear here.")
+      :L("جرّب كلمة تانية، أو اختار قسم من القائمة الجانبية.","Try another word, or pick a category from the side menu.");
+  }else empty.style.display="none";
+  bindCards(cat);
+  syncNav();
+}
+function syncNav(){
+  var map={navHome:!activeCat&&!query,navTools:activeCat==="all",navHot:activeCat==="hot",
+    navFresh:activeCat==="fresh",navFav:activeCat==="fav"};
+  Object.keys(map).forEach(function(id){
+    var el=$(id);if(el)el.classList.toggle("on",!!map[id]&&!current);
+  });
+  document.querySelectorAll("[data-bnav]").forEach(function(el){
+    var k=el.getAttribute("data-bnav");
+    el.classList.toggle("on",!current&&((k==="home"&&!activeCat&&!query)||(k==="fav"&&activeCat==="fav")));
+  });
+}
+function scrollToCatalog(){
+  var target=query||activeCat?$("catalog"):$("catsSection");
+  if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function selectCat(id){
+  activeCat=id==="home"?null:id;
+  query="";$("searchInput").value="";hideSuggest();
+  if(id!=="all"&&id!=="fav"&&id!=="home")openCats[id]=true;
+  if(current)closeTool(true);
+  renderSidebar();renderCatalog();
+  closeSidebar();
+  if(id==="home")window.scrollTo({top:0,behavior:"smooth"});
+  else setTimeout(scrollToCatalog,60);
+}
+function goHome(){selectCat("home");}
+
 /* ---------- tool view ---------- */
-var current=null, lastResultText="", timerId=null;
+function fmtSize(n){
+  if(n<1024)return n+" B";
+  if(n<1024*1024)return (n/1024).toFixed(1)+" KB";
+  return (n/1024/1024).toFixed(2)+" MB";
+}
 function fieldHtml(f){
   var id="f_"+f.k;
   if(f.type==="select"){
@@ -2061,7 +2482,14 @@ function fieldHtml(f){
     return '<div class="field wide"><label for="'+id+'">'+f.label+'</label><textarea id="'+id+'" name="'+f.k+'" placeholder="'+(f.ph||"")+'"></textarea></div>';
   }
   if(f.type==="file"){
-    return '<div class="field wide"><label for="'+id+'">'+f.label+'</label><input id="'+id+'" name="'+f.k+'" type="file" accept="'+(f.accept||"")+'"'+(f.multiple?" multiple":"")+'></div>';
+    return '<div class="field wide"><label for="'+id+'">'+f.label+'</label>'
+      +'<div class="dropzone" data-dropzone="'+f.k+'">'
+      +'<div class="dz-ico">'+svgIcon(UI_ICONS.upload)+"</div>"
+      +"<b>"+L("اسحب ملفك هنا أو اضغط للاختيار","Drag your file here or tap to choose")+"</b>"
+      +"<small>"+L("المعالجة تتم على جهازك — الملف لا يُرفع لأي خادم","Processed on your device — never uploaded")+"</small>"
+      +'<input id="'+id+'" name="'+f.k+'" type="file" accept="'+(f.accept||"")+'"'+(f.multiple?" multiple":"")+">"
+      +'<div class="file-list" id="fl_'+f.k+'"></div>'
+      +"</div></div>";
   }
   if(f.type==="range"){
     return '<div class="field"><label for="'+id+'">'+f.label+'</label><input id="'+id+'" name="'+f.k+'" type="range" min="'+f.min+'" max="'+f.max+'" value="'+(f.def||0)+'"></div>';
@@ -2071,52 +2499,155 @@ function fieldHtml(f){
   return '<div class="field"><label for="'+id+'">'+f.label+'</label><input id="'+id+'" name="'+f.k+'" type="'+type+'"'+extra
     +' placeholder="'+(f.ph||"")+'"'+(f.def!==undefined&&f.def!==null?' value="'+f.def+'"':"")+"></div>";
 }
+function renderFileList(f){
+  var list=$("fl_"+f.k),input=$("f_"+f.k);
+  if(!list||!input)return;
+  var files=Array.prototype.slice.call(input.files||[]);
+  list.innerHTML=files.map(function(file){
+    return '<div class="file-chip">'+svgIcon(UI_ICONS.file)
+      +'<span class="fn">'+esc(file.name)+'</span><span class="fs">'+fmtSize(file.size)+"</span></div>";
+  }).join("");
+}
+function bindDropzones(){
+  if(!current)return;
+  current.fields.filter(function(f){return f.type==="file";}).forEach(function(f){
+    var input=$("f_"+f.k);if(!input)return;
+    var zone=input.closest(".dropzone");
+    input.addEventListener("change",function(){renderFileList(f);});
+    if(zone){
+      zone.addEventListener("click",function(e){
+        if(e.target!==input)input.click();
+      });
+      ["dragenter","dragover"].forEach(function(ev){
+        zone.addEventListener(ev,function(e){e.preventDefault();e.stopPropagation();zone.classList.add("over");});
+      });
+      ["dragleave","drop"].forEach(function(ev){
+        zone.addEventListener(ev,function(e){e.preventDefault();e.stopPropagation();zone.classList.remove("over");});
+      });
+      zone.addEventListener("drop",function(e){
+        var files=e.dataTransfer&&e.dataTransfer.files;
+        if(files&&files.length)assignFiles(f,files);
+      });
+    }
+  });
+}
+function assignFiles(f,files){
+  var input=$("f_"+f.k);if(!input)return false;
+  try{
+    var dt=new DataTransfer();
+    Array.prototype.forEach.call(files,function(file){
+      if(f.multiple||dt.files.length===0)dt.items.add(file);
+    });
+    input.files=dt.files;
+    renderFileList(f);
+    toast(L("الملف جاهز: ","File ready: ")+files[0].name);
+    return true;
+  }catch(err){
+    showError(L("المتصفح ده مش بيدعم السحب والإفلات هنا، اختار الملف بالضغط على منطقة الرفع.","Drag & drop is not supported here, tap the upload area instead."));
+    return false;
+  }
+}
+function syncToolFav(){
+  var sh=$("toolShareBtn");if(sh&&!sh.innerHTML)sh.innerHTML=svgIcon(UI_ICONS.share,2);
+  var btn=$("toolFavBtn");if(!btn)return;
+  var on=current&&favTools[current.id];
+  btn.innerHTML='<span style="font-size:1.25rem;line-height:1;color:'+(on?"var(--accent)":"inherit")+'">'+(on?"★":"☆")+"</span>";
+  btn.setAttribute("aria-pressed",on?"true":"false");
+}
+var BASE_TITLE=document.title;
 function openTool(id){
   var t=TOOLS.filter(function(x){return x.id===id;})[0];
   if(!t)return;
-  current=t;stopTimer();
+  current=t;stopTimer();setBusy(false);
   openCats[t.cat]=true;
   renderSidebar();
-  closeSidebar();
+  closeSidebar();hideSuggest();
   recentTools=[id].concat(recentTools.filter(function(x){return x!==id;})).slice(0,6);
   renderRecent();
+  var c=CATS.filter(function(x){return x.id===t.cat;})[0];
+  $("crumbs").innerHTML='<button type="button" data-crumb="home">'+L("الرئيسية","Home")+'</button>'
+    +'<span class="sep">/</span><button type="button" data-crumb="'+t.cat+'">'+esc(c?catName(c):"")+'</button>'
+    +'<span class="sep">/</span><span aria-current="page">'+esc(toolTitle(t))+"</span>";
+  $("crumbs").querySelectorAll("[data-crumb]").forEach(function(el){
+    el.addEventListener("click",function(){selectCat(el.getAttribute("data-crumb"));});
+  });
+  var ico=$("toolIco");
+  ico.innerHTML=svgIcon(c?c.icon:"");
+  ico.style.setProperty("--cc",catColor(t.cat));
+  ico.parentElement.style.setProperty("--cc",catColor(t.cat));
+  $("toolBadges").innerHTML=badgesHtml(t)
+    +'<span class="badge catb">'+esc(c?catName(c):"")+"</span>";
   $("dropHint").style.display=t.fields.some(function(f){return f.type==="file";})?"block":"none";
-  $("homeView").style.display="none";$("hero").style.display="none";
+  $("homeView").style.display="none";
   $("toolView").style.display="block";
   $("toolTitle").textContent=toolTitle(t);
   $("toolDesc").textContent=t.desc;
   $("toolFields").innerHTML=t.fields.map(fieldHtml).join("");
+  bindDropzones();
   $("runBtn").textContent=LANG==="en"?"Run tool":(t.runLabel||"احسب");
   $("toolResult").className="result";$("toolResult").innerHTML="";
   $("toolErr").className="err";$("copyBtn").style.display="none";
   $("dlResultBtn").style.display="none";$("shareBtn").style.display="none";
   lastResultText="";
-  var rel=TOOLS.filter(function(x){return x.cat===t.cat&&x.id!==t.id;}).slice(0,4);
+  syncToolFav();
+  var rel=TOOLS.filter(function(x){return x.cat===t.cat&&x.id!==t.id;})
+    .sort(function(a,b){return (b.hot?1:0)-(a.hot?1:0);}).slice(0,4);
   $("relatedGrid").innerHTML=rel.map(toolCard).join("");
   bindCards($("relatedGrid"));
+  document.title=toolTitle(t)+" | "+L("خدمات إسلام القيصر","Islam Al Qaisar Tools");
+  try{history.replaceState(null,"","#tool="+id);}catch(e){}
+  syncNav();
   window.scrollTo({top:0,behavior:"smooth"});
-  var first=$("toolFields").querySelector("input,select,textarea");
-  if(first&&window.innerWidth>700)first.focus();
+  var first=$("toolFields").querySelector("input:not([type=file]),select,textarea");
+  if(first&&window.innerWidth>700)first.focus({preventScroll:true});
 }
-function closeTool(){
-  stopTimer();current=null;
+function closeTool(keepView){
+  stopTimer();current=null;setBusy(false);
   renderSidebar();
   $("toolView").style.display="none";
-  $("homeView").style.display="block";$("hero").style.display="block";
-  window.scrollTo({top:0,behavior:"smooth"});
+  $("homeView").style.display="block";
+  document.title=BASE_TITLE;
+  try{history.replaceState(null,"","#");}catch(e){}
+  if(!keepView){
+    renderCatalog();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  syncNav();
+}
+var busyTimer=null,runLabelCache="";
+function setBusy(on){
+  var btn=$("runBtn");if(!btn)return;
+  clearTimeout(busyTimer);
+  if(on){
+    if(!btn.disabled)runLabelCache=btn.textContent;
+    btn.disabled=true;
+    btn.innerHTML='<span class="spinner" aria-hidden="true"></span>'+L("جاري التنفيذ…","Working…");
+    busyTimer=setTimeout(function(){setBusy(false);},90000);
+  }else{
+    btn.disabled=false;
+    if(runLabelCache)btn.textContent=runLabelCache;
+    else if(current)btn.textContent=LANG==="en"?"Run tool":(current.runLabel||"احسب");
+  }
 }
 function showError(msg){
+  setBusy(false);
   var e=$("toolErr");e.textContent=msg;e.className="err show";
   $("toolResult").className="result";$("copyBtn").style.display="none";
   $("dlResultBtn").style.display="none";$("shareBtn").style.display="none";
 }
 function showResult(html){
+  if(String(html).indexOf("جاري")<0)setBusy(false);
   $("toolErr").className="err";
   var r=$("toolResult");r.innerHTML=html;r.className="result show";
   lastResultText=r.innerText.replace(/\n{2,}/g,"\n").trim();
-  $("copyBtn").style.display="inline-block";
-  $("dlResultBtn").style.display="inline-block";
-  $("shareBtn").style.display=navigator.share?"inline-block":"none";
+  $("copyBtn").style.display="inline-flex";
+  $("dlResultBtn").style.display="inline-flex";
+  $("shareBtn").style.display=navigator.share?"inline-flex":"none";
+  if(String(html).indexOf("جاري")<0){
+    var rect=r.getBoundingClientRect();
+    if(rect.top>window.innerHeight-120)
+      setTimeout(function(){r.scrollIntoView({behavior:"smooth",block:"start"});},60);
+  }
 }
 function gather(){
   var v={};
@@ -2126,6 +2657,7 @@ function gather(){
   });
   return v;
 }
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
 
 /* ---------- custom tools ---------- */
 function runImage(v){
@@ -3576,79 +4108,138 @@ function runExcelDash(v){
   }).catch(function(e){showError(typeof e==="string"?e:"مش قادرين نقرأ الملف، تأكد إنه Excel أو CSV سليم.");});
 }
 
+/* ---------- lazy libraries (loaded only when a tool needs them) ---------- */
+var LIB_URLS={
+ qrcode:"https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js",
+ pdflib:"https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js",
+ xlsx:"https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",
+ tesseract:"https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js",
+ pdfjs:"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+ jszip:"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js",
+ jsbarcode:"https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js",
+ jsqr:"https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js",
+ mammoth:"https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"
+};
+var libPromises={};
+function loadLib(name){
+  if(!libPromises[name]){
+    libPromises[name]=new Promise(function(resolve,reject){
+      var s=document.createElement("script");
+      s.src=LIB_URLS[name];s.async=true;
+      s.onload=function(){resolve();};
+      s.onerror=function(){delete libPromises[name];reject(new Error(name));};
+      document.head.appendChild(s);
+    });
+  }
+  return libPromises[name];
+}
+var TOOL_LIBS={
+ qr:["qrcode"],qradv:["qrcode"],ocr:["tesseract"],
+ pdfmerge:["pdflib"],pdfsplit:["pdflib"],imgpdf:["pdflib"],pdfops:["pdflib"],
+ pdfwatermark:["pdflib"],pdfnumbers:["pdflib"],pdfmeta:["pdflib"],textpdf:["pdflib"],
+ pdfcompress:["pdfjs","pdflib"],pdf2img:["pdfjs"],pdftext:["pdfjs"],
+ pdfcompare:["pdfjs"],pdfsearch:["pdfjs"],
+ excel:["xlsx"],excelmerge:["xlsx"],exceldash:["xlsx"],
+ docxtext:["mammoth"],zipmake:["jszip"],zipopen:["jszip"],
+ barcode:["jsbarcode"],qrscan:["jsqr"]
+};
+var CUSTOM_RUN={
+ image:runImage,qr:runQr,pomodoro:runPomodoro,editor:runEditor,batch:runBatch,ocr:runOcr,
+ pdfmerge:runPdfMerge,pdfsplit:runPdfSplit,imgpdf:runImgPdf,excel:runExcel,qradv:runQrAdv,
+ cv:runCv,pdfops:runPdfOps,pdfwatermark:runPdfWatermark,pdfnumbers:runPdfNumbers,
+ pdfmeta:runPdfMeta,pdfcompress:runPdfCompress,pdf2img:runPdf2Img,pdftext:runPdfText,
+ pdfcompare:runPdfCompare,pdfsearch:runPdfSearch,textpdf:runTextPdf,docxtext:runDocxText,
+ zipmake:runZipMake,zipopen:runZipOpen,filehash:runFileHash,hashtext:runHashText,
+ signpad:runSignPad,imgcrop:runImgCrop,imgcolors:runImgColors,imgcollage:runImgCollage,
+ imgwm:runImgWm,imgbg:runImgBg,barcode:runBarcode,qrscan:runQrScan,
+ videoframe:runVideoFrame,videotrim:runVideoTrim,audiotool:runAudioTool,
+ audiomerge:runAudioMerge,voicerecord:runVoiceRecord,tts:runTts,stt:runStt,
+ excelmerge:runExcelMerge,exceldash:runExcelDash
+};
+
 /* ---------- events ---------- */
 $("toolForm").addEventListener("submit",function(e){
   e.preventDefault();
   if(!current)return;
-  try{
-    var v=gather();
-    if(current.custom==="image")runImage(v);
-    else if(current.custom==="qr")runQr(v);
-    else if(current.custom==="pomodoro")runPomodoro(v);
-    else if(current.custom==="editor")runEditor(v);
-    else if(current.custom==="batch")runBatch(v);
-    else if(current.custom==="ocr")runOcr(v);
-    else if(current.custom==="pdfmerge")runPdfMerge(v);
-    else if(current.custom==="pdfsplit")runPdfSplit(v);
-    else if(current.custom==="imgpdf")runImgPdf(v);
-    else if(current.custom==="excel")runExcel(v);
-    else if(current.custom==="qradv")runQrAdv(v);
-    else if(current.custom==="cv")runCv(v);
-    else if(current.custom==="pdfops")runPdfOps(v);
-    else if(current.custom==="pdfwatermark")runPdfWatermark(v);
-    else if(current.custom==="pdfnumbers")runPdfNumbers(v);
-    else if(current.custom==="pdfmeta")runPdfMeta(v);
-    else if(current.custom==="pdfcompress")runPdfCompress(v);
-    else if(current.custom==="pdf2img")runPdf2Img(v);
-    else if(current.custom==="pdftext")runPdfText(v);
-    else if(current.custom==="pdfcompare")runPdfCompare(v);
-    else if(current.custom==="pdfsearch")runPdfSearch(v);
-    else if(current.custom==="textpdf")runTextPdf(v);
-    else if(current.custom==="docxtext")runDocxText(v);
-    else if(current.custom==="zipmake")runZipMake(v);
-    else if(current.custom==="zipopen")runZipOpen(v);
-    else if(current.custom==="filehash")runFileHash(v);
-    else if(current.custom==="hashtext")runHashText(v);
-    else if(current.custom==="signpad")runSignPad(v);
-    else if(current.custom==="imgcrop")runImgCrop(v);
-    else if(current.custom==="imgcolors")runImgColors(v);
-    else if(current.custom==="imgcollage")runImgCollage(v);
-    else if(current.custom==="imgwm")runImgWm(v);
-    else if(current.custom==="imgbg")runImgBg(v);
-    else if(current.custom==="barcode")runBarcode(v);
-    else if(current.custom==="qrscan")runQrScan(v);
-    else if(current.custom==="videoframe")runVideoFrame(v);
-    else if(current.custom==="videotrim")runVideoTrim(v);
-    else if(current.custom==="audiotool")runAudioTool(v);
-    else if(current.custom==="audiomerge")runAudioMerge(v);
-    else if(current.custom==="voicerecord")runVoiceRecord(v);
-    else if(current.custom==="tts")runTts(v);
-    else if(current.custom==="stt")runStt(v);
-    else if(current.custom==="excelmerge")runExcelMerge(v);
-    else if(current.custom==="exceldash")runExcelDash(v);
-    else showResult(current.run(v));
-  }catch(err){showError(typeof err==="string"?err:"حصلت مشكلة، راجع الأرقام وجرّب تاني.");}
+  var v;
+  try{v=gather();}catch(err){showError(L("حصلت مشكلة، راجع المدخلات وجرّب تاني.","Something went wrong, check your inputs."));return;}
+  setBusy(true);
+  var libs=(current.custom&&TOOL_LIBS[current.custom])||[];
+  Promise.all(libs.map(loadLib)).then(function(){
+    try{
+      if(current.custom&&CUSTOM_RUN[current.custom])CUSTOM_RUN[current.custom](v);
+      else showResult(current.run(v));
+    }catch(err){
+      showError(typeof err==="string"?err:L("حصلت مشكلة، راجع الأرقام وجرّب تاني.","Something went wrong, check the numbers and try again."));
+    }
+  }).catch(function(){
+    showError(L("مش قادرين نحمّل مكتبة الأداة دلوقتي — تأكد من الاتصال وجرّب تاني.","Could not load the tool library — check your connection and try again."));
+  });
 });
 $("copyBtn").addEventListener("click",function(){
   if(!lastResultText)return;
-  var btn=$("copyBtn");
-  function done(){btn.textContent="اتنسخت ✓";setTimeout(function(){btn.textContent="انسخ النتيجة";},1800);}
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(lastResultText).then(done,function(){fallbackCopy();});
-  }else fallbackCopy();
-  function fallbackCopy(){
-    var ta=document.createElement("textarea");ta.value=lastResultText;
+  copyText(lastResultText,function(){toast(L("اتنسخت النتيجة ✓","Result copied ✓"));});
+});
+function copyText(text,done){
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;
+    ta.style.position="fixed";ta.style.opacity="0";
     document.body.appendChild(ta);ta.select();
     try{document.execCommand("copy");done();}catch(e){}
     ta.remove();
   }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,fallback);
+  }else fallback();
+}
+$("dlResultBtn").addEventListener("click",function(){
+  if(!lastResultText||!current)return;
+  downloadBlob(new Blob([current.title+"\n\n"+lastResultText],
+    {type:"text/plain;charset=utf-8"}),"result-islam-alqaisar.txt");
+  toast(L("بدأ تنزيل النتيجة","Download started"));
 });
-$("backBtn").addEventListener("click",closeTool);
-$("welcomeCats").addEventListener("click",function(e){
-  var b=e.target.closest("[data-wcat]");if(!b)return;
-  selectCat(b.getAttribute("data-wcat"));
+$("shareBtn").addEventListener("click",function(){
+  if(!lastResultText||!navigator.share)return;
+  navigator.share({title:current?current.title:L("خدمات إسلام القيصر","Islam Al Qaisar Tools"),text:lastResultText})
+    .catch(function(){});
 });
-$("welcomeBtn").addEventListener("click",openSidebar);
+$("toolShareBtn").addEventListener("click",function(){
+  if(!current)return;
+  var text=toolTitle(current)+" — "+L("خدمات إسلام القيصر","Islam Al Qaisar Tools")+"\n"+current.desc;
+  if(navigator.share){
+    navigator.share({title:toolTitle(current),text:text}).catch(function(){});
+  }else{
+    copyText(text,function(){toast(L("اتنسخ وصف الأداة — الصقه في أي مكان للمشاركة","Tool description copied for sharing"));});
+  }
+});
+$("toolFavBtn").addEventListener("click",function(){
+  if(current)toggleFav(current.id);
+});
+$("backBtn").addEventListener("click",function(){closeTool();});
+$("brandBtn").addEventListener("click",goHome);
+$("navHome").addEventListener("click",goHome);
+$("navTools").addEventListener("click",function(){selectCat("all");});
+$("navHot").addEventListener("click",function(){selectCat("hot");});
+$("navFresh").addEventListener("click",function(){selectCat("fresh");});
+$("navFav").addEventListener("click",function(){selectCat("fav");});
+$("ctaAll").addEventListener("click",function(){selectCat("all");});
+$("ctaHot").addEventListener("click",function(){selectCat("hot");});
+document.querySelectorAll("[data-goto]").forEach(function(el){
+  el.addEventListener("click",function(){selectCat(el.getAttribute("data-goto"));});
+});
+document.addEventListener("click",function(e){
+  var w=e.target.closest("[data-wcat]");
+  if(w){selectCat(w.getAttribute("data-wcat"));return;}
+  var m=e.target.closest("[data-modal]");
+  if(m){var d=$(m.getAttribute("data-modal"));if(d&&d.showModal)d.showModal();return;}
+  var cl=e.target.closest("[data-close]");
+  if(cl){var dlg=cl.closest("dialog");if(dlg)dlg.close();}
+});
+document.querySelectorAll("dialog.modal").forEach(function(d){
+  d.addEventListener("click",function(e){
+    if(e.target===d)d.close();
+  });
+});
 $("sideNav").addEventListener("click",function(e){
   var tool=e.target.closest("[data-side-tool]");
   if(tool){openTool(tool.getAttribute("data-side-tool"));return;}
@@ -3665,48 +4256,79 @@ $("sideNav").addEventListener("click",function(e){
 $("menuBtn").addEventListener("click",openSidebar);
 $("sideClose").addEventListener("click",closeSidebar);
 $("sideOverlay").addEventListener("click",closeSidebar);
-document.addEventListener("keydown",function(e){
-  if(e.key==="Escape")closeSidebar();
+$("bottomNav").addEventListener("click",function(e){
+  var b=e.target.closest("[data-bnav]");if(!b)return;
+  var k=b.getAttribute("data-bnav");
+  if(k==="home")goHome();
+  else if(k==="cats")openSidebar();
+  else if(k==="fav")selectCat("fav");
+  else if(k==="search"){
+    if(current)closeTool();
+    window.scrollTo({top:0,behavior:"smooth"});
+    setTimeout(function(){$("searchInput").focus();},350);
+  }
 });
 $("searchForm").addEventListener("submit",function(e){
   e.preventDefault();
+  var items=$("suggestBox").querySelectorAll("[data-suggest]");
+  if(suggestIdx>=0&&items[suggestIdx]){
+    hideSuggest();openTool(items[suggestIdx].getAttribute("data-suggest"));return;
+  }
   query=$("searchInput").value.trim();
+  hideSuggest();
+  if(current)closeTool(true);
   renderCatalog();
   scrollToCatalog();
 });
 $("searchInput").addEventListener("input",function(){
-  query=this.value.trim();renderCatalog();
+  query=this.value.trim();
+  if(current)closeTool(true);
+  renderCatalog();
+  renderSuggest();
 });
-$("navTools").addEventListener("click",function(){
-  selectCat("all");
+$("searchInput").addEventListener("keydown",function(e){
+  if(e.key==="ArrowDown"){e.preventDefault();moveSuggest(1);}
+  else if(e.key==="ArrowUp"){e.preventDefault();moveSuggest(-1);}
+  else if(e.key==="Escape"){hideSuggest();this.blur();}
 });
-
-
-$("dlResultBtn").addEventListener("click",function(){
-  if(!lastResultText||!current)return;
-  downloadBlob(new Blob([current.title+"\n\n"+lastResultText],
-    {type:"text/plain;charset=utf-8"}),"result-islam-alqaisar.txt");
+document.addEventListener("click",function(e){
+  if(!e.target.closest(".search-wrap"))hideSuggest();
 });
-$("shareBtn").addEventListener("click",function(){
-  if(!lastResultText||!navigator.share)return;
-  navigator.share({title:current?current.title:"إسلام القيصر",text:lastResultText})
-    .catch(function(){});
+document.addEventListener("keydown",function(e){
+  var tag=document.activeElement&&document.activeElement.tagName;
+  var typing=/INPUT|TEXTAREA|SELECT/.test(tag||"");
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){
+    e.preventDefault();
+    if(current)closeTool();
+    window.scrollTo({top:0,behavior:"smooth"});
+    setTimeout(function(){$("searchInput").focus();$("searchInput").select();},current?350:60);
+  }
+  else if(e.key==="/"&&!typing){
+    e.preventDefault();
+    if(current)closeTool();
+    $("searchInput").focus();
+  }
+  else if(e.key==="Escape"){
+    if(document.body.classList.contains("side-open"))closeSidebar();
+    else if(current)closeTool();
+  }
 });
+function syncThemeBtn(){
+  var root=document.documentElement;
+  var dark=root.getAttribute("data-theme")==="dark"
+    ||(!root.getAttribute("data-theme")
+      &&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  $("themeBtn").innerHTML=svgIcon(dark?UI_ICONS.sun:UI_ICONS.moon,2);
+  $("themeBtn").setAttribute("aria-label",dark?L("الوضع النهاري","Light mode"):L("الوضع الليلي","Dark mode"));
+}
 $("themeBtn").addEventListener("click",function(){
   var root=document.documentElement;
   var dark=root.getAttribute("data-theme")==="dark"
     ||(!root.getAttribute("data-theme")
       &&window.matchMedia("(prefers-color-scheme: dark)").matches);
   root.setAttribute("data-theme",dark?"light":"dark");
-  $("themeBtn").textContent=dark?"🌙":"☀️";
-});
-document.addEventListener("keydown",function(e){
-  if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
-    e.preventDefault();
-    closeTool();
-    $("searchInput").focus();
-  }
-  if(e.key==="Escape"&&current)closeTool();
+  syncThemeBtn();
+  toast(dark?L("الوضع النهاري","Light mode"):L("الوضع الليلي","Dark mode"));
 });
 (function(){
   var box=document.querySelector(".tool-box");
@@ -3723,20 +4345,14 @@ document.addEventListener("keydown",function(e){
     var fileFields=current.fields.filter(function(f){return f.type==="file";});
     if(!fileFields.length)return;
     var target=fileFields.filter(function(f){return f.multiple;})[0]||fileFields[0];
-    var input=$("f_"+target.k);
-    try{
-      var dt=new DataTransfer();
-      Array.prototype.forEach.call(files,function(f){
-        if(target.multiple||dt.files.length===0)dt.items.add(f);
-      });
-      input.files=dt.files;
-      showResult(big("الملف جاهز: "+esc(files[0].name))
-        +note("اضغط زرار التنفيذ عشان تبدأ المعالجة."));
-    }catch(err){
-      showError("المتصفح ده مش بيدعم السحب والإفلات هنا، اختار الملف من الخانة.");
-    }
+    assignFiles(target,files);
   });
 })();
+window.addEventListener("hashchange",function(){
+  var m=/#tool=([a-z0-9]+)/.exec(location.hash||"");
+  if(m&&(!current||current.id!==m[1]))openTool(m[1]);
+  else if(!m&&current)closeTool();
+});
 
 /* ---------- Arabic / English interface ---------- */
 var LANG="ar";
@@ -3786,7 +4402,7 @@ sortlines:"Sort Lines & Remove Duplicates",csvjson:"CSV to JSON Converter",
 paint:"Paint Quantity Calculator",tiles:"Tiles Calculator",invoice:"Invoice Generator",
 vat:"VAT Calculator",goldcalc:"Gold Price & Making Charges",
 inflation:"Inflation & Purchasing Power",endservice:"End of Service Calculator",
-shipping:"Shipping Cost Calculator",electricity:"Electricity Bill Calculator",
+shipping:"Shipping Cost Calculator",fuelcost:"Trip & Fuel Cost Calculator",
 wedding:"Wedding Budget Calculator",travel:"Travel Budget Calculator",
 productcost:"Product Cost Calculator",unitprice:"Unit Price Comparison",
 summarize:"Extractive Text Summarizer",comparetext:"Compare Two Texts",
@@ -3830,63 +4446,94 @@ cvimprove:"Improve CV Experience Wording",cvextract:"Extract Data from Old CV"
 function toolTitle(t){return LANG==="en"&&EN_TITLES[t.id]?EN_TITLES[t.id]:t.title;}
 function catName(c){return LANG==="en"&&EN_CATS[c.id]?EN_CATS[c.id][0]:c.name;}
 function catDesc(c){return LANG==="en"&&EN_CATS[c.id]?EN_CATS[c.id][1]:c.desc;}
+
 var UI_TEXT={
- ar:{navTools:"كل الأدوات",sideTitle:"قائمة الأدوات",sideFoot:"كل الأدوات مجانية وبدون تسجيل",
-  welcomeTitle:"اختار أداتك من القائمة الجانبية",
-  welcomeText:"الشاشة هادية لحد ما تختار: افتح القائمة الجانبية، اختار القسم، وبعدين اضغط على الأداة اللي محتاجها وهتفتح هنا على طول. أو دوّر عليها من البحث اللي فوق، أو اختار قسم من هنا:",
-  welcomeBtn:"افتح القائمة الجانبية",
-  heroTitle:"كل الأدوات اللي محتاجها.. في مكان واحد",
-  heroText:"دوّر على الأداة اللي محتاجها وافتحها على طول — مجاناً ومن غير تسجيل.",
+ ar:{brandName:"خدمات إسلام القيصر",brandTag:"منصة الأدوات الرقمية العربية",
+  sideTitle:"خدمات إسلام القيصر",sideFoot:"كل الأدوات مجانية وبدون تسجيل",
+  navHome:"الرئيسية",navTools:"جميع الأدوات",navHot:"الأكثر استخدامًا",navFresh:"الأدوات الجديدة",navFav:"المفضلة",
+  heroBadge:"منصة عربية مجانية بالكامل",
+  heroTitle:'كل أدواتك الرقمية <span class="hl">في مكان واحد</span>',
+  heroText:"منصة عربية متكاملة لتحويل الملفات وتحرير الصور وإنشاء المستندات ومعالجة PDF والفيديو، بأدوات مجانية وسهلة وسريعة — وملفاتك لا تغادر جهازك.",
   searchBtn:"ابحث",searchPh:"دوّر على أداة… مثال: زكاة، PDF، سيرة ذاتية، ضغط صورة",
-  statToolsLabel:"أداة مجانية",statCatsLabel:"أقسام",statNoSignup:"بدون تسجيل",
-  statPrivacy:"بياناتك ما بتطلعش من جهازك",popularLabel:"ابدأ من هنا:",
-  recentTitle:"آخر أدوات فتحتها",relatedTitle:"أدوات تانية في نفس القسم",
-  backBtn:"→ رجوع",copyBtn:"انسخ النتيجة",
-  dlResultBtn:"نزّل النتيجة TXT",shareBtn:"شارك النتيجة",langBtn:"EN"},
- en:{navTools:"All tools",sideTitle:"Tools menu",sideFoot:"All tools are free, no sign-up",
-  welcomeTitle:"Pick your tool from the side menu",
-  welcomeText:"The screen stays clear until you choose: open the side menu, pick a category, then tap the tool you need and it opens right here. Or search for it above, or pick a category here:",
-  welcomeBtn:"Open the side menu",
-  heroTitle:"Every tool you need.. in one place",
-  heroText:"Search for the tool you need and open it right away — free, no sign-up.",
+  ctaAll:"استكشف جميع الأدوات",ctaHot:"الأدوات الأكثر استخدامًا",
+  statToolsLabel:"أداة مجانية",statCatsLabel:"قسمًا متخصصًا",statNoSignup:"مجاني وبدون تسجيل",
+  popularLabel:"ابدأ من هنا:",recentTitle:"آخر أدوات فتحتها",
+  catsTitle:"أقسام الخدمات",catsText:"اختار القسم اللي محتاجه، أو افتح الأداة مباشرة من القائمة الجانبية.",
+  hotTitle:"الأدوات الأكثر استخدامًا",hotText:"الأدوات اللي الناس بتفتحها كل يوم.",hotAll:"عرض الكل",
+  freshTitle:"أدوات جديدة",freshText:"أحدث الأدوات المضافة للمنصة.",freshAll:"عرض الكل",
+  relatedTitle:"أدوات مرتبطة",backBtn:"→ رجوع لكل الأدوات",
+  copyBtn:"انسخ النتيجة",dlResultBtn:"نزّل النتيجة TXT",shareBtn:"شارك النتيجة",
+  dropHint:"تقدر تسحب ملفك وتفلته هنا بدل ما تدوّر عليه. الملف بيتمعالج على جهازك ومش بيتبعت لأي خادم.",
+  footBrand:"خدمات إسلام القيصر",
+  footText:"منصة أدوات رقمية عربية مجانية. ملفاتك تُعالج داخل متصفحك ولا تُرفع إلى أي خادم.",
+  footCatsTitle:"أقسام الخدمات",footLinksTitle:"روابط مهمة",
+  footAbout:"من نحن",footPrivacy:"سياسة الخصوصية",footTerms:"شروط الاستخدام",
+  footNote:"النتائج إرشادية، راجعها قبل الاعتماد عليها في قرارات مهمة.",
+  langBtn:"EN"},
+ en:{brandName:"Islam Al Qaisar Tools",brandTag:"Arabic Digital Tools Platform",
+  sideTitle:"Islam Al Qaisar Tools",sideFoot:"All tools are free, no sign-up",
+  navHome:"Home",navTools:"All tools",navHot:"Most used",navFresh:"New tools",navFav:"Favorites",
+  heroBadge:"A fully free Arabic platform",
+  heroTitle:'All your digital tools <span class="hl">in one place</span>',
+  heroText:"A complete Arabic platform to convert files, edit images, create documents and process PDF and video — free, easy and fast, and your files never leave your device.",
   searchBtn:"Search",searchPh:"Search for a tool… e.g. zakat, PDF, CV, compress image",
-  statToolsLabel:"free tools",statCatsLabel:"categories",statNoSignup:"No sign-up",
-  statPrivacy:"Your data never leaves your device",popularLabel:"Start here:",
-  recentTitle:"Recently opened",relatedTitle:"More tools in this category",
-  backBtn:"← Back",copyBtn:"Copy result",
-  dlResultBtn:"Download result TXT",shareBtn:"Share result",langBtn:"عربي"}
+  ctaAll:"Explore all tools",ctaHot:"Most used tools",
+  statToolsLabel:"free tools",statCatsLabel:"specialized categories",statNoSignup:"free, no sign-up",
+  popularLabel:"Start here:",recentTitle:"Recently opened",
+  catsTitle:"Service categories",catsText:"Pick the category you need, or open a tool directly from the side menu.",
+  hotTitle:"Most used tools",hotText:"The tools people open every day.",hotAll:"View all",
+  freshTitle:"New tools",freshText:"The latest tools added to the platform.",freshAll:"View all",
+  relatedTitle:"Related tools",backBtn:"← Back to all tools",
+  copyBtn:"Copy result",dlResultBtn:"Download result TXT",shareBtn:"Share result",
+  dropHint:"You can drag & drop your file here. It is processed on your device and never sent to a server.",
+  footBrand:"Islam Al Qaisar Tools",
+  footText:"A free Arabic digital tools platform. Your files are processed in your browser and never uploaded.",
+  footCatsTitle:"Service categories",footLinksTitle:"Important links",
+  footAbout:"About us",footPrivacy:"Privacy policy",footTerms:"Terms of use",
+  footNote:"Results are indicative — review them before important decisions.",
+  langBtn:"عربي"}
 };
 function applyLang(){
   var t=UI_TEXT[LANG];
   document.documentElement.lang=LANG;
   document.documentElement.dir=LANG==="en"?"ltr":"rtl";
-  ["navTools","sideTitle","sideFoot","welcomeTitle","welcomeText","welcomeBtn","heroTitle","heroText","searchBtn",
-   "statToolsLabel","statCatsLabel","statNoSignup","statPrivacy","popularLabel",
-   "recentTitle","relatedTitle","backBtn","copyBtn","dlResultBtn","shareBtn","langBtn"]
-   .forEach(function(id){var el=$(id);if(el)el.textContent=t[id];});
-  $("searchInput").placeholder=t.searchPh;
+  Object.keys(t).forEach(function(id){
+    var el=$(id);if(!el)return;
+    if(id==="heroTitle")el.innerHTML=t[id];
+    else if(id==="searchPh")$("searchInput").placeholder=t[id];
+    else el.textContent=t[id];
+  });
+  $("langBtn").setAttribute("aria-label",LANG==="en"?"العربية":"English");
+  document.querySelectorAll("[data-bnav] span").forEach(function(el,i){
+    el.textContent=LANG==="en"?["Home","Categories","Search","Favorites"][i]
+      :["الرئيسية","الأقسام","بحث","المفضلة"][i];
+  });
   var pop=TOOLS.filter(function(x){return x.hot;}).slice(0,6);
   $("popularRow").querySelectorAll("[data-tool]").forEach(function(el){el.remove();});
   $("popularRow").insertAdjacentHTML("beforeend",
     pop.map(function(x){return '<button type="button" data-tool="'+x.id+'">'+esc(toolTitle(x))+"</button>";}).join(""));
   bindCards($("popularRow"));
-  renderNav();renderCatalog();renderRecent();
+  syncThemeBtn();
+  renderSidebar();renderHome();renderCatalog();
   if(current)openTool(current.id);
 }
 $("langBtn").addEventListener("click",function(){
   LANG=LANG==="ar"?"en":"ar";
   applyLang();
+  toast(LANG==="en"?"Interface language: English":"لغة الواجهة: العربية");
 });
 
 /* ---------- init ---------- */
-$("statTools").textContent=fmt(TOOLS.length);
+$("statTools").textContent=fmt(TOOLS.length)+"+";
 $("statCats").textContent=fmt(CATS.length);
-var pop=TOOLS.filter(function(t){return t.hot;}).slice(0,6);
-$("popularRow").insertAdjacentHTML("beforeend",
-  pop.map(function(t){return '<button type="button" data-tool="'+t.id+'">'+esc(toolTitle(t))+"</button>";}).join(""));
-bindCards($("popularRow"));
-renderNav();
-renderCatalog();
+$("footCopy").textContent="© "+new Date().getFullYear()+" "
+  +L("إسلام القيصر — جميع الحقوق محفوظة","Islam Al Qaisar — All rights reserved");
+syncThemeBtn();
+applyLang();
+(function(){
+  var m=/#tool=([a-z0-9]+)/.exec(location.hash||"");
+  if(m)openTool(m[1]);
+})();
 </script>
 </body>
 </html>
