@@ -45,7 +45,7 @@
 :root[data-theme="light"]{--bg:#f3f7f5;--surface:#ffffff;--surface2:#e8f0ec;--ink:#0e201b;--muted:#4f6a62;--line:#d9e4de;--brand:#0b6e5d;--brand-ink:#ffffff;--brand-dark:#07493d;--brand-deep:#053a30;--accent:#e8a13a;--accent-ink:#3a2703;--danger:#b3372f;--ok:#0b6e5d;--shadow-sm:0 2px 10px rgba(7,60,48,.07);--shadow:0 14px 36px rgba(7,60,48,.13)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);
+body{margin:0;display:flex;flex-direction:column;min-height:100vh;background:var(--bg);color:var(--ink);
   font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 h1,h2,h3{font-family:"Cairo",sans-serif;line-height:1.35}
@@ -53,6 +53,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+main.wrap{flex:1;width:100%}
 svg{display:block}
 .mark{width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:linear-gradient(140deg,var(--brand),var(--brand-dark));display:grid;place-items:center;color:var(--accent);box-shadow:var(--shadow-sm)}
 .mark svg{width:27px;height:27px}
@@ -110,15 +111,13 @@ svg{display:block}
 #langBtn{width:auto;flex-basis:auto;padding:0 13px}
 
 /* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;color:#fff;border-radius:24px;margin-top:20px;
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:24px;margin-top:clamp(20px,6vh,56px);
   background:linear-gradient(140deg,var(--brand-deep) 0%,var(--brand-dark) 48%,var(--brand) 115%)}
 .hero::before{content:"";position:absolute;inset:0;
   background-image:radial-gradient(rgba(255,255,255,.13) 1.2px,transparent 1.3px);background-size:26px 26px;
   mask-image:linear-gradient(115deg,transparent 30%,#000 95%);-webkit-mask-image:linear-gradient(115deg,transparent 30%,#000 95%)}
 .hero::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;inset-inline-end:-190px;top:-290px;border:70px solid rgba(255,255,255,.06)}
 .hero-in{position:relative;z-index:1;padding:46px 40px 40px;max-width:820px}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 14px;font-size:.86rem;font-weight:700;margin-bottom:16px}
-.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .hero h1{margin:0 0 10px;font-size:clamp(1.85rem,5vw,3rem);font-weight:900}
 .hero h1 .hl{color:var(--accent)}
 .hero p{margin:0 0 24px;max-width:640px;color:#dcf0e8;font-size:1.06rem}
@@ -147,24 +146,8 @@ svg{display:block}
 .cta:hover{background:rgba(255,255,255,.14)}
 .cta.primary{background:#fff;color:var(--brand-dark);border-color:#fff}
 .cta.primary:hover{background:#eaf5f0}
-.popular{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.popular span{color:#cdeadd;font-weight:600;font-size:.94rem}
-.popular button{min-height:38px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.06);color:#fff;padding:4px 15px;font-weight:600;transition:background .15s}
-.popular button:hover{background:rgba(255,255,255,.18)}
-.hero-stats{display:flex;flex-wrap:wrap;gap:0;margin-top:28px;border-top:1px solid rgba(255,255,255,.22);padding-top:20px}
-.hstat{padding-inline-end:26px;margin-inline-end:26px;border-inline-end:1px solid rgba(255,255,255,.22)}
-.hstat:last-child{border-inline-end:0}
-.hstat b{font-family:"Cairo",sans-serif;font-size:1.5rem;font-weight:900;display:block;line-height:1.2}
-.hstat span{color:#cdeadd;font-size:.88rem;font-weight:600}
 
 /* ---------- sections & cards ---------- */
-section.block{margin-top:40px;scroll-margin-top:calc(var(--header-h) + 14px)}
-.sec-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:16px}
-.sec-head .tx{flex:1;min-width:0}
-.sec-head h2{margin:0;font-size:1.5rem;font-weight:900}
-.sec-head p{margin:2px 0 0;color:var(--muted);font-size:.96rem}
-.view-all{min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);padding:6px 18px;font-weight:800;color:var(--brand);white-space:nowrap;transition:border-color .15s}
-.view-all:hover{border-color:var(--brand)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:14px}
 .grid>*{min-width:0}
 .card{position:relative;text-align:start;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px;min-height:158px;width:100%;min-width:0;overflow-wrap:break-word;transition:border-color .18s,transform .18s,box-shadow .18s}
@@ -191,26 +174,8 @@ html[dir="ltr"] .card:hover .go svg{transform:translateX(3px)}
 .cat-ico svg{width:26px;height:26px}
 .cat-head h2{margin:0;font-size:1.42rem;font-weight:900}
 .cat-head p{margin:0;color:var(--muted);font-size:.94rem}
-.cats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:14px}
-.wcat{display:flex;align-items:center;gap:13px;text-align:start;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px;width:100%;min-height:86px;transition:border-color .18s,transform .18s,box-shadow .18s}
-.wcat:hover{border-color:color-mix(in srgb,var(--cc,var(--brand)) 55%,var(--line));transform:translateY(-2px);box-shadow:var(--shadow-sm)}
-.wcat-tx{display:flex;flex-direction:column;line-height:1.45;min-width:0;flex:1}
-.wcat-tx b{font-family:"Cairo",sans-serif;font-weight:800;font-size:1.03rem}
-.wcat-tx small{color:var(--muted);font-size:.86rem}
-.wcat .ct{font-size:.8rem;font-weight:800;color:var(--cc,var(--brand));background:color-mix(in srgb,var(--cc,var(--brand)) 12%,var(--surface));border-radius:999px;padding:2px 11px;white-space:nowrap}
 .empty{display:none;text-align:center;padding:54px 16px;color:var(--muted);background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);margin-top:24px}
 .empty b{display:block;font-family:"Cairo",sans-serif;font-size:1.32rem;color:var(--ink);margin-bottom:6px}
-#recentRow{display:none;margin-top:26px}
-#recentRow h3{margin:0 0 10px;font-size:1.08rem}
-.recent-chips{display:flex;flex-wrap:wrap;gap:8px}
-.recent-chips button{min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);padding:5px 17px;font-weight:700;transition:border-color .15s,color .15s}
-.recent-chips button:hover{border-color:var(--brand);color:var(--brand)}
-.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:44px}
-.trust-item{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px}
-.trust-item .ti-ico{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--brand) 13%,var(--surface));color:var(--brand);display:grid;place-items:center;margin-bottom:11px}
-.trust-item .ti-ico svg{width:24px;height:24px}
-.trust-item b{font-family:"Cairo",sans-serif;font-weight:800;display:block;margin-bottom:3px}
-.trust-item p{margin:0;color:var(--muted);font-size:.92rem}
 
 /* ---------- tool view ---------- */
 #toolView{display:none;padding:24px 0 6px}
@@ -281,7 +246,7 @@ html[dir="ltr"] .card:hover .go svg{transform:translateX(3px)}
 
 /* ---------- footer / modal / toast / bottom nav ---------- */
 footer{border-top:1px solid var(--line);margin-top:56px;padding:36px 0 30px;background:var(--surface)}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:30px}
 .foot-brand{display:flex;gap:12px;align-items:flex-start}
 .foot-brand b{font-family:"Cairo",sans-serif;font-weight:900;font-size:1.05rem;display:block}
 .foot-brand p{margin:4px 0 0;color:var(--muted);font-size:.92rem;max-width:340px}
@@ -345,23 +310,17 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
   .card .d{font-size:.85rem}
   .card-ico{width:40px;height:40px;flex-basis:40px}
   .badge.free{display:none}
-  .cats-grid{grid-template-columns:1fr 1fr;gap:10px}
-  .wcat{padding:13px;min-height:78px}
-  .wcat .cat-ico{display:none}
   .searchbox>button{padding:0 18px}
-  .hstat{padding-inline-end:16px;margin-inline-end:16px}
-  .hstat b{font-size:1.25rem}
   .foot-grid{grid-template-columns:1fr}
-  .sec-head h2{font-size:1.3rem}
   .tool-head-actions{flex-basis:100%;justify-content:flex-start}
   .tool-head .card-ico{width:50px;height:50px;flex-basis:50px}
   .result .big{font-size:1.5rem}
   .result td:last-child{white-space:normal}
 }
-@media (max-width:380px){.grid{grid-template-columns:1fr}.cats-grid{grid-template-columns:1fr}}
+@media (max-width:380px){.grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .card,.wcat,.side-item .chev,.result.show,.sidebar,#sideOverlay,#toast{transition:none;animation:none}
+  .card,.side-item .chev,.result.show,.sidebar,#sideOverlay,#toast{transition:none;animation:none}
   .spinner{animation-duration:1.6s}
 }
 .tool-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
@@ -369,6 +328,7 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
 .tool-tabs button:hover{border-color:var(--brand);color:var(--brand)}
 .tool-tabs button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
 .tool-tabs-label{width:100%;font-weight:800;color:var(--muted);font-size:.9rem}
+@media (min-width:1024px){#heroMenuBtn{display:none}}
 </style>
 </head>
 <body>
@@ -398,10 +358,6 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
     </button>
     <nav class="topnav" aria-label="التنقل الرئيسي">
       <button type="button" class="nav-link" id="navHome">الرئيسية</button>
-      <button type="button" class="nav-link" id="navTools">جميع الأدوات</button>
-      <button type="button" class="nav-link" id="navHot">الأكثر استخدامًا</button>
-      <button type="button" class="nav-link" id="navFresh">الأدوات الجديدة</button>
-      <button type="button" class="nav-link" id="navFav">المفضلة</button>
       <button type="button" class="icon-btn" id="langBtn" aria-label="English">EN</button>
       <button type="button" class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي"></button>
     </nav>
@@ -412,9 +368,8 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
   <div id="homeView">
     <section class="hero" id="hero">
       <div class="hero-in">
-        <span class="hero-badge"><span class="dot" aria-hidden="true"></span><span id="heroBadge">منصة عربية مجانية بالكامل</span></span>
-        <h1 id="heroTitle">كل أدواتك الرقمية <span class="hl">في مكان واحد</span></h1>
-        <p id="heroText">منصة عربية متكاملة لتحويل الملفات وتحرير الصور وإنشاء المستندات ومعالجة PDF والفيديو، بأدوات مجانية وسهلة وسريعة منها أدوات ذكاء اصطناعي شغالة — وملفاتك لا تغادر جهازك.</p>
+        <h1 id="heroTitle">أدوات القيصر</h1>
+        <p id="heroText">اختار أداة من القائمة الجانبية، أو دوّر عليها بالبحث هنا. كل الأدوات مجانية وبدون تسجيل، وملفاتك لا تغادر جهازك.</p>
         <form class="searchbox search-wrap" id="searchForm" role="search" autocomplete="off">
           <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
           <input id="searchInput" type="search" placeholder="دوّر على أداة… مثال: زكاة، PDF، سيرة ذاتية، ضغط صورة" aria-label="ابحث عن أداة" aria-expanded="false" aria-controls="suggestBox">
@@ -423,46 +378,10 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
           <div class="suggest" id="suggestBox" role="listbox" aria-label="اقتراحات البحث"></div>
         </form>
         <div class="hero-cta">
-          <button type="button" class="cta primary" id="ctaAll">استكشف جميع الأدوات</button>
-          <button type="button" class="cta" id="ctaHot">الأدوات الأكثر استخدامًا</button>
-        </div>
-        <div class="popular" id="popularRow"><span id="popularLabel">ابدأ من هنا:</span></div>
-        <div class="hero-stats">
-          <div class="hstat"><b id="statTools">–</b><span id="statToolsLabel">أداة مجانية</span></div>
-          <div class="hstat"><b id="statCats">–</b><span id="statCatsLabel">قسمًا متخصصًا</span></div>
-          <div class="hstat"><b id="statFree">100%</b><span id="statNoSignup">مجاني وبدون تسجيل</span></div>
+          <button type="button" class="cta primary" id="heroMenuBtn">افتح قائمة الأدوات</button>
         </div>
       </div>
     </section>
-
-    <div id="recentRow"><h3 id="recentTitle">آخر أدوات فتحتها</h3><div class="recent-chips" id="recentChips"></div></div>
-
-    <div id="homeSections">
-      <section class="block" id="catsSection">
-        <div class="sec-head"><div class="tx"><h2 id="catsTitle">أقسام الأدوات</h2><p id="catsText">اختار القسم اللي محتاجه، أو افتح الأداة مباشرة من القائمة الجانبية.</p></div></div>
-        <div class="cats-grid" id="catsGrid"></div>
-      </section>
-
-      <section class="block" id="aiSection">
-        <div class="sec-head"><div class="tx"><h2 id="aiTitle">أدوات الذكاء الاصطناعي</h2><p id="aiText">مساعد ذكي وكاتب محتوى وملخص ومترجم ومصحح لغوي — اكتب واضغط، والرد يوصلك في ثواني.</p></div>
-        <button type="button" class="view-all" data-goto="ai" id="aiAll">عرض الكل</button></div>
-        <div class="grid" id="aiGrid"></div>
-      </section>
-
-      <section class="block" id="hotSection">
-        <div class="sec-head"><div class="tx"><h2 id="hotTitle">الأدوات الأكثر استخدامًا</h2><p id="hotText">الأدوات اللي الناس بتفتحها كل يوم.</p></div>
-        <button type="button" class="view-all" data-goto="hot" id="hotAll">عرض الكل</button></div>
-        <div class="grid" id="hotGrid"></div>
-      </section>
-
-      <section class="block" id="freshSection">
-        <div class="sec-head"><div class="tx"><h2 id="freshTitle">أدوات جديدة</h2><p id="freshText">أحدث الأدوات المضافة للمنصة.</p></div>
-        <button type="button" class="view-all" data-goto="fresh" id="freshAll">عرض الكل</button></div>
-        <div class="grid" id="freshGrid"></div>
-      </section>
-
-      <div class="trust" id="trustRow"></div>
-    </div>
 
     <div id="catalog"></div>
     <div class="empty" id="emptyState">
@@ -500,7 +419,7 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
       <div class="err" id="toolErr" role="alert"></div>
       <div class="result" id="toolResult" aria-live="polite"></div>
     </div>
-    <button class="back" type="button" id="backBtn">→ رجوع لكل الأدوات</button>
+    <button class="back" type="button" id="backBtn">→ رجوع</button>
     <div class="related">
       <h3 id="relatedTitle">أدوات مرتبطة</h3>
       <div class="grid" id="relatedGrid"></div>
@@ -514,10 +433,6 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
       <div class="foot-brand">
         <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18h18M4 18l-1-9 5 4 4-7 4 7 5-4-1 9z"/></svg></span>
         <div><b id="footBrand">أدوات القيصر</b><p id="footText">منصة أدوات رقمية عربية مجانية فيها أدوات ذكاء اصطناعي. ملفاتك تُعالج داخل متصفحك ولا تُرفع إلى أي خادم.</p></div>
-      </div>
-      <div>
-        <h3 id="footCatsTitle">أقسام الأدوات</h3>
-        <div class="foot-links" id="footCats"></div>
       </div>
       <div>
         <h3 id="footLinksTitle">روابط مهمة</h3>
@@ -538,9 +453,8 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
 
 <nav class="bottom-nav" id="bottomNav" aria-label="التنقل السريع">
   <button type="button" data-bnav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></button>
-  <button type="button" data-bnav="cats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>الأقسام</span></button>
+  <button type="button" data-bnav="cats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>الأدوات</span></button>
   <button type="button" data-bnav="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>بحث</span></button>
-  <button type="button" data-bnav="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg><span>المفضلة</span></button>
 </nav>
 
 <dialog class="modal" id="aboutModal" aria-labelledby="aboutTitle">
@@ -2168,7 +2082,7 @@ function resolveTool(id){
 /* ---------- platform UI ---------- */
 var activeCat=null, query=""; /* null = home; "all"|"hot"|"fresh"|"fav"|catId = catalog */
 var openCats={};
-var favTools={}, recentTools=[];
+var favTools={};
 var current=null, currentHub=null, lastResultText="", timerId=null;
 var CAT_COLORS={ai:"#4338ca",money:"#0b6e5d",time:"#2563eb",text:"#7c3aed",media:"#db2777",units:"#0891b2",
  health:"#dc2626",study:"#d97706",pdf:"#b91c1c",data:"#059669",video:"#9333ea",web:"#0284c7",
@@ -2233,7 +2147,7 @@ function toggleFav(id){
   if(TOOL_ALIAS[id])id=TOOL_ALIAS[id];
   if(favTools[id]){delete favTools[id];toast(L("اتشالت من المفضلة","Removed from favorites"));}
   else{favTools[id]=1;toast(L("اتضافت للمفضلة ★","Added to favorites ★"));}
-  renderSidebar();renderHome();renderCatalog();syncToolFav();
+  renderSidebar();renderCatalog();syncToolFav();
 }
 
 /* ---------- sidebar ---------- */
@@ -2291,55 +2205,6 @@ function closeSidebar(){
   if(!document.body.classList.contains("side-open"))return;
   document.body.classList.remove("side-open");
   $("menuBtn").setAttribute("aria-expanded","false");
-}
-
-/* ---------- home ---------- */
-function renderHome(){
-  var cats=$("catsGrid");
-  if(cats){
-    cats.innerHTML=CATS.map(function(c){
-      var n=TOOLS.filter(function(t){return t.cat===c.id;}).length;
-      return '<button type="button" class="wcat" data-wcat="'+c.id+'" style="--cc:'+catColor(c.id)+'">'
-        +'<span class="cat-ico">'+svgIcon(c.icon)+'</span>'
-        +'<span class="wcat-tx"><b>'+esc(catName(c))+"</b><small>"+esc(catDesc(c))+"</small></span>"
-        +'<span class="ct">'+fmt(n)+" "+L("أداة","tools")+"</span></button>";
-    }).join("");
-  }
-  var ai=$("aiGrid");
-  if(ai){ai.innerHTML=TOOLS.filter(function(t){return t.cat==="ai";}).slice(0,8).map(toolCard).join("");bindCards(ai);}
-  var hot=$("hotGrid");
-  if(hot){hot.innerHTML=TOOLS.filter(function(t){return t.hot;}).slice(0,8).map(toolCard).join("");bindCards(hot);}
-  var fresh=$("freshGrid");
-  if(fresh){fresh.innerHTML=TOOLS.filter(function(t){return t.fresh;}).slice(0,8).map(toolCard).join("");bindCards(fresh);}
-  var trust=$("trustRow");
-  if(trust){
-    var items=[
-      [UI_ICONS.shield,L("خصوصية كاملة","Full privacy"),L("ملفاتك تُعالج داخل متصفحك ولا تُرفع لأي خادم، وأدوات الذكاء بس بتبعت النص اللي تكتبه عشان تولّد الرد.","Your files stay in your browser; only AI tools send the text you type to generate a reply.")],
-      [UI_ICONS.gift,L("مجاني بدون تسجيل","Free, no sign-up"),L("كل الأدوات متاحة فورًا، بدون حساب وبدون حدود مصطنعة.","Every tool is available instantly, no account needed.")],
-      [UI_ICONS.bolt,L("سريع وخفيف","Fast & light"),L("المكتبات الثقيلة تُحمَّل فقط عند فتح الأداة التي تحتاجها.","Heavy libraries load only when a tool needs them.")],
-      [UI_ICONS.phone,L("يعمل على كل الأجهزة","Works everywhere"),L("تجربة مصممة للموبايل والتابلت والكمبيوتر بالعربي والإنجليزي.","Designed for phone, tablet and desktop, in Arabic & English.")]
-    ];
-    trust.innerHTML=items.map(function(it){
-      return '<div class="trust-item"><div class="ti-ico">'+svgIcon(it[0])+"</div><b>"+esc(it[1])+"</b><p>"+esc(it[2])+"</p></div>";
-    }).join("");
-  }
-  var fc=$("footCats");
-  if(fc){
-    fc.innerHTML=CATS.slice(0,7).map(function(c){
-      return '<button type="button" data-wcat="'+c.id+'">'+esc(catName(c))+"</button>";
-    }).join("");
-  }
-  renderRecent();
-}
-function renderRecent(){
-  var row=$("recentRow");if(!row)return;
-  if(!recentTools.length){row.style.display="none";return;}
-  row.style.display="block";
-  $("recentChips").innerHTML=recentTools.map(function(id){
-    var t=TOOLS.filter(function(x){return x.id===id;})[0];
-    return t?'<button type="button" data-tool="'+t.id+'">'+esc(toolTitle(t))+"</button>":"";
-  }).join("");
-  bindCards($("recentChips"));
 }
 
 /* ---------- search ---------- */
@@ -2453,8 +2318,8 @@ function viewHead(icon,title,desc,color){
     +"</div><div><h2>"+esc(title)+"</h2><p>"+esc(desc)+"</p></div></div>";
 }
 function renderCatalog(){
-  var home=!activeCat&&!query;
-  $("homeSections").style.display=home?"block":"none";
+  var home=!activeCat;
+  $("hero").style.display=home?"":"none";
   var cat=$("catalog");
   if(home){cat.innerHTML="";$("emptyState").style.display="none";syncNav();return;}
   var html="",shown=0;
@@ -2494,20 +2359,12 @@ function renderCatalog(){
   syncNav();
 }
 function syncNav(){
-  var map={navHome:!activeCat&&!query,navTools:activeCat==="all",navHot:activeCat==="hot",
-    navFresh:activeCat==="fresh",navFav:activeCat==="fav"};
-  Object.keys(map).forEach(function(id){
-    var el=$(id);if(el)el.classList.toggle("on",!!map[id]&&!current);
-  });
+  var el=$("navHome");if(el)el.classList.toggle("on",!current&&!activeCat);
   document.querySelectorAll("[data-bnav]").forEach(function(el){
-    var k=el.getAttribute("data-bnav");
-    el.classList.toggle("on",!current&&((k==="home"&&!activeCat&&!query)||(k==="fav"&&activeCat==="fav")));
+    el.classList.toggle("on",!current&&el.getAttribute("data-bnav")==="home"&&!activeCat);
   });
 }
-function scrollToCatalog(){
-  var target=query||activeCat?$("catalog"):$("catsSection");
-  if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
-}
+function scrollToCatalog(){window.scrollTo({top:0,behavior:"smooth"});}
 function selectCat(id){
   activeCat=id==="home"?null:id;
   query="";$("searchInput").value="";hideSuggest();
@@ -2631,9 +2488,7 @@ function openTool(id,keepScroll){
   current=tab;currentHub=t.tabs?t:null;stopTimer();setBusy(false);
   openCats[t.cat]=true;
   renderSidebar();
-  closeSidebar();hideSuggest();
-  recentTools=[t.id].concat(recentTools.filter(function(x){return x!==t.id;})).slice(0,6);
-  renderRecent();
+  query="";$("searchInput").value="";closeSidebar();hideSuggest();
   var c=CATS.filter(function(x){return x.id===t.cat;})[0];
   $("crumbs").innerHTML='<button type="button" data-crumb="home">'+L("الرئيسية","Home")+'</button>'
     +'<span class="sep">/</span><button type="button" data-crumb="'+t.cat+'">'+esc(c?catName(c):"")+'</button>'
@@ -4357,18 +4212,7 @@ $("toolFavBtn").addEventListener("click",function(){
 $("backBtn").addEventListener("click",function(){closeTool();});
 $("brandBtn").addEventListener("click",goHome);
 $("navHome").addEventListener("click",goHome);
-$("navTools").addEventListener("click",function(){selectCat("all");});
-$("navHot").addEventListener("click",function(){selectCat("hot");});
-$("navFresh").addEventListener("click",function(){selectCat("fresh");});
-$("navFav").addEventListener("click",function(){selectCat("fav");});
-$("ctaAll").addEventListener("click",function(){selectCat("all");});
-$("ctaHot").addEventListener("click",function(){selectCat("hot");});
-document.querySelectorAll("[data-goto]").forEach(function(el){
-  el.addEventListener("click",function(){selectCat(el.getAttribute("data-goto"));});
-});
 document.addEventListener("click",function(e){
-  var w=e.target.closest("[data-wcat]");
-  if(w){selectCat(w.getAttribute("data-wcat"));return;}
   var m=e.target.closest("[data-modal]");
   if(m){var d=$(m.getAttribute("data-modal"));if(d&&d.showModal)d.showModal();return;}
   var cl=e.target.closest("[data-close]");
@@ -4393,6 +4237,7 @@ $("sideNav").addEventListener("click",function(e){
   selectCat(b.getAttribute("data-side-cat"));
 });
 $("menuBtn").addEventListener("click",openSidebar);
+$("heroMenuBtn").addEventListener("click",openSidebar);
 $("sideClose").addEventListener("click",closeSidebar);
 $("sideOverlay").addEventListener("click",closeSidebar);
 $("bottomNav").addEventListener("click",function(e){
@@ -4400,7 +4245,6 @@ $("bottomNav").addEventListener("click",function(e){
   var k=b.getAttribute("data-bnav");
   if(k==="home")goHome();
   else if(k==="cats")openSidebar();
-  else if(k==="fav")selectCat("fav");
   else if(k==="search"){
     if(current)closeTool();
     window.scrollTo({top:0,behavior:"smooth"});
@@ -4413,16 +4257,12 @@ $("searchForm").addEventListener("submit",function(e){
   if(suggestIdx>=0&&items[suggestIdx]){
     hideSuggest();openTool(items[suggestIdx].getAttribute("data-suggest"));return;
   }
+  if(items.length){hideSuggest();openTool(items[0].getAttribute("data-suggest"));return;}
   query=$("searchInput").value.trim();
-  hideSuggest();
-  if(current)closeTool(true);
-  renderCatalog();
-  scrollToCatalog();
+  renderSuggest();
 });
 $("searchInput").addEventListener("input",function(){
   query=this.value.trim();
-  if(current)closeTool(true);
-  renderCatalog();
   renderSuggest();
 });
 $("searchInput").addEventListener("keydown",function(e){
@@ -4595,47 +4435,29 @@ function catDesc(c){return LANG==="en"&&EN_CATS[c.id]?EN_CATS[c.id][1]:c.desc;}
 var UI_TEXT={
  ar:{brandName:"أدوات القيصر",brandTag:"منصة الأدوات الرقمية العربية",
   sideTitle:"أدوات القيصر",sideFoot:"كل الأدوات مجانية وبدون تسجيل",
-  navHome:"الرئيسية",navTools:"جميع الأدوات",navHot:"الأكثر استخدامًا",navFresh:"الأدوات الجديدة",navFav:"المفضلة",
-  heroBadge:"منصة عربية مجانية بالكامل",
-  heroTitle:'كل أدواتك الرقمية <span class="hl">في مكان واحد</span>',
-  heroText:"منصة عربية متكاملة لتحويل الملفات وتحرير الصور وإنشاء المستندات ومعالجة PDF والفيديو، بأدوات مجانية وسهلة وسريعة منها أدوات ذكاء اصطناعي شغالة — وملفاتك لا تغادر جهازك.",
-  searchBtn:"ابحث",searchPh:"دوّر على أداة… مثال: زكاة، PDF، سيرة ذاتية، ضغط صورة",
-  ctaAll:"استكشف جميع الأدوات",ctaHot:"الأدوات الأكثر استخدامًا",
-  statToolsLabel:"أداة مجانية",statCatsLabel:"قسمًا متخصصًا",statNoSignup:"مجاني وبدون تسجيل",
-  popularLabel:"ابدأ من هنا:",recentTitle:"آخر أدوات فتحتها",
-  catsTitle:"أقسام الأدوات",catsText:"اختار القسم اللي محتاجه، أو افتح الأداة مباشرة من القائمة الجانبية.",
-  aiTitle:"أدوات الذكاء الاصطناعي",aiText:"مساعد ذكي وكاتب محتوى وملخص ومترجم ومصحح لغوي — اكتب واضغط، والرد يوصلك في ثواني.",aiAll:"عرض الكل",
-  hotTitle:"الأدوات الأكثر استخدامًا",hotText:"الأدوات اللي الناس بتفتحها كل يوم.",hotAll:"عرض الكل",
-  freshTitle:"أدوات جديدة",freshText:"أحدث الأدوات المضافة للمنصة.",freshAll:"عرض الكل",
-  relatedTitle:"أدوات مرتبطة",backBtn:"→ رجوع لكل الأدوات",
+  navHome:"الرئيسية",
+  heroTitle:"أدوات القيصر",
+  heroText:"اختار أداة من القائمة الجانبية، أو دوّر عليها بالبحث هنا. كل الأدوات مجانية وبدون تسجيل، وملفاتك لا تغادر جهازك.",
+  searchBtn:"ابحث",heroMenuBtn:"افتح قائمة الأدوات",searchPh:"دوّر على أداة… مثال: زكاة، PDF، سيرة ذاتية، ضغط صورة",
+  relatedTitle:"أدوات مرتبطة",backBtn:"→ رجوع",
   copyBtn:"انسخ النتيجة",dlResultBtn:"نزّل النتيجة TXT",shareBtn:"شارك النتيجة",
   dropHint:"تقدر تسحب ملفك وتفلته هنا بدل ما تدوّر عليه. الملف بيتمعالج على جهازك ومش بيتبعت لأي خادم.",
   footBrand:"أدوات القيصر",
-  footText:"منصة أدوات رقمية عربية مجانية فيها أدوات ذكاء اصطناعي. ملفاتك تُعالج داخل متصفحك ولا تُرفع إلى أي خادم.",
-  footCatsTitle:"أقسام الأدوات",footLinksTitle:"روابط مهمة",
+  footText:"منصة أدوات رقمية عربية مجانية فيها أدوات ذكاء اصطناعي. ملفاتك تُعالج داخل متصفحك ولا تُرفع إلى أي خادم.",footLinksTitle:"روابط مهمة",
   footAbout:"من نحن",footPrivacy:"سياسة الخصوصية",footTerms:"شروط الاستخدام",
   footNote:"النتائج إرشادية، راجعها قبل الاعتماد عليها في قرارات مهمة.",
   langBtn:"EN"},
  en:{brandName:"Al Qaisar Tools",brandTag:"Arabic Digital Tools Platform",
   sideTitle:"Al Qaisar Tools",sideFoot:"All tools are free, no sign-up",
-  navHome:"Home",navTools:"All tools",navHot:"Most used",navFresh:"New tools",navFav:"Favorites",
-  heroBadge:"A fully free Arabic platform",
-  heroTitle:'All your digital tools <span class="hl">in one place</span>',
-  heroText:"A complete Arabic platform to convert files, edit images, create documents and process PDF and video — free, easy and fast, including working AI tools, and your files never leave your device.",
-  searchBtn:"Search",searchPh:"Search for a tool… e.g. zakat, PDF, CV, compress image",
-  ctaAll:"Explore all tools",ctaHot:"Most used tools",
-  statToolsLabel:"free tools",statCatsLabel:"specialized categories",statNoSignup:"free, no sign-up",
-  popularLabel:"Start here:",recentTitle:"Recently opened",
-  catsTitle:"Tool categories",catsText:"Pick the category you need, or open a tool directly from the side menu.",
-  aiTitle:"AI tools",aiText:"AI assistant, content writer, summarizer, translator and proofreader — type, tap, and get your reply in seconds.",aiAll:"View all",
-  hotTitle:"Most used tools",hotText:"The tools people open every day.",hotAll:"View all",
-  freshTitle:"New tools",freshText:"The latest tools added to the platform.",freshAll:"View all",
-  relatedTitle:"Related tools",backBtn:"← Back to all tools",
+  navHome:"Home",
+  heroTitle:"Al Qaisar Tools",
+  heroText:"Pick a tool from the side menu, or search for it here. Every tool is free, no sign-up, and your files never leave your device.",
+  searchBtn:"Search",heroMenuBtn:"Open the tools menu",searchPh:"Search for a tool… e.g. zakat, PDF, CV, compress image",
+  relatedTitle:"Related tools",backBtn:"← Back",
   copyBtn:"Copy result",dlResultBtn:"Download result TXT",shareBtn:"Share result",
   dropHint:"You can drag & drop your file here. It is processed on your device and never sent to a server.",
   footBrand:"Al Qaisar Tools",
-  footText:"A free Arabic digital tools platform with AI tools. Your files are processed in your browser and never uploaded.",
-  footCatsTitle:"Tool categories",footLinksTitle:"Important links",
+  footText:"A free Arabic digital tools platform with AI tools. Your files are processed in your browser and never uploaded.",footLinksTitle:"Important links",
   footAbout:"About us",footPrivacy:"Privacy policy",footTerms:"Terms of use",
   footNote:"Results are indicative — review them before important decisions.",
   langBtn:"عربي"}
@@ -4653,16 +4475,11 @@ function applyLang(){
   $("langBtn").setAttribute("aria-label",LANG==="en"?"العربية":"English");
   $("brandBtn").setAttribute("aria-label",LANG==="en"?"Al Qaisar Tools — Home":"أدوات القيصر — الرئيسية");
   document.querySelectorAll("[data-bnav] span").forEach(function(el,i){
-    el.textContent=LANG==="en"?["Home","Categories","Search","Favorites"][i]
-      :["الرئيسية","الأقسام","بحث","المفضلة"][i];
+    el.textContent=LANG==="en"?["Home","Tools","Search"][i]
+      :["الرئيسية","الأدوات","بحث"][i];
   });
-  var pop=TOOLS.filter(function(x){return x.hot;}).slice(0,6);
-  $("popularRow").querySelectorAll("[data-tool]").forEach(function(el){el.remove();});
-  $("popularRow").insertAdjacentHTML("beforeend",
-    pop.map(function(x){return '<button type="button" data-tool="'+x.id+'">'+esc(toolTitle(x))+"</button>";}).join(""));
-  bindCards($("popularRow"));
   syncThemeBtn();
-  renderSidebar();renderHome();renderCatalog();
+  renderSidebar();renderCatalog();
   if(current)openTool(current.id);
 }
 $("langBtn").addEventListener("click",function(){
@@ -4672,8 +4489,6 @@ $("langBtn").addEventListener("click",function(){
 });
 
 /* ---------- init ---------- */
-$("statTools").textContent=fmt(TOOLS.length)+"+";
-$("statCats").textContent=fmt(CATS.length);
 $("footCopy").textContent="© "+new Date().getFullYear()+" "
   +L("إسلام القيصر — جميع الحقوق محفوظة","Islam Al Qaisar — All rights reserved");
 syncThemeBtn();
