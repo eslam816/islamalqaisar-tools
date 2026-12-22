@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <title>خدمات إسلام القيصر | منصة الأدوات الرقمية العربية</title>
-<meta name="description" content="منصة عربية متكاملة فيها أكثر من 160 أداة مجانية: أدوات ذكاء اصطناعي، أدوات PDF، تحويل وضغط الصور، سيرة ذاتية، حاسبة زكاة وميراث، QR وباركود، فيديو وصوت، Excel، نصوص وحاسبات — كلها تعمل على جهازك وبدون تسجيل." />
+<meta name="description" content="منصة عربية متكاملة فيها 48 أداة مجانية منظمة بتبويبات داخلية تضم أكثر من 150 وظيفة: أدوات ذكاء اصطناعي، أدوات PDF، تحويل وضغط الصور، سيرة ذاتية، حاسبة زكاة وميراث، QR وباركود، فيديو وصوت، Excel، نصوص وحاسبات — كلها تعمل على جهازك وبدون تسجيل." />
 <meta name="keywords" content="أدوات مجانية, ذكاء اصطناعي, مساعد ذكي, كاتب محتوى, أدوات PDF, ضغط صور, تحويل ملفات, حاسبة زكاة, حاسبة ميراث, سيرة ذاتية, QR, تفقيط, أدوات عربية" />
 <meta name="author" content="إسلام القيصر" />
 <meta name="robots" content="index, follow" />
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="خدمات إسلام القيصر" />
 <meta property="og:title" content="خدمات إسلام القيصر | منصة الأدوات الرقمية العربية" />
-<meta property="og:description" content="أكثر من 160 أداة عربية مجانية: ذكاء اصطناعي، تحويل ملفات وتحرير الصور وإنشاء المستندات ومعالجة PDF والفيديو — بدون تسجيل، وملفاتك لا تغادر جهازك." />
+<meta property="og:description" content="48 أداة عربية مجانية بتبويبات داخلية وأكثر من 150 وظيفة: ذكاء اصطناعي، تحويل ملفات وتحرير الصور وإنشاء المستندات ومعالجة PDF والفيديو — بدون تسجيل، وملفاتك لا تغادر جهازك." />
 <meta property="og:url" content="https://islamalqaisar.live/" />
 <meta property="og:locale" content="ar_EG" />
 <meta name="twitter:card" content="summary" />
@@ -364,6 +364,11 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
   .card,.wcat,.side-item .chev,.result.show,.sidebar,#sideOverlay,#toast{transition:none;animation:none}
   .spinner{animation-duration:1.6s}
 }
+.tool-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.tool-tabs button{min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 16px;font-weight:700;font-size:.94rem;line-height:1.45;transition:background .15s,color .15s,border-color .15s}
+.tool-tabs button:hover{border-color:var(--brand);color:var(--brand)}
+.tool-tabs button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.tool-tabs-label{width:100%;font-weight:800;color:var(--muted);font-size:.9rem}
 </style>
 </head>
 <body>
@@ -480,6 +485,7 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
         <button type="button" class="icon-btn" id="toolShareBtn" aria-label="مشاركة الأداة" title="مشاركة الأداة"></button>
       </div>
     </div>
+    <div class="tool-tabs" id="toolTabs" role="tablist" style="display:none"></div>
     <div class="tool-box">
       <form id="toolForm" novalidate>
         <div class="fields" id="toolFields"></div>
@@ -736,25 +742,6 @@ var TOOLS=[
   if(v.mode==="lines"||v.mode==="all")out=out.split("\n").filter(function(l){return l.trim();}).join("\n");
   if(v.mode==="dup"||v.mode==="all"){var seen={},res=[];out.split("\n").forEach(function(l){var k=l.trim();if(!seen[k]){seen[k]=1;res.push(l);}});out=res.join("\n");}
   return '<div class="out-text">'+esc(out)+"</div>"+note("انسخ النتيجة من زرار «انسخ النتيجة» اللي فوق.");}},
-{id:"caseconvert",cat:"text",title:"تحويل حالة الأحرف (إنجليزي)",desc:"حوّل نص إنجليزي لحروف كبيرة أو صغيرة أو بداية كل كلمة كبيرة.",kw:"حروف كبيرة صغيرة uppercase lowercase انجليزي",
- fields:[F.ta("text","النص الإنجليزي","Type or paste English text…"),
-         F.s("mode","التحويل",[["upper","كلها كبيرة UPPER"],["lower","كلها صغيرة lower"],["title","أول حرف من كل كلمة Title"],["sentence","أول حرف من كل جملة"]])],
- run:function(v){var t=v.text||"";if(!t.trim())throw "من فضلك دخّل النص الأول.";
-  var out=t;
-  if(v.mode==="upper")out=t.toUpperCase();
-  else if(v.mode==="lower")out=t.toLowerCase();
-  else if(v.mode==="title")out=t.toLowerCase().replace(/\b\w/g,function(c){return c.toUpperCase();});
-  else out=t.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g,function(c){return c.toUpperCase();});
-  return '<div class="out-text" dir="ltr" style="text-align:left">'+esc(out)+"</div>";}},
-{id:"reverse",cat:"text",title:"عكس وتكرار النص",desc:"اعكس أي نص حرف حرف، أو كرّره عدد المرات اللي تختاره.",kw:"عكس نص تكرار مراية",
- fields:[F.ta("text","النص","اكتب النص هنا…"),
-         F.s("mode","العملية",[["rev","عكس النص"],["rep","تكرار النص"]]),
-         F.n("times","عدد مرات التكرار (للتكرار بس)","","3")],
- run:function(v){var t=v.text||"";if(!t)throw "من فضلك دخّل النص الأول.";
-  var out;
-  if(v.mode==="rev")out=Array.from(t).reverse().join("");
-  else{var n=Math.min(100,Math.max(1,Math.round(num(v.times)||1)));out=Array(n).fill(t).join("\n");}
-  return '<div class="out-text">'+esc(out)+"</div>";}},
 {id:"password",cat:"text",hot:1,title:"مولّد كلمات سر قوية",desc:"اعمل كلمة سر عشوائية قوية بطول وأنواع حروف تختارها، بتتولد على جهازك بس.",kw:"كلمة سر باسورد قوية مولد password",
  fields:[F.n("len","طول كلمة السر","","16"),
          F.s("upper","حروف كبيرة A-Z؟",[["1","أيوه"],["0","لا"]]),
@@ -1393,14 +1380,6 @@ TOOLS.push(
   return big("تكلفة المشوار: "+fmt(cost)+" جنيه")+rows([["المسافة المحسوبة",fmt(dist)+" كم"],["البنزين المطلوب",fmt(liters,1)+" لتر"],
    ["تكلفة الكيلومتر",fmt(cost/dist,2)+" جنيه"],["نصيب كل راكب ("+fmt(people)+")",fmt(cost/people)+" جنيه"]])
    +note("الاستهلاك الفعلي بيختلف حسب الزحمة والتكييف وحالة العربية؛ دخّل متوسط استهلاك عربيتك.");}},
-{id:"wedding",cat:"money",fresh:1,title:"حاسبة ميزانية الزواج",desc:"اجمع بنود تجهيز الزواج وشوف الإجمالي واللي ناقصك وادّخارك الشهري اللازم.",kw:"زواج فرح ميزانية تجهيز شبكة قاعة",
- fields:[F.n("gold","ذهب وشبكة","","0"),F.n("hall","قاعة وفرح","","0"),F.n("furniture","أثاث وأجهزة","","0"),
-  F.n("clothes","ملابس ومستلزمات","","0"),F.n("other","بنود أخرى","","0"),F.n("saved","اللي ادّخرته لحد دلوقتي","","0"),F.n("months","فاضل كام شهر على الموعد؟","","12")],
- run:function(v){var items=[["ذهب وشبكة",num(v.gold)||0],["قاعة وفرح",num(v.hall)||0],["أثاث وأجهزة",num(v.furniture)||0],["ملابس ومستلزمات",num(v.clothes)||0],["بنود أخرى",num(v.other)||0]];
-  var total=items.reduce(function(s,i){return s+i[1];},0),saved=num(v.saved)||0,months=num(v.months)||12,left=Math.max(0,total-saved);
-  return big("إجمالي الميزانية: "+fmt(total)+" جنيه")+rows(items.filter(function(i){return i[1]>0;}).map(function(i){return[i[0],fmt(i[1])+" جنيه"];})
-   .concat([["الناقص",fmt(left)+" جنيه"],["ادّخار شهري لازم",months>0?fmt(left/months)+" جنيه":"—"]]))
-   +note("ضيف 10% احتياطي فوق الإجمالي للمفاجآت: "+fmt(total*1.1)+" جنيه.");}},
 {id:"travel",cat:"money",fresh:1,title:"حاسبة ميزانية السفر",desc:"احسب تكلفة رحلة كاملة: مواصلات وإقامة وأكل وأنشطة، للفرد وللمجموعة.",kw:"سفر رحلة ميزانية فندق طيران اجازة",
  fields:[F.n("transport","مواصلات وطيران للفرد","","0"),F.n("hotel","إقامة الليلة","","0"),F.n("nights","عدد الليالي","","1"),
   F.n("daily","أكل ومصروف يومي للفرد","","0"),F.n("activities","أنشطة وتسوق للفرد","","0"),F.n("people","عدد المسافرين","","1")],
@@ -1639,35 +1618,6 @@ TOOLS.push(
   var matches=(v.text||"").match(re)||[];
   return big(fmt(matches.length)+" مطابقة")
    +(matches.length?'<div class="out-text" dir="ltr" style="text-align:left">'+esc(matches.slice(0,100).join("\n"))+"</div>":note("النمط ما طابقش حاجة في النص."));}},
-{id:"sluggen",cat:"web",fresh:1,title:"مولّد روابط Slug وأسماء مستخدم",desc:"حوّل أي عنوان لرابط نظيف، أو اعمل اقتراحات اسم مستخدم من اسمك.",kw:"slug رابط عنوان username اسم مستخدم",
- fields:[F.t("text","العنوان أو الاسم",""),F.s("mode","النوع",[["slug","رابط Slug"],["user","أسماء مستخدم مقترحة"]])],
- run:function(v){var t=(v.text||"").trim();if(!t)throw "دخّل العنوان أو الاسم.";
-  var base=t.toLowerCase().replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")
-   .replace(/[^\p{L}\p{N}\s-]/gu,"").trim().replace(/\s+/g,"-");
-  if(v.mode==="slug")return big("الـSlug جاهز")+'<div class="out-text" dir="ltr" style="text-align:left">'+esc(base)+"</div>"
-   +note("روابط عربية مدعومة في ووردبريس وأغلب الأنظمة، ولو نظامك بيطلب إنجليزي اكتب العنوان بالإنجليزية.");
-  var clean=base.replace(/-/g,"");
-  var ideas=[clean,base.replace(/-/g,"_"),base.replace(/-/g,"."),clean+Math.floor(Math.random()*90+10),
-   "the."+clean,clean+".official","mr."+clean,clean+"_eg"];
-  return big("اقتراحات اسم مستخدم")+'<div class="out-text" dir="ltr" style="text-align:left">'+esc(ideas.join("\n"))+"</div>"
-   +note("توفر الاسم بيختلف حسب المنصة، جرّبهم هناك.");}},
-{id:"uuidgen",cat:"web",fresh:1,title:"مولّد UUID وبيانات تجريبية",desc:"اعمل معرفات UUID فريدة أو بيانات وهمية للاختبار بصيغة CSV.",kw:"uuid بيانات وهمية اختبار fake مولد",
- fields:[F.s("mode","النوع",[["uuid","معرفات UUID"],["fake","بيانات أشخاص تجريبية CSV"]]),F.n("count","العدد","","10")],
- run:function(v){var n=Math.min(200,Math.max(1,Math.round(num(v.count)||10)));
-  if(v.mode==="uuid"){var ids=[];
-   for(var i=0;i<n;i++)ids.push(crypto.randomUUID?crypto.randomUUID():
-     "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){
-       var r=Math.random()*16|0;return (c==="x"?r:(r&0x3|0x8)).toString(16);}));
-   return big(fmt(n)+" معرف فريد")+'<div class="out-text" dir="ltr" style="text-align:left">'+esc(ids.join("\n"))+"</div>";}
-  var first=["أحمد","سارة","محمد","نور","عمر","مريم","يوسف","هبة","كريم","دينا"];
-  var last=["حسن","إبراهيم","السيد","محمود","علي","خالد","سامي","رضوان"];
-  var cities=["القاهرة","الجيزة","الإسكندرية","المنصورة","أسيوط","طنطا","الزقازيق"];
-  var lines=["الاسم,المدينة,الموبايل,الإيميل"];
-  for(var j=0;j<n;j++){var name=first[Math.floor(Math.random()*first.length)]+" "+last[Math.floor(Math.random()*last.length)];
-   var phone="01"+[0,1,2,5][Math.floor(Math.random()*4)]+String(Math.floor(Math.random()*1e8)).padStart(8,"0");
-   lines.push(name+","+cities[Math.floor(Math.random()*cities.length)]+","+phone+",user"+(j+1)+"@example.com");}
-  return big(fmt(n)+" سجل تجريبي")+'<div class="out-text">'+esc(lines.join("\n"))+"</div>"
-   +note("بيانات مولّدة عشوائياً للاختبار بس، أي تشابه مع أشخاص حقيقيين صدفة.");}},
 {id:"mdhtml",cat:"web",fresh:1,title:"تحويل Markdown إلى HTML",desc:"حوّل نص ماركداون بعناوين وقوائم وروابط لكود HTML جاهز للنشر.",kw:"markdown html تحويل نشر مدونة",
  fields:[F.ta("text","نص Markdown","# عنوان\n\nفقرة فيها **كلام مهم** و[رابط](https://example.com)\n\n- عنصر أول\n- عنصر تاني")],
  run:function(v){var t=v.text||"";if(!t.trim())throw "دخّل نص الماركداون.";
@@ -1822,12 +1772,6 @@ TOOLS.push(
   var rate=(goal+exp)/hours;
   return big("أقل سعر ساعة: "+fmt(rate)+" جنيه")+rows([["سعر يوم عمل 6 ساعات",fmt(rate*6)+" جنيه"],["مشروع 20 ساعة",fmt(rate*20)+" جنيه"]])
    +note("الساعات القابلة للفوترة أقل من ساعات شغلك الكلية لأن فيها تسويق وإدارة ومراجعات.");}},
-{id:"meetingcost",cat:"business",fresh:1,title:"حاسبة تكلفة الاجتماع",desc:"اعرف أي اجتماع بيكلف الشركة كام حسب عدد الحضور ومرتباتهم ومدته.",kw:"اجتماع تكلفة وقت شركة انتاجية",
- fields:[F.n("people","عدد الحضور"),F.n("avgSalary","متوسط المرتب الشهري للحاضر (جنيه)"),F.n("minutes","مدة الاجتماع (دقيقة)")],
- run:function(v){var p=need(num(v.people),"عدد الحضور"),s=pos(num(v.avgSalary),"المرتب"),m=need(num(v.minutes),"المدة");
-  var hourly=s/176,cost=p*hourly*m/60;
-  return big("تكلفة الاجتماع: "+fmt(cost)+" جنيه")+rows([["تكلفة الدقيقة الواحدة",fmt(cost/m)+" جنيه"],["لو اتكرر أسبوعياً لمدة سنة",fmt(cost*52)+" جنيه"]])
-   +note("بافتراض 176 ساعة عمل شهرياً للحاضر.");}},
 /* --- health/time/units/advanced --- */
 {id:"pregnancy",cat:"health",fresh:1,hot:1,title:"حاسبة الحمل وموعد الولادة",desc:"احسبي أسبوع الحمل وموعد الولادة المتوقع من أول يوم لآخر دورة.",kw:"حمل ولادة اسبوع موعد متوقع حامل",
  fields:[F.d("lmp","أول يوم لآخر دورة شهرية")],
@@ -1880,31 +1824,6 @@ TOOLS.push(
   return big(fmt(cups)+" كوب = "+fmt(grams)+" جرام تقريباً")+rows([
    ["ملاعق كبيرة",fmt(cups*16)],["ملليلتر",fmt(cups*240)+" مل"]])
    +note("أوزان تقريبية لكوب معياري 240 مل، وبتختلف حسب طريقة الملء.");}},
-{id:"shoesize",cat:"units",fresh:1,title:"محول مقاسات الأحذية",desc:"حوّل مقاس الحذاء بين الأوروبي والأمريكي والبريطاني وطول القدم بالسم.",kw:"مقاس حذاء شوز اوروبي امريكي سم",
- fields:[F.n("eu","المقاس الأوروبي EU"),F.s("gender","النوع",[["men","رجالي"],["women","حريمي"]])],
- run:function(v){var eu=need(num(v.eu),"المقاس الأوروبي");
-  if(eu<30||eu>50)throw "المقاس الأوروبي غالباً بين 30 و50.";
-  var cm=(eu-1.5)*0.667;
-  var us=v.gender==="men"?eu-33:eu-31;
-  var uk=v.gender==="men"?eu-33.5:eu-33;
-  return big("EU "+fmt(eu)+" = US "+fmt(us,1)+" / UK "+fmt(uk,1))
-   +rows([["طول القدم التقريبي",fmt(cm,1)+" سم"]])
-   +note("المقاسات بتختلف شوية بين الماركات، وطول القدم بالسم هو المرجع الأضمن.");}},
-{id:"roman",cat:"advanced",fresh:1,title:"محول الأرقام الرومانية",desc:"حوّل بين الأرقام العادية والرومانية I V X L C D M.",kw:"روماني ارقام تحويل roman numerals",
- fields:[F.t("value","الرقم أو الرمز الروماني","2026")],
- run:function(v){var raw=(v.value||"").trim().toUpperCase();
-  if(!raw)throw "دخّل الرقم الأول.";
-  var table=[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];
-  if(/^\d+$/.test(raw)){var n=parseInt(raw,10);
-   if(n<1||n>3999)throw "الأرقام الرومانية القياسية من 1 إلى 3999.";
-   var out="",x=n;
-   table.forEach(function(p){while(x>=p[0]){out+=p[1];x-=p[0];}});
-   return big(fmt(n)+" = "+out);}
-  if(!/^[IVXLCDM]+$/.test(raw))throw "دخّل رقم عادي أو رموز رومانية صحيحة.";
-  var vals={I:1,V:5,X:10,L:50,C:100,D:500,M:1000},total=0;
-  for(var i=0;i<raw.length;i++){var cur=vals[raw[i]],next=vals[raw[i+1]]||0;
-   total+=cur<next?-cur:cur;}
-  return big(raw+" = "+fmt(total));}},
 {id:"fractions",cat:"advanced",fresh:1,title:"حاسبة الكسور",desc:"اجمع واطرح واضرب واقسم كسرين، مع التبسيط والصورة العشرية.",kw:"كسور جمع طرح ضرب قسمة تبسيط رياضيات",
  fields:[F.n("a","بسط الأول"),F.n("b","مقام الأول"),F.s("op","العملية",[["+","جمع +"],["-","طرح −"],["*","ضرب ×"],["/","قسمة ÷"]]),
   F.n("c","بسط الثاني"),F.n("d","مقام الثاني")],
@@ -1920,19 +1839,6 @@ TOOLS.push(
   return big(fmt(a)+"/"+fmt(b)+" "+v.op+" "+fmt(c)+"/"+fmt(d)+" = "+fmt(n/g)+"/"+fmt(den/g))
    +rows([["بالصورة العشرية",fmt(n/den,4)],
     ["عدد كسري",rem===0?fmt(whole):fmt(whole)+" و"+fmt(rem/g)+"/"+fmt(den/g)]]);}},
-{id:"factors",cat:"advanced",fresh:1,title:"عوامل العدد والأعداد الأولية",desc:"حلّل أي عدد لعوامله الأولية، واعرف قواسمه وهل هو أولي ولا لا.",kw:"عوامل اولية قواسم تحليل عدد رياضيات",
- fields:[F.n("n","العدد الصحيح")],
- run:function(v){var n=Math.round(need(num(v.n),"العدد"));
-  if(n<2||n>1e12)throw "دخّل عدد صحيح من 2 إلى تريليون.";
-  var x=n,factors={},d=2;
-  while(d*d<=x){while(x%d===0){factors[d]=(factors[d]||0)+1;x/=d;}d+=d===2?1:2;}
-  if(x>1)factors[x]=(factors[x]||0)+1;
-  var divisors=1;Object.keys(factors).forEach(function(p){divisors*=factors[p]+1;});
-  var isPrime=Object.keys(factors).length===1&&factors[n]===1;
-  var expr=Object.keys(factors).map(function(p){
-    return factors[p]>1?p+"^"+factors[p]:p;}).join(" × ");
-  return big(fmt(n)+(isPrime?" عدد أولي":" = "+expr))
-   +rows([["عدد القواسم",fmt(divisors)],["أصغر عامل أولي",fmt(Math.min.apply(null,Object.keys(factors).map(Number)))]]);}}
 );
 
 /* ===== custom (file/media) tools ===== */
@@ -2190,11 +2096,80 @@ TOOLS.push(
  aiPrompt:function(v){return "اشرح الموضوع التالي بالعربية البسيطة لمستوى: "+v.level+". ابدأ بالفكرة الأساسية في سطر، وبعدين اشرح بمثال من الحياة اليومية، واختم بخلاصة في سطر واحد. تجنب المصطلحات الصعبة أو اشرحها فورًا لو لازم.\n\nالموضوع: "+aiNeed(v.topic,"الموضوع");}}
 );
 
+
+/* ---------- merged tool hubs: similar tools grouped with internal tabs ---------- */
+var MERGE_GROUPS=[
+ {id:"zakathub",cat:"money",title:"حاسبات الزكاة",desc:"زكاة المال والذهب والفضة وحاسبة شاملة تجمع كل أموالك — اختار التبويب المناسب.",members:["zakat","zakatgold","zakattotal"]},
+ {id:"percenthub",cat:"money",title:"النسب والخصم والضريبة",desc:"النسبة المئوية، الخصم والعروض، ضريبة القيمة المضافة ومقارنة سعر الوحدة في مكان واحد.",members:["discount","percent","vat","unitprice"]},
+ {id:"salaryhub",cat:"money",title:"حاسبات المرتب ونهاية الخدمة",desc:"تحويل المرتب، صافي الراتب بعد التأمينات والضريبة، ومكافأة نهاية الخدمة.",members:["salary","netsalary","endservice"]},
+ {id:"budgethub",cat:"money",title:"الميزانية والمصروفات",desc:"ميزانية شهرية، تقسيم فاتورة، ميزانية سفر وادخار لهدف — خطط لفلوسك من مكان واحد.",members:["budget","billsplit","travel","savings"]},
+ {id:"profithub",cat:"advanced",title:"ربح وتسعير المشاريع",desc:"ربح المشروع والاستثمار، نقطة التعادل، هامش الربح والتسعير وتكلفة المنتج.",members:["roi","breakeven","margin","productcost"]},
+ {id:"datehub",cat:"time",title:"حاسبات العمر والتواريخ",desc:"العمر بالظبط، الفرق بين تاريخين، إضافة أيام وحساب أيام العمل.",members:["age","datediff","dateadd","workdays"]},
+ {id:"hijrihub",cat:"time",title:"التحويل الهجري والميلادي",desc:"حوّل من ميلادي لهجري ومن هجري لميلادي بدقة من تبويبين.",members:["hijri","hijritogreg"]},
+ {id:"timeconvhub",cat:"time",title:"تحويل الوقت والتوقيت",desc:"تحويل وحدات الوقت وفروق التوقيت بين المدن.",members:["duration","timezone"]},
+ {id:"texthub",cat:"text",title:"أدوات النصوص",desc:"عدّ الكلمات، تنظيف وتنسيق، استخراج، ترتيب سطور، تلخيص، مقارنة، بحث واستبدال وأكتر — كل أدوات النص في مكان واحد.",members:["wordcount","cleantext","extract","sortlines","summarize","comparetext","findreplace","arabicfix","namesplit","numerals","readingtime"]},
+ {id:"passwordhub",cat:"text",title:"أدوات كلمات السر",desc:"مولّد كلمات سر قوية وفحص قوة كلمة السر الحالية.",members:["password","passcheck"]},
+ {id:"imagehub",cat:"media",title:"أدوات الصور",desc:"ضغط وتغيير مقاس وتحرير وقص وتحويل جماعي وألوان وكولاج وعلامة مائية وخلفية وOCR وأبعاد شاشة — مركز الصور الكامل.",members:["imgcompress","imgresize","imgeditor","batchimg","imgcrop","imgcolors","imgcollage","imgwm","imgbg","ocr","aspect"]},
+ {id:"qrhub",cat:"media",title:"أدوات QR والباركود",desc:"عمل QR عادي ومتقدم، مولّد باركود منتجات وقراءة QR من صورة.",members:["qr","qradvanced","barcode","qrscan"]},
+ {id:"unitshub",cat:"units",title:"محولات الوحدات والقياسات",desc:"طول ووزن ومساحة وحرارة وسرعة وبيانات وحجم وضغط ومقادير مطبخ — كل التحويلات في أداة واحدة.",members:["length","weight","area","temp","speed","data","volume","pressure","cooking"]},
+ {id:"weighthub",cat:"health",title:"حاسبات الوزن والجسم",desc:"مؤشر كتلة الجسم BMI، الوزن المثالي ونسبة دهون الجسم.",members:["bmi","idealweight","bodyfat"]},
+ {id:"nutritionhub",cat:"health",title:"السعرات والماء",desc:"احتياجك اليومي من السعرات والماء حسب جسمك ونشاطك.",members:["calories","water"]},
+ {id:"studycalchub",cat:"study",title:"حاسبات الدرجات والحضور",desc:"نسبة الدرجات والتقدير، المعدل التراكمي GPA ونسبة الحضور والغياب.",members:["grades","gpa","attendance"]},
+ {id:"studytoolshub",cat:"study",title:"أدوات المذاكرة والامتحانات",desc:"بطاقات مراجعة، منشئ امتحان اختيار من متعدد وجدول مذاكرة.",members:["flashcards","examgen","studyplan"]},
+ {id:"constructionhub",cat:"advanced",title:"حاسبات البناء والتشطيب",desc:"كميات الخرسانة، الدهان، السيراميك والبلاط وقدرة التكييف BTU.",members:["concrete","paint","tiles","acbtu"]},
+ {id:"mathhub",cat:"advanced",title:"أدوات الرياضيات والأرقام",desc:"إحصاء، معادلة تربيعية، أنظمة عد، كسور وتفقيط الأرقام بالعربي.",members:["stats","quadratic","baseconv","fractions","tafqeet"]},
+ {id:"pdfhub",cat:"pdf",title:"مركز PDF والمستندات والملفات",desc:"دمج وتقسيم وحذف وتدوير وترتيب وضغط وتحويل واستخراج ومقارنة وبحث في PDF، plus Word وZIP وبصمة ملفات — كلها بتبويبات.",members:["pdfmerge","pdfsplit","imgpdf","pdfdelete","pdfrotate","pdforder","pdfwatermark","pdfnumbers","pdfmeta","pdfcompress","pdf2img","pdftext","pdfcompare","pdfsearch","textpdf","docxtext","zipmake","zipopen","filehash"]},
+ {id:"datahub",cat:"data",title:"أدوات Excel والبيانات",desc:"تنظيف وتحويل ودمج وتحليل Excel وCSV وتحويل CSV إلى JSON والعكس.",members:["exceltool","csvjson","excelmerge","exceldash"]},
+ {id:"seohub",cat:"web",title:"أدوات SEO والروابط",desc:"وسوم SEO، Robots وSitemap، Schema، روابط UTM وواتساب وفحص الروابط المشبوهة.",members:["seometa","robotsgen","schemagen","utmbuilder","walink","urlcheck"]},
+ {id:"devhub",cat:"web",title:"أدوات المطورين والويب",desc:"ألوان، JSON، Base64 وURL، Regex، Markdown إلى HTML وبصمة نص SHA-256.",members:["colorconv","jsonfmt","base64tool","regextest","mdhtml","hashtext"]},
+ {id:"cvhub",cat:"business",title:"أدوات السيرة الذاتية",desc:"مولّد CV، تحليل ATS، تحسين الصياغة، استخراج بيانات سيرة قديمة وخطاب تقديم.",members:["cvbuilder","cvanalyze","cvimprove","cvextract","coverletter"]},
+ {id:"bizdocshub",cat:"business",title:"الفواتير والخطابات وعروض الأسعار",desc:"مولّد فاتورة، خطابات وإقرارات رسمية ومنشئ عرض سعر.",members:["invoice","letters","quote"]},
+ {id:"videohub",cat:"video",title:"أدوات الفيديو",desc:"استخراج صورة من فيديو وقص وتسريع الفيديو.",members:["videoframe","videotrim"]},
+ {id:"audiohub",cat:"video",title:"أدوات الصوت",desc:"قص وتعديل الصوت، دمج ملفات صوتية ومسجل صوت من المتصفح.",members:["audiotool","audiomerge","voicerecord"]},
+ {id:"speechhub",cat:"video",title:"النص والصوت",desc:"تحويل النص إلى صوت والصوت إلى نص.",members:["tts","stt"]}
+];
+var TOOL_ALIAS={}; /* old member id -> hub id, so old links/search keep working */
+(function(){
+  var byId={};
+  TOOLS.forEach(function(t){byId[t.id]=t;});
+  var grouped={},hubs={};
+  MERGE_GROUPS.forEach(function(g){
+    var members=g.members.map(function(id){return byId[id];}).filter(Boolean);
+    members.forEach(function(m){grouped[m.id]=1;m.hubId=g.id;TOOL_ALIAS[m.id]=g.id;});
+    hubs[g.id]={id:g.id,cat:g.cat,title:g.title,
+      desc:g.desc+" ("+members.length+" أدوات داخلية بتبويبات)",
+      kw:members.map(function(m){return m.title+" "+(m.kw||"")+" "+m.id;}).join(" "),
+      hot:members.some(function(m){return m.hot;})?1:undefined,
+      fresh:members.some(function(m){return m.fresh;})?1:undefined,
+      tabs:members,fields:members[0].fields,run:members[0].run,
+      custom:members[0].custom,runLabel:members[0].runLabel};
+  });
+  var out=[],placed={};
+  TOOLS.forEach(function(t){
+    if(grouped[t.id]){
+      var hid=TOOL_ALIAS[t.id];
+      if(!placed[hid]){placed[hid]=1;out.push(hubs[hid]);}
+    }else out.push(t);
+  });
+  TOOLS.length=0;
+  Array.prototype.push.apply(TOOLS,out);
+})();
+function resolveTool(id){
+  var direct=TOOLS.filter(function(x){return x.id===id;})[0];
+  if(direct)return{tool:direct,tab:direct.tabs?direct.tabs[0]:direct};
+  var hid=TOOL_ALIAS[id];
+  if(hid){
+    var hub=TOOLS.filter(function(x){return x.id===hid;})[0];
+    if(hub)return{tool:hub,tab:hub.tabs.filter(function(m){return m.id===id;})[0]||hub.tabs[0]};
+  }
+  return null;
+}
+
 /* ---------- platform UI ---------- */
 var activeCat=null, query=""; /* null = home; "all"|"hot"|"fresh"|"fav"|catId = catalog */
 var openCats={};
 var favTools={}, recentTools=[];
-var current=null, lastResultText="", timerId=null;
+var current=null, currentHub=null, lastResultText="", timerId=null;
 var CAT_COLORS={ai:"#4338ca",money:"#0b6e5d",time:"#2563eb",text:"#7c3aed",media:"#db2777",units:"#0891b2",
  health:"#dc2626",study:"#d97706",pdf:"#b91c1c",data:"#059669",video:"#9333ea",web:"#0284c7",
  business:"#4f46e5",advanced:"#b45309"};
@@ -2255,6 +2230,7 @@ function toast(msg){
   toastTimer=setTimeout(function(){el.classList.remove("show");},2600);
 }
 function toggleFav(id){
+  if(TOOL_ALIAS[id])id=TOOL_ALIAS[id];
   if(favTools[id]){delete favTools[id];toast(L("اتشالت من المفضلة","Removed from favorites"));}
   else{favTools[id]=1;toast(L("اتضافت للمفضلة ★","Added to favorites ★"));}
   renderSidebar();renderHome();renderCatalog();syncToolFav();
@@ -2291,9 +2267,10 @@ function renderSidebar(){
         +'<button type="button" class="side-tool side-viewall" data-side-cat="'+c.id+'">'
         +L("عرض كل أدوات القسم","View all in this category")+"</button>"
         +tools.map(function(t){
+          var isCur=current&&(current.id===t.id||(currentHub&&currentHub.id===t.id));
           return '<button type="button" class="side-tool'
-            +(current&&current.id===t.id?" on":"")+'" data-side-tool="'+t.id+'"'
-            +(current&&current.id===t.id?' aria-current="true"':"")
+            +(isCur?" on":"")+'" data-side-tool="'+t.id+'"'
+            +(isCur?' aria-current="true"':"")
             +">"+esc(toolTitle(t))
             +(favTools[t.id]?' <span class="favstar">★</span>':"")
             +"</button>";
@@ -2392,7 +2369,18 @@ function wordHit(hayWords,w){
   return false;
 }
 function toolHay(t){
-  return normAr(t.title+" "+t.desc+" "+(t.kw||"")+" "+(EN_TITLES[t.id]||"")+" "+t.id);
+  var extra=t.tabs?t.tabs.map(function(m){return EN_TITLES[m.id]||"";}).join(" "):"";
+  return normAr(t.title+" "+t.desc+" "+(t.kw||"")+" "+(EN_TITLES[t.id]||"")+" "+extra+" "+t.id);
+}
+function bestTab(t,q){
+  if(!t.tabs)return null;
+  var words=q.split(/\s+/).filter(Boolean),best=null,bestScore=0;
+  t.tabs.forEach(function(m){
+    var hay=normAr(m.title+" "+(m.kw||"")+" "+(EN_TITLES[m.id]||"")+" "+m.id),s=0;
+    words.forEach(function(w){if(hay.indexOf(w)>-1)s++;});
+    if(s>bestScore){bestScore=s;best=m;}
+  });
+  return bestScore?best:null;
 }
 function matchesQuery(t){
   if(!query)return true;
@@ -2409,7 +2397,7 @@ function matches(t){
   return matchesQuery(t);
 }
 function searchScore(t,q){
-  var title=normAr(t.title),en=normAr(EN_TITLES[t.id]||""),hay=toolHay(t);
+  var title=normAr(t.title+(t.tabs?" "+t.tabs.map(function(m){return m.title;}).join(" "):"")),en=normAr(EN_TITLES[t.id]||""),hay=toolHay(t);
   var score=0;
   q.split(/\s+/).filter(Boolean).forEach(function(w){
     if(title.indexOf(w)>-1)score+=6;
@@ -2433,9 +2421,11 @@ function renderSuggest(){
     hits.forEach(function(t){
       var c=CATS.filter(function(x){return x.id===t.cat;})[0];
       if(t.cat!==lastCat){html+='<div class="sg-cat">'+esc(c?catName(c):"")+"</div>";lastCat=t.cat;}
-      html+='<button type="button" role="option" data-suggest="'+t.id+'">'
+      var bt=bestTab(t,q);
+      html+='<button type="button" role="option" data-suggest="'+(bt?bt.id:t.id)+'">'
         +'<span class="sg-ico" style="color:'+catColor(t.cat)+';background:color-mix(in srgb,'+catColor(t.cat)+' 13%,var(--surface))">'
-        +svgIcon(c?c.icon:"")+'</span><span class="sg-tx"><b>'+esc(toolTitle(t))+"</b><small>"+esc(t.desc)+"</small></span></button>";
+        +svgIcon(c?c.icon:"")+'</span><span class="sg-tx"><b>'+esc(bt?toolTitle(bt):toolTitle(t))+"</b><small>"
+        +esc(bt?toolTitle(t)+" — "+bt.desc:t.desc)+"</small></span></button>";
     });
     box.innerHTML=html;
     box.querySelectorAll("[data-suggest]").forEach(function(el){
@@ -2614,24 +2604,44 @@ function assignFiles(f,files){
 function syncToolFav(){
   var sh=$("toolShareBtn");if(sh&&!sh.innerHTML)sh.innerHTML=svgIcon(UI_ICONS.share,2);
   var btn=$("toolFavBtn");if(!btn)return;
-  var on=current&&favTools[current.id];
+  var on=current&&favTools[currentHub?currentHub.id:current.id];
   btn.innerHTML='<span style="font-size:1.25rem;line-height:1;color:'+(on?"var(--accent)":"inherit")+'">'+(on?"★":"☆")+"</span>";
   btn.setAttribute("aria-pressed",on?"true":"false");
 }
+function renderToolTabs(){
+  var box=$("toolTabs");
+  if(!box)return;
+  if(!currentHub){box.style.display="none";box.innerHTML="";return;}
+  box.style.display="flex";
+  box.innerHTML='<span class="tool-tabs-label">'+L("اختار الأداة:","Choose a tool:")+"</span>"
+    +currentHub.tabs.map(function(m){
+      var on=current&&m.id===current.id;
+      return '<button type="button" role="tab" data-tab-tool="'+m.id+'" class="'+(on?"on":"")+'" aria-selected="'+(on?"true":"false")+'">'
+        +esc(toolTitle(m))+"</button>";
+    }).join("");
+  box.querySelectorAll("[data-tab-tool]").forEach(function(el){
+    el.addEventListener("click",function(){openTool(el.getAttribute("data-tab-tool"),true);});
+  });
+}
 var BASE_TITLE=document.title;
-function openTool(id){
-  var t=TOOLS.filter(function(x){return x.id===id;})[0];
-  if(!t)return;
-  current=t;stopTimer();setBusy(false);
+function openTool(id,keepScroll){
+  var r=resolveTool(id);
+  if(!r)return;
+  var t=r.tool,tab=r.tab;
+  current=tab;currentHub=t.tabs?t:null;stopTimer();setBusy(false);
   openCats[t.cat]=true;
   renderSidebar();
   closeSidebar();hideSuggest();
-  recentTools=[id].concat(recentTools.filter(function(x){return x!==id;})).slice(0,6);
+  recentTools=[t.id].concat(recentTools.filter(function(x){return x!==t.id;})).slice(0,6);
   renderRecent();
   var c=CATS.filter(function(x){return x.id===t.cat;})[0];
   $("crumbs").innerHTML='<button type="button" data-crumb="home">'+L("الرئيسية","Home")+'</button>'
     +'<span class="sep">/</span><button type="button" data-crumb="'+t.cat+'">'+esc(c?catName(c):"")+'</button>'
-    +'<span class="sep">/</span><span aria-current="page">'+esc(toolTitle(t))+"</span>";
+    +(currentHub?'<span class="sep">/</span><button type="button" data-crumb-tool="'+t.id+'">'+esc(toolTitle(t))+"</button>":"")
+    +'<span class="sep">/</span><span aria-current="page">'+esc(toolTitle(tab))+"</span>";
+  $("crumbs").querySelectorAll("[data-crumb-tool]").forEach(function(el){
+    el.addEventListener("click",function(){openTool(el.getAttribute("data-crumb-tool"));});
+  });
   $("crumbs").querySelectorAll("[data-crumb]").forEach(function(el){
     el.addEventListener("click",function(){selectCat(el.getAttribute("data-crumb"));});
   });
@@ -2641,14 +2651,15 @@ function openTool(id){
   ico.parentElement.style.setProperty("--cc",catColor(t.cat));
   $("toolBadges").innerHTML=badgesHtml(t)
     +'<span class="badge catb">'+esc(c?catName(c):"")+"</span>";
-  $("dropHint").style.display=t.fields.some(function(f){return f.type==="file";})?"block":"none";
+  $("dropHint").style.display=tab.fields.some(function(f){return f.type==="file";})?"block":"none";
   $("homeView").style.display="none";
   $("toolView").style.display="block";
   $("toolTitle").textContent=toolTitle(t);
-  $("toolDesc").textContent=t.desc;
-  $("toolFields").innerHTML=t.fields.map(fieldHtml).join("");
+  $("toolDesc").textContent=currentHub?toolTitle(tab)+" — "+tab.desc:t.desc;
+  renderToolTabs();
+  $("toolFields").innerHTML=tab.fields.map(fieldHtml).join("");
   bindDropzones();
-  $("runBtn").textContent=LANG==="en"?"Run tool":(t.runLabel||"احسب");
+  $("runBtn").textContent=LANG==="en"?"Run tool":(tab.runLabel||"احسب");
   $("toolResult").className="result";$("toolResult").innerHTML="";
   $("toolErr").className="err";$("copyBtn").style.display="none";
   $("dlResultBtn").style.display="none";$("shareBtn").style.display="none";
@@ -2658,15 +2669,15 @@ function openTool(id){
     .sort(function(a,b){return (b.hot?1:0)-(a.hot?1:0);}).slice(0,4);
   $("relatedGrid").innerHTML=rel.map(toolCard).join("");
   bindCards($("relatedGrid"));
-  document.title=toolTitle(t)+" | "+L("خدمات إسلام القيصر","Islam Al Qaisar Tools");
-  try{history.replaceState(null,"","#tool="+id);}catch(e){}
+  document.title=toolTitle(tab)+" | "+L("خدمات إسلام القيصر","Islam Al Qaisar Tools");
+  try{history.replaceState(null,"","#tool="+tab.id);}catch(e){}
   syncNav();
-  window.scrollTo({top:0,behavior:"smooth"});
+  if(!keepScroll)window.scrollTo({top:0,behavior:"smooth"});
   var first=$("toolFields").querySelector("input:not([type=file]),select,textarea");
   if(first&&window.innerWidth>700)first.focus({preventScroll:true});
 }
 function closeTool(keepView){
-  stopTimer();current=null;setBusy(false);
+  stopTimer();current=null;currentHub=null;setBusy(false);
   renderSidebar();
   $("toolView").style.display="none";
   $("homeView").style.display="block";
@@ -4341,7 +4352,7 @@ $("toolShareBtn").addEventListener("click",function(){
   }
 });
 $("toolFavBtn").addEventListener("click",function(){
-  if(current)toggleFav(current.id);
+  if(current)toggleFav(currentHub?currentHub.id:current.id);
 });
 $("backBtn").addEventListener("click",function(){closeTool();});
 $("brandBtn").addEventListener("click",goHome);
@@ -4501,12 +4512,14 @@ var EN_CATS={
  advanced:["Advanced & Rare in Arabic","Inheritance, gold zakat, tafqeet, business profit, data & files"]
 };
 var EN_TITLES={
+zakathub:"Zakat Calculators",percenthub:"Percent, Discount & Tax",salaryhub:"Salary Calculators",budgethub:"Budget & Expenses",profithub:"Profit & Pricing",datehub:"Age & Date Calculators",hijrihub:"Hijri & Gregorian Converter",timeconvhub:"Time & Timezone Converter",texthub:"Text Tools",passwordhub:"Password Tools",imagehub:"Image Tools",qrhub:"QR & Barcode Tools",unitshub:"Unit Converters",weighthub:"Weight & Body Calculators",nutritionhub:"Calories & Water",studycalchub:"Grades & Attendance",studytoolshub:"Study & Exam Tools",constructionhub:"Construction Calculators",mathhub:"Math & Number Tools",pdfhub:"PDF & Document Center",datahub:"Excel & Data Tools",seohub:"SEO & Link Tools",devhub:"Developer Tools",cvhub:"CV Tools",bizdocshub:"Invoices & Letters",videohub:"Video Tools",audiohub:"Audio Tools",speechhub:"Text & Speech",
+
 zakat:"Zakat Calculator",discount:"Discount Calculator",percent:"Percentage Calculator",
 salary:"Salary Calculator",savings:"Savings Goal Calculator",billsplit:"Bill Splitter",
 currency:"Currency Converter (manual rate)",age:"Exact Age Calculator",
 datediff:"Days Between Dates",dateadd:"Add Days to a Date",hijri:"Gregorian to Hijri",
 duration:"Time Converter",pomodoro:"Focus Timer (Pomodoro)",wordcount:"Word & Character Counter",
-cleantext:"Text Cleaner",caseconvert:"Case Converter",reverse:"Reverse & Repeat Text",
+cleantext:"Text Cleaner",
 password:"Strong Password Generator",random:"Random Picker & Draw",
 imgcompress:"Compress Images",imgresize:"Resize & Convert Images",qr:"QR Code Generator",
 aspect:"Aspect Ratio Calculator",length:"Length Converter",weight:"Weight Converter",
@@ -4532,7 +4545,7 @@ paint:"Paint Quantity Calculator",tiles:"Tiles Calculator",invoice:"Invoice Gene
 vat:"VAT Calculator",goldcalc:"Gold Price & Making Charges",
 inflation:"Inflation & Purchasing Power",endservice:"End of Service Calculator",
 shipping:"Shipping Cost Calculator",fuelcost:"Trip & Fuel Cost Calculator",
-wedding:"Wedding Budget Calculator",travel:"Travel Budget Calculator",
+travel:"Travel Budget Calculator",
 productcost:"Product Cost Calculator",unitprice:"Unit Price Comparison",
 summarize:"Extractive Text Summarizer",comparetext:"Compare Two Texts",
 findreplace:"Advanced Find & Replace",arabicfix:"Arabic Text Normalizer",
@@ -4543,17 +4556,17 @@ schemagen:"Schema Markup Generator",utmbuilder:"UTM Link Builder",
 walink:"WhatsApp Link Generator",urlcheck:"Suspicious Link Checker",
 colorconv:"HEX/RGB/HSL Color Converter",jsonfmt:"JSON Formatter & Validator",
 base64tool:"Base64 & URL Encoder",regextest:"Regex Tester",
-sluggen:"Slug & Username Generator",uuidgen:"UUID & Test Data Generator",
+
 mdhtml:"Markdown to HTML",flashcards:"Flashcards Maker",
 examgen:"Multiple-Choice Exam Maker",studyplan:"Study Plan Maker",
 cvanalyze:"CV & ATS Analyzer",coverletter:"Cover Letter Generator",
 letters:"Official Letters & Pledges",quote:"Quotation Generator",
-freelancerate:"Freelance Hourly Rate",meetingcost:"Meeting Cost Calculator",
+freelancerate:"Freelance Hourly Rate",
 pregnancy:"Pregnancy & Due Date Calculator",heartrate:"Heart Rate Zones",
 workdays:"Working Days Calculator",timezone:"Time Zone Converter",
-cooking:"Kitchen Measures Converter",shoesize:"Shoe Size Converter",
-roman:"Roman Numerals Converter",fractions:"Fractions Calculator",
-factors:"Prime Factors Calculator",pdfdelete:"Delete PDF Pages",
+cooking:"Kitchen Measures Converter",
+fractions:"Fractions Calculator",
+pdfdelete:"Delete PDF Pages",
 pdfrotate:"Rotate PDF Pages",pdforder:"Reorder PDF Pages",
 pdfwatermark:"PDF Watermark",pdfnumbers:"PDF Page Numbers",
 pdfmeta:"PDF Metadata Viewer & Editor",pdfcompress:"Compress PDF",
