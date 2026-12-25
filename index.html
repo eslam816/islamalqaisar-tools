@@ -2331,7 +2331,9 @@ function iqRenderAuth(){
   var who=mk("span","auth-user",String(name));
   who.title=String(name);
   if(IQ_ADMIN_ROLES.indexOf(sess.user.role)>-1)mk("a","auth-btn",L("لوحة التحكم","Dashboard"),"dashboard.html");
-  var del=mk("button","auth-btn",L("حذف حسابي","Delete my account"));
+  var del=null;
+  if(sess.user.role!=="super_admin"&&sess.user.role!=="admin"){
+  del=mk("button","auth-btn",L("حذف حسابي","Delete my account"));
   del.addEventListener("click",function(){
     if(!window.confirm(L("حذف حسابك نهائي ويمسح بياناتك من الخادم. متأكد؟","Deleting your account is permanent. Are you sure?")))return;
     var pw=window.prompt(L("أكّد بكلمة سر حسابك:","Confirm with your account password:"));
@@ -2347,6 +2349,7 @@ function iqRenderAuth(){
     })
     .catch(function(){del.disabled=false;window.alert(L("تعذر الاتصال بالخادم، جرّب تاني.","Connection failed."));});
   });
+  }
   var out=mk("button","auth-btn",L("خروج","Log out"));
   out.addEventListener("click",function(){
     out.disabled=true;

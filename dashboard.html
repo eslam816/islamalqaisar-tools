@@ -1293,13 +1293,14 @@
         var role = u.role || "user";
         var isSelf = me && String(u.id) === String(me.id);
         var id = esc(u.id);
-        var roleOptions = A.ROLES.map(function (r) {
+        var isSuper = role === "super_admin" || role === "admin";
+        var roleOptions = A.ROLES.filter(function (r) { return r !== "super_admin"; }).map(function (r) {
           return '<option value="' + r + '"' + (r === role ? " selected" : "") + ">" +
             esc(ROLE_LABELS[r] || r) + "</option>";
         }).join("");
-        if (role === "admin") {
-          roleOptions = '<option value="admin" selected>' +
-            esc(ROLE_LABELS.admin) + "</option>" + roleOptions;
+        if (isSuper) {
+          roleOptions = '<option value="super_admin" selected>' +
+            esc(ROLE_LABELS.super_admin) + "</option>" + roleOptions;
         }
         return "<tr>" +
           "<td><strong>" + esc(u.name || "—") + '</strong><br><span class="ltr">' +
@@ -1309,11 +1310,11 @@
             esc(ROLE_LABELS[role] || role) + "</span>" +
             '<div style="margin-top:6px;display:flex;gap:4px;flex-wrap:wrap">' +
             '<select data-role-select="' + id + '" aria-label="دور المستخدم"' +
-              (isSelf ? ' disabled title="مش هينفع تغيّر دور نفسك"' : "") + ">" +
+              (isSuper ? ' disabled title="صلاحيات صاحب الموقع ثابتة"' : isSelf ? ' disabled title="مش هينفع تغيّر دور نفسك"' : "") + ">" +
               roleOptions + "</select>" +
             '<button type="button" class="small ghost" data-action="role" data-id="' + id +
               '" data-role="' + esc(role) + '"' +
-              (isSelf ? " disabled" : "") + ">حفظ الدور</button></div></td>" +
+              (isSuper || isSelf ? " disabled" : "") + ">حفظ الدور</button></div></td>" +
           '<td><span class="badge' + (banned ? " banned" : "") + '">' +
             (banned ? "محظور" : "نشط") + "</span></td>" +
           "<td>" + esc(fmtDate(pick(u, ["createdAt", "created_at", "registeredAt"], ""))) + "</td>" +
@@ -1322,7 +1323,7 @@
           '<td><div class="actions">' +
             '<button type="button" class="small ' + (banned ? "" : "danger") +
               '" data-action="ban" data-id="' + id + '" data-banned="' + (banned ? "1" : "0") + '"' +
-              (isSelf ? ' disabled title="مش هينفع تحظر نفسك"' : "") + ">" +
+              (isSuper ? ' disabled title="حساب صاحب الموقع لا يُحظر"' : isSelf ? ' disabled title="مش هينفع تحظر نفسك"' : "") + ">" +
               (banned ? "فك الحظر" : "حظر") + "</button>" +
             '<button type="button" class="small ghost" data-action="revoke" data-id="' + id +
               '">إلغاء الجلسات</button>' +
@@ -1332,7 +1333,7 @@
               '" data-email="' + esc(u.email || "") + '">سجل الإجراءات</button>' +
             '<button type="button" class="small danger" data-action="delete" data-id="' + id +
               '" data-email="' + esc(u.email || "") + '"' +
-              (isSelf ? ' disabled title="مش هينفع تحذف نفسك من هنا"' : "") +
+              (isSuper ? ' disabled title="حساب صاحب الموقع لا يُحذف"' : isSelf ? ' disabled title="مش هينفع تحذف نفسك من هنا"' : "") +
               ">حذف الحساب</button>" +
           "</div></td></tr>";
       }).join("") + "</tbody></table>";
