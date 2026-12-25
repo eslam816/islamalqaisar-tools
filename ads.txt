@@ -1,7 +1,1 @@
-# ads.txt — أدوات القيصر (islamalqaisar.live)
-# لا توجد إعلانات مفعّلة على الموقع حاليًا.
-# عند قبول الموقع في Google AdSense: احذف علامة # من السطر التالي
-# واستبدل pub-XXXXXXXXXXXXXXXX بمعرّف الناشر الحقيقي (Publisher ID)
-# من حساب AdSense ← الحساب ← معلومات الحساب، ثم انشر الملف كما هو.
-#
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-7286909344786575, DIRECT, f08c47fec0942fa0
