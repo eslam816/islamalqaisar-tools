@@ -238,6 +238,33 @@
       <div class="table-scroll" id="recentErrors"></div>
     </div>
 
+
+    <div class="card dash-sec" data-sec="stats">
+      <h3>تتبع الزيارات الكامل</h3>
+      <p class="note">كل زيارة بتفاصيلها (IP والدولة والمدينة والصفحة/الأداة والجهاز والمصدر والحساب إن كان مسجلًا) — للمدير فقط، وضمن الفترة المختارة فوق.</p>
+      <div id="visitsSummary" class="grid" style="margin:12px 0"></div>
+      <form id="visitsFilterForm" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <input type="search" id="visitsQ" placeholder="ابحث بـIP أو مدينة أو صفحة أو بريد أو زائر…"
+               aria-label="بحث في الزيارات" style="flex:1;min-width:220px" />
+        <input type="text" id="visitsCountry" placeholder="دولة (EG)" maxlength="2"
+               aria-label="فلتر الدولة" style="width:90px" dir="ltr" />
+        <input type="text" id="visitsPath" placeholder="صفحة/أداة" aria-label="فلتر الصفحة" style="width:140px" />
+        <select id="visitsKind" aria-label="جديد أو عائد">
+          <option value="">الكل</option><option value="new">جديد</option>
+          <option value="returning">عائد</option>
+        </select>
+        <select id="visitsSort" aria-label="الترتيب">
+          <option value="ts">الأحدث</option><option value="duration">الأطول بقاءً</option>
+          <option value="clicks">الأكتر نقرات</option><option value="scroll">الأكتر تمريرًا</option>
+        </select>
+        <button type="submit">تطبيق</button>
+        <button type="button" class="ghost" id="visitsCsvBtn">تصدير الزيارات CSV</button>
+      </form>
+      <p class="error" id="visitsError" role="alert"></p>
+      <p class="note" id="visitsCount"></p>
+      <div class="table-scroll" id="visitsTable"></div>
+    </div>
+
     <div class="card dash-sec" data-sec="security">
       <h3>أمان المدير — التحقق بخطوتين (2FA)</h3>
       <p id="totpStatus">جاري جلب حالة التحقق بخطوتين…</p>
@@ -977,6 +1004,7 @@
 
   /* ---------- النظرة العامة ---------- */
   function loadOverview() {
+    loadVisits();
     $("overviewError").textContent = "";
     A.api("/api/admin/overview" + overviewQuery()).then(function (data) {
       renderOverview(data || {});
@@ -987,6 +1015,113 @@
       $("overviewError").textContent = A.errorText(err, "تعذر جلب إحصائيات الفترة دي.");
     });
   }
+
+
+  /* ---------- تتبع الزيارات الكامل ---------- */
+  function visitsQuery() {
+    var q = overviewQuery();
+    var add = function (k, v) { if (v) q += "&" + k + "=" + encodeURIComponent(v); };
+    add("q", $("visitsQ").value.trim());
+    add("country", $("visitsCountry").value.trim().toUpperCase());
+    add("path", $("visitsPath").value.trim());
+    add("kind", $("visitsKind").value);
+    add("sort", $("visitsSort").value);
+    return q;
+  }
+  function loadVisits() {
+    if (!$("visitsTable")) return;
+    $("visitsError").textContent = "";
+    A.api("/api/admin/visits" + visitsQuery()).then(function (data) {
+      renderVisits(data || {});
+    }).catch(function (err) {
+      if (err && err.status === 401) { window.location.href = "login.html"; return; }
+      $("visitsError").textContent = A.errorText(err, "تعذر جلب الزيارات.");
+    });
+  }
+  function renderVisits(data) {
+    var sum = data.summary || {};
+    var cards = [
+      ["زيارات", sum.visits || 0], ["زوار", sum.visitors || 0],
+      ["دول", sum.countries || 0], ["عناوين IP", sum.ips || 0],
+      ["جديدة", sum.newVisits || 0], ["عائدة", sum.returningVisits || 0],
+      ["متوسط البقاء (ث)", sum.avgDurationSec == null ? "—" : sum.avgDurationSec]
+    ];
+    $("visitsSummary").innerHTML = cards.map(function (c) {
+      return '<div class="stat"><h2>' + esc(c[0]) + '</h2><div class="big">' +
+        (typeof c[1] === "number" ? num(c[1]) : esc(c[1])) + "</div></div>";
+    }).join("");
+    var rows = data.visits || [];
+    $("visitsCount").textContent = "معروض " + num(rows.length) + " من " +
+      num(data.total || 0) + " زيارة في الفترة والفلاتر الحالية.";
+    if (!rows.length) {
+      $("visitsTable").innerHTML = '<p class="empty">لا زيارات مطابقة</p>'; return;
+    }
+    var head = ["الوقت (القاهرة)", "IP", "المكان", "الصفحة/الأداة", "المصدر",
+      "الجهاز", "الحساب", "جديد/عائد", "بقاء/تمرير/نقرات", ""];
+    $("visitsTable").innerHTML = "<table><thead><tr>" +
+      head.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") +
+      "</tr></thead><tbody>" + rows.map(function (v, i) {
+        var place = [COUNTRIES[v.country] || v.country, v.city, v.region]
+          .filter(Boolean).join(" / ");
+        var page = v.path + (v.tool ? " · أداة: " + v.tool : "");
+        var dev = [v.device === "mobile" ? "موبايل" : "كمبيوتر", v.browser, v.os]
+          .filter(Boolean).join(" · ");
+        var acct = v.user_email ? (v.user_name ? v.user_name + " " : "") +
+          "(" + v.user_email + ")" : "زائر";
+        var engage = (v.duration_sec == null ? "—" : num(v.duration_sec) + "ث") +
+          " / " + (v.scroll_pct == null ? "—" : num(v.scroll_pct) + "%") +
+          " / " + (v.clicks == null ? "—" : num(v.clicks));
+        var detail = [
+          ["معرّف الزائر", v.visitor], ["زيارات هذا الزائر", v.visitor_visits],
+          ["اللغة", v.lang], ["الشاشة", v.screen], ["مزود الإنترنت", v.isp],
+          ["ASN", v.asn], ["الشبكة", v.net_type],
+          ["المنطقة الزمنية", v.visitor_tz || v.timezone],
+          ["الإحداثيات التقريبية", [v.latitude, v.longitude].filter(Boolean).join(", ")],
+          ["رابط المصدر", v.ref_path],
+          ["UTM", [v.utm_source, v.utm_medium, v.utm_campaign].filter(Boolean).join(" / ")],
+          ["المتصفح الكامل", v.user_agent]
+        ].filter(function (d) { return d[1] !== "" && d[1] != null; })
+         .map(function (d) { return "<div><b>" + esc(d[0]) + ":</b> " +
+           '<span class="ltr">' + esc(d[1]) + "</span></div>"; }).join("");
+        return "<tr><td class=\"ltr\">" + esc(v.day + " " + v.time_cairo) + "</td>" +
+          '<td class="ltr">' + esc(v.ip || "—") + "</td>" +
+          "<td>" + esc(place || "—") + "</td>" +
+          '<td class="ltr">' + esc(page) + "</td>" +
+          '<td class="ltr">' + esc(v.ref || "مباشر") + "</td>" +
+          "<td>" + esc(dev) + "</td><td>" + esc(acct) + "</td>" +
+          "<td>" + (v.returning ? "عائد" : "جديد") + "</td>" +
+          "<td>" + esc(engage) + "</td>" +
+          '<td><button type="button" class="small ghost" data-visit-detail="' + i +
+          '">تفاصيل</button></td></tr>' +
+          '<tr class="hidden" id="visitDetail' + i + '"><td colspan="10">' +
+          detail + "</td></tr>";
+      }).join("") + "</tbody></table>";
+    Array.prototype.forEach.call(
+      $("visitsTable").querySelectorAll("[data-visit-detail]"), function (btn) {
+        btn.addEventListener("click", function () {
+          $("visitDetail" + btn.getAttribute("data-visit-detail"))
+            .classList.toggle("hidden");
+        });
+      });
+  }
+  $("visitsFilterForm").addEventListener("submit", function (event) {
+    event.preventDefault(); loadVisits();
+  });
+  $("visitsCsvBtn").addEventListener("click", function () {
+    var btn = $("visitsCsvBtn"); btn.disabled = true;
+    A.api("/api/admin/visits.csv" + visitsQuery(), { raw: true })
+      .then(function (res) { return res.blob(); })
+      .then(function (blob) {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "visits-" + new Date().toISOString().slice(0, 10) + ".csv";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      }).catch(function (err) {
+        $("visitsError").textContent = A.errorText(err, "تعذر تصدير الزيارات.");
+      }).then(function () { btn.disabled = false; });
+  });
 
   function renderOverview(data) {
     var totals = data.totals || data.summary || data;

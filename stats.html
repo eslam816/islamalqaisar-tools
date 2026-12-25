@@ -245,7 +245,7 @@
       return;
     }
     el.innerHTML = "<table><thead><tr>" +
-      '<th class="nowrap">الوقت (القاهرة)</th><th>الدولة / المدينة</th>' +
+      '<th class="nowrap">الوقت (القاهرة)</th><th>IP</th><th>الحساب</th><th>الدولة / المدينة</th>' +
       "<th>الصفحة / الأداة</th><th>جه منين</th>" +
       '<th class="nowrap">الجهاز / المتصفح / النظام</th>' +
       '<th class="nowrap">اللغة</th><th class="nowrap">الشاشة</th>' +
@@ -265,6 +265,8 @@
           .filter(Boolean).join(" / ");
         return "<tr>" +
           '<td class="nowrap">' + esc(r.day) + "<br>" + esc(r.time_cairo) + "</td>" +
+          '<td class="ltr nowrap">' + esc(r.ip || "—") + "</td>" +
+          "<td>" + esc(r.user_email ? ((r.user_name ? r.user_name + " " : "") + "(" + r.user_email + ")") : "زائر") + "</td>" +
           "<td>" + esc(place) + "</td>" +
           '<td class="path">' + esc(r.path || "/") + "</td>" +
           '<td class="ltr">' + esc(r.ref || "مباشر") + "</td>" +
