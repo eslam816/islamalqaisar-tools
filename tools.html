@@ -13,6 +13,12 @@
 <meta property="og:image" content="https://islamalqaisar.live/og.png">
 <meta name="theme-color" content="#07493d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e5d'/%3E%3Cpath d='M12 44h40M15 44l-3-20 11 9 9-16 9 16 11-9-3 20z' fill='none' stroke='%23f0b254' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.json" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="أدوات القيصر" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-MVYRHE22TT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MVYRHE22TT');</script>
 <style>
@@ -163,5 +169,6 @@ applyLang();
 <script>
 try{var _q=new URLSearchParams(location.search).get("q");if(_q){var _i=document.getElementById("q");if(_i){_i.value=_q;_i.dispatchEvent(new Event("input",{bubbles:true}));}}}catch(e){}
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
 </body>
 </html>

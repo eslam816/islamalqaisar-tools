@@ -39,6 +39,12 @@ document.head.appendChild(gaScript);
 <meta name="theme-color" content="#07493d" />
 <script>try{var _t=(localStorage.getItem("alqaisar:theme")||"").replace(/^"|"$/g,""),_l=(localStorage.getItem("alqaisar:lang")||"").replace(/^"|"$/g,"");if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t);if(_l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e5d'/%3E%3Cpath d='M12 44h40M15 44l-3-20 11 9 9-16 9 16 11-9-3 20z' fill='none' stroke='%23f0b254' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="أدوات القيصر" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -263,7 +269,8 @@ document.head.appendChild(gaScript);
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/core-bf113bc1cc.js"></script>
+<script src="assets/core-ea0ad0e662.js"></script>
 <script defer src="assets/beacon-e278f18f9d.js"></script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
 </body>
 </html>
