@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://islamalqaisar-auth.es349711.workers.dev https://challenges.cloudflare.com; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://accounts.google.com/gsi/client; frame-src https://challenges.cloudflare.com https://accounts.google.com/gsi/; connect-src 'self' https://islamalqaisar-auth.es349711.workers.dev https://challenges.cloudflare.com https://accounts.google.com/gsi/; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: https://*.googleusercontent.com; base-uri 'self'; form-action 'self'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="robots" content="noindex" />
 <meta name="color-scheme" content="light dark" />
@@ -36,6 +36,9 @@
     font-size:1rem; font-weight:700; cursor:pointer; width:100%; margin-top:18px; }
   button:hover{ background:var(--brand-dark); }
   button:disabled{ opacity:.55; cursor:not-allowed; }
+  .divider{ display:flex; align-items:center; gap:12px; color:var(--muted);
+    margin:18px 0 14px; font-size:.9rem; }
+  .divider::before, .divider::after{ content:""; flex:1; border-top:1px solid var(--line); }
   button.ghost{ background:transparent; color:var(--muted); border:1px solid var(--line); }
   button.ghost:hover{ background:var(--surface2); }
   a{ color:var(--brand); font-weight:700; text-decoration:none; }
@@ -77,6 +80,9 @@
         <button type="submit" id="registerBtn" disabled>إنشاء الحساب</button>
         <p class="error" id="registerError" role="alert"></p>
       </form>
+      <div class="divider">أو</div>
+      <div id="googleBtn" style="display:flex;justify-content:center;min-height:44px"></div>
+      <p class="error" id="googleError" role="alert"></p>
       <p class="note">عندك حساب أصلًا؟ <a href="login.html">تسجيل الدخول</a></p>
     </div>
 
@@ -104,6 +110,7 @@
 </div>
 
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="auth.js"></script>
 <script>
 (function () {
@@ -173,6 +180,36 @@
       $("captchaNote").textContent = "تعذر تحميل التحقق، حدّث الصفحة وجرّب تاني.";
     }
   }, 15000);
+
+  /* زر Google الرسمي: حساب جديد أو ربط بموجود، والخادم يحسم */
+  function googleDone(data) {
+    var session = A.sessionFrom(data);
+    if (!session) {
+      $("googleError").textContent = "تعذر إتمام الدخول بـGoogle، جرّب تاني.";
+      return;
+    }
+    clearState();
+    A.saveSession(session.token, session.user, true);
+    window.location.href = A.isAdminRole(session.user.role) ? "dashboard.html" : "index.html";
+  }
+  A.renderGoogleButton($("googleBtn"), {
+    text: "signup_with",
+    onSuccess: googleDone,
+    onNeedsTotp: function (credential) {
+      var code = window.prompt("حسابك محمي بالتحقق بخطوتين. اكتب كود التحقق أو كود الاسترداد:");
+      if (!code) return;
+      A.googleLogin(credential, code.trim()).then(googleDone).catch(function (err) {
+        $("googleError").textContent = err && err.serverMessage
+          ? err.serverMessage
+          : "الكود غير صحيح أو انتهت صلاحيته، جرّب تاني.";
+      });
+    },
+    onError: function (err) {
+      $("googleError").textContent = err && err.serverMessage
+        ? err.serverMessage
+        : "تعذر التسجيل بـGoogle، جرّب تاني أو أنشئ حسابًا بالبريد.";
+    }
+  });
 
   function startResendCountdown() {
     var btn = $("resendBtn");

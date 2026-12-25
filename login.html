@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://islamalqaisar-auth.es349711.workers.dev https://challenges.cloudflare.com; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://accounts.google.com/gsi/client; frame-src https://challenges.cloudflare.com https://accounts.google.com/gsi/; connect-src 'self' https://islamalqaisar-auth.es349711.workers.dev https://challenges.cloudflare.com https://accounts.google.com/gsi/; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: https://*.googleusercontent.com; base-uri 'self'; form-action 'self'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="robots" content="noindex" />
 <meta name="color-scheme" content="light dark" />
@@ -84,7 +84,8 @@
       </form>
 
       <div class="divider">أو</div>
-      <button type="button" class="ghost" disabled title="قريبًا">تسجيل الدخول بـGoogle قريبًا</button>
+      <div id="googleBtn" style="display:flex;justify-content:center;min-height:44px"></div>
+      <p class="error" id="googleError" role="alert"></p>
 
       <p class="note">معندكش حساب؟ <a href="register.html">إنشاء حساب جديد</a></p>
       <p class="note">الأدوات مفتوحة للجميع من غير حساب — الحساب اختياري.</p>
@@ -147,6 +148,7 @@
 </div>
 
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="auth.js"></script>
 <script>
 (function () {
@@ -172,16 +174,37 @@
 
   var loginBusy = false;
   var pendingLogin = null; /* {email, password} أثناء خطوة TOTP — في الذاكرة فقط */
+  var pendingGoogle = null; /* credential جوجل أثناء خطوة TOTP — في الذاكرة فقط */
   function finishLogin(data) {
     var session = A.sessionFrom(data);
     if (!session) throw new Error("no-session");
     pendingLogin = null;
+    pendingGoogle = null;
     A.saveSession(session.token, session.user, $("remember").checked);
     goHome(session.user);
   }
   function tryLogin(body) {
     return A.api("/api/login", { method: "POST", auth: false, body: body });
   }
+
+  /* زر Google الرسمي: نجاح = جلسة، 2FA = نفس شاشة الكود */
+  A.renderGoogleButton($("googleBtn"), {
+    text: "signin_with",
+    onSuccess: finishLogin,
+    onNeedsTotp: function (credential) {
+      pendingGoogle = credential;
+      pendingLogin = null;
+      $("totpCode").value = "";
+      $("totpError").textContent = "";
+      show("totpView");
+      $("totpCode").focus();
+    },
+    onError: function (err) {
+      $("googleError").textContent = err && err.serverMessage
+        ? err.serverMessage
+        : "تعذر تسجيل الدخول بـGoogle، جرّب تاني أو ادخل بالبريد وكلمة السر.";
+    }
+  });
 
   $("loginForm").addEventListener("submit", function (event) {
     event.preventDefault();
@@ -221,6 +244,7 @@
   $("totpBack").addEventListener("click", function (e) {
     e.preventDefault();
     pendingLogin = null;
+    pendingGoogle = null;
     $("totpCode").value = "";
     show("loginView");
     $("password").focus();
@@ -228,7 +252,7 @@
   $("totpForm").addEventListener("submit", function (event) {
     event.preventDefault();
     if (totpBusy) return;
-    if (!pendingLogin) {
+    if (!pendingLogin && !pendingGoogle) {
       $("totpError").textContent = "انتهت خطوة التحقق، سجّل دخولك من الأول.";
       show("loginView");
       return;
@@ -243,9 +267,12 @@
     btn.disabled = true;
     btn.textContent = "جاري التحقق…";
     $("totpError").textContent = "";
-    tryLogin({
-      email: pendingLogin.email, password: pendingLogin.password, totpCode: code
-    }).then(finishLogin).catch(function (err) {
+    (pendingGoogle
+      ? A.googleLogin(pendingGoogle, code)
+      : tryLogin({
+          email: pendingLogin.email, password: pendingLogin.password, totpCode: code
+        })
+    ).then(finishLogin).catch(function (err) {
       if (err && err.data && err.data.needsTotp) {
         $("totpError").textContent =
           "الكود غير صحيح أو انتهت صلاحيته — اكتب الكود الحالي من تطبيق المصادقة وجرّب تاني.";
@@ -253,6 +280,7 @@
         $("totpCode").focus();
       } else if (err && err.status === 401) {
         pendingLogin = null;
+        pendingGoogle = null;
         show("loginView");
         $("loginError").textContent = "البريد أو كلمة السر غير صحيحة، سجّل دخولك من الأول.";
       } else if (err && err.status === 403) {

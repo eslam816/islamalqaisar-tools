@@ -150,6 +150,59 @@
     return api("/api/logout", { method: "POST", body: {} }).then(done, done);
   }
 
+  /* تسجيل الدخول بجوجل (Google Identity Services):
+     الزر الرسمي من Google، والخادم يتحقق من ID token بنفسه.
+     renderGoogleButton(el, {text, onSuccess(data), onNeedsTotp(credential), onError(err)}) */
+  var GOOGLE_CLIENT_ID =
+    "678806584588-r6lhccv71gsg26ia27rds8gelo6neiec.apps.googleusercontent.com";
+  function googleLogin(credential, totpCode) {
+    var body = { credential: credential };
+    if (totpCode) body.totpCode = totpCode;
+    return api("/api/google-login", { method: "POST", auth: false, body: body });
+  }
+  function renderGoogleButton(el, opts) {
+    opts = opts || {};
+    if (!el) return;
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        clearInterval(timer);
+        try {
+          window.google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            ux_mode: "popup",
+            auto_select: false,
+            callback: function (resp) {
+              var credential = resp && resp.credential;
+              if (!credential) {
+                if (opts.onError) opts.onError(new Error("no-credential"));
+                return;
+              }
+              googleLogin(credential).then(function (data) {
+                if (opts.onSuccess) opts.onSuccess(data);
+              }).catch(function (err) {
+                if (err && err.data && err.data.needsTotp && opts.onNeedsTotp) {
+                  opts.onNeedsTotp(credential);
+                } else if (opts.onError) opts.onError(err);
+              });
+            }
+          });
+          window.google.accounts.id.renderButton(el, {
+            theme: "outline", size: "large", shape: "rectangular",
+            text: opts.text || "signin_with", locale: "ar",
+            width: Math.min(Math.max(el.clientWidth || 320, 240), 400)
+          });
+        } catch (e) {
+          if (opts.onError) opts.onError(e);
+        }
+      } else if (tries > 75) { /* ~15 ثانية */
+        clearInterval(timer);
+        if (opts.onError) opts.onError(new Error("gis-load-failed"));
+      }
+    }, 200);
+  }
+
   window.IQAuth = {
     API_BASE: API_BASE,
     api: api,
@@ -166,6 +219,9 @@
     ROLES: ROLES,
     ADMIN_ROLES: ADMIN_ROLES,
     isAdminRole: isAdminRole,
-    hasPermission: hasPermission
+    hasPermission: hasPermission,
+    GOOGLE_CLIENT_ID: GOOGLE_CLIENT_ID,
+    googleLogin: googleLogin,
+    renderGoogleButton: renderGoogleButton
   };
 })();
