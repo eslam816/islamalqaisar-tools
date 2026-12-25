@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://islamalqaisar.live/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<url><loc>https://islamalqaisar.live/tools.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/acbtu.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/age.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/aiassistant.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -14,6 +15,7 @@
 <url><loc>https://islamalqaisar.live/tools/area.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/aspect.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/attendance.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://islamalqaisar.live/tools/audioconvert.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/audiohub.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/baseconv.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/batchimg.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -40,6 +42,7 @@
 <url><loc>https://islamalqaisar.live/tools/devhub.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/discount.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/duration.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://islamalqaisar.live/tools/excelcompare.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/exceltool.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/extract.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/freelancerate.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -55,6 +58,7 @@
 <url><loc>https://islamalqaisar.live/tools/imagehub.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/imgcompress.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/imgeditor.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://islamalqaisar.live/tools/imglogo.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/imgpdf.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/imgresize.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/inflation.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -71,6 +75,7 @@
 <url><loc>https://islamalqaisar.live/tools/passwordhub.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/pdfhub.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/pdfmerge.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://islamalqaisar.live/tools/pdfsign.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/pdfsplit.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/percent.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/percenthub.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -103,6 +108,7 @@
 <url><loc>https://islamalqaisar.live/tools/timeconvhub.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/unitshub.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/videohub.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://islamalqaisar.live/tools/videoresize.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/volume.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/water.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/weight.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>

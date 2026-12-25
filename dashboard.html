@@ -145,6 +145,7 @@
       </div>
       <p class="error" id="overviewError" role="alert"></p>
       <button type="button" class="ghost" id="exportBtn">تصدير CSV</button>
+      <button type="button" class="ghost" id="exportXlsxBtn">تصدير Excel (.xlsx)</button>
       <span class="note" id="exportNote"></span>
     </div>
 
@@ -211,6 +212,9 @@
             <label class="check" for="toolVisible">
               <input type="checkbox" id="toolVisible" checked /> ظاهرة في الموقع
             </label>
+            <label class="check" for="toolFeatured">
+              <input type="checkbox" id="toolFeatured" /> مميزة في الرئيسية
+            </label>
           </div>
         </div>
         <label for="toolDesc">وصف مخصص (اختياري)</label>
@@ -255,6 +259,14 @@
         <p class="error" id="passwordError" role="alert"></p>
         <p class="ok hidden" id="passwordOk"></p>
       </form>
+    </div>
+
+    <div class="card">
+      <h3>سجل إجراءات المدير</h3>
+      <p class="note" style="margin:0 0 6px">أحدث 100 إجراء إداري (حظر، ترقية، إعدادات، إعلان…) —
+        السجل لا يحتوي كلمات سر ولا توكنات.</p>
+      <p class="error" id="logError" role="alert"></p>
+      <div class="table-scroll" id="adminLogTable"></div>
     </div>
   </section>
 </div>
@@ -328,6 +340,7 @@
     loadUsers();
     loadTools();
     loadSettings();
+    loadAdminLog();
   }
   $("refreshBtn").addEventListener("click", loadAll);
   $("logoutBtn").addEventListener("click", function () { A.logout("login.html"); });
@@ -511,6 +524,120 @@
       .then(function () { btn.disabled = false; });
   });
 
+  /* ---------- تصدير Excel (.xlsx حقيقي عبر SheetJS) ----------
+     نفس مكتبة SheetJS ونفس SRI المستخدمة في index.html (0.20.3 من
+     cdn.sheetjs.com)، وتُحمَّل كسولًا عند الضغط فقط لا مع فتح اللوحة. */
+  var xlsxLibPromise = null;
+  function loadXlsxLib() {
+    if (typeof window.XLSX !== "undefined") return Promise.resolve();
+    if (!xlsxLibPromise) {
+      xlsxLibPromise = new Promise(function (resolve, reject) {
+        var s = document.createElement("script");
+        s.src = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";
+        s.integrity = "sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT";
+        s.crossOrigin = "anonymous";
+        s.async = true;
+        s.onload = function () { resolve(); };
+        s.onerror = function () { xlsxLibPromise = null; reject(new Error("xlsx lib")); };
+        document.head.appendChild(s);
+      });
+    }
+    return xlsxLibPromise;
+  }
+
+  $("exportXlsxBtn").addEventListener("click", function () {
+    var btn = $("exportXlsxBtn");
+    btn.disabled = true;
+    $("exportNote").textContent = "جاري تجهيز ملف Excel…";
+    Promise.all([loadXlsxLib(), A.api("/api/admin/overview" + overviewQuery())])
+      .then(function (results) {
+        var data = results[1] || {};
+        var daily = rowsOf(data, ["daily", "byDay", "days"]);
+        var aoa = [["اليوم", "زيارات", "زوار فريدون", "استخدامات أدوات", "حسابات جديدة"]];
+        daily.forEach(function (d) {
+          aoa.push([
+            String(pick(d, ["day", "date"], "")),
+            Number(d.visits) || 0,
+            Number(pick(d, ["visitors", "uniqueVisitors", "uniques"], 0)) || 0,
+            Number(pick(d, ["toolUses", "uses"], 0)) || 0,
+            Number(pick(d, ["newUsers", "newAccounts", "signups"], 0)) || 0
+          ]);
+        });
+        var ws = window.XLSX.utils.aoa_to_sheet(aoa);
+        ws["!cols"] = [{ wch: 14 }, { wch: 12 }, { wch: 14 }, { wch: 16 }, { wch: 14 }];
+        ws["!autofilter"] = { ref: "A1:E" + aoa.length };
+        ws["!views"] = [{ rightToLeft: true }];
+        var wb = window.XLSX.utils.book_new();
+        window.XLSX.utils.book_append_sheet(wb, ws, "يوم بيوم");
+        var out = window.XLSX.write(wb, { bookType: "xlsx", type: "array" });
+        var range = data.range || {};
+        var name = "islamalqaisar-export-" +
+          (range.from && range.to
+            ? range.from + "-" + range.to
+            : new Date().toISOString().slice(0, 10)) + ".xlsx";
+        var url = URL.createObjectURL(new Blob([out], {
+          type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        }));
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        $("exportNote").textContent = "تم تنزيل ملف Excel.";
+      })
+      .catch(function (err) {
+        $("exportNote").textContent = err && err.message === "xlsx lib"
+          ? "تعذر تحميل مكتبة Excel — جرّب تصدير CSV بدلًا منه."
+          : A.errorText(err, "تعذر تصدير ملف Excel، جرّب تاني.");
+      })
+      .then(function () { btn.disabled = false; });
+  });
+
+  /* ---------- سجل إجراءات المدير ---------- */
+  var LOG_ACTIONS = {
+    "user.ban": "حظر مستخدم",
+    "user.unban": "فك حظر",
+    "user.revoke_sessions": "إلغاء جلسات",
+    "user.reset_token": "توليد توكن استعادة",
+    "user.promote": "ترقية لمدير",
+    "user.demote": "تنزيل لمستخدم",
+    "tool_settings.update": "إعدادات أدوات",
+    "announcement.update": "إعلان الموقع",
+    "password.change": "تغيير كلمة سر المدير"
+  };
+
+  function loadAdminLog() {
+    $("logError").textContent = "";
+    A.api("/api/admin/log").then(function (data) {
+      renderAdminLog(rowsOf(data, ["log", "items", "entries"]));
+    }).catch(function (err) {
+      $("logError").textContent = A.errorText(err, "تعذر جلب سجل الإجراءات.");
+      $("adminLogTable").innerHTML = '<p class="empty">لا بيانات بعد</p>';
+    });
+  }
+
+  function renderAdminLog(rows) {
+    var el = $("adminLogTable");
+    if (!rows.length) {
+      el.innerHTML = '<p class="empty">لا إجراءات مسجلة بعد</p>';
+      return;
+    }
+    el.innerHTML = "<table><thead><tr><th>الوقت</th><th>الإجراء</th><th>المدير</th>" +
+      "<th>المستهدف</th><th>تفاصيل</th></tr></thead><tbody>" +
+      rows.map(function (r) {
+        var action = pick(r, ["action"], "");
+        return "<tr>" +
+          "<td>" + esc(fmtDate(pick(r, ["ts", "createdAt", "time", "at"], ""))) + "</td>" +
+          "<td>" + esc(LOG_ACTIONS[action] || action || "—") + "</td>" +
+          '<td class="ltr">' + esc(pick(r, ["actor_email", "actorEmail"], "—")) + "</td>" +
+          '<td class="ltr">' + esc(pick(r, ["target_email", "targetEmail"], "") || "—") + "</td>" +
+          '<td class="ltr">' + esc(pick(r, ["detail"], "") || "—") + "</td>" +
+          "</tr>";
+      }).join("") + "</tbody></table>";
+  }
+
   /* ---------- إدارة المستخدمين ---------- */
   function loadUsers() {
     $("usersError").textContent = "";
@@ -572,7 +699,7 @@
 
     function run(promise, after) {
       btn.disabled = true;
-      promise.then(after || loadUsers).catch(function (err) {
+      promise.then(after || function () { loadUsers(); loadAdminLog(); }).catch(function (err) {
         $("usersError").textContent = A.errorText(err, "تعذر تنفيذ الإجراء، جرّب تاني.");
         btn.disabled = false;
       });
@@ -587,6 +714,7 @@
       run(A.api(base + "/revoke-sessions", { method: "POST", body: {} }), function () {
         btn.disabled = false;
         btn.textContent = "تم الإلغاء ✓";
+        loadAdminLog();
         setTimeout(loadUsers, 1200);
       });
     } else if (action === "reset") {
@@ -599,6 +727,7 @@
           return;
         }
         $("resetTokenValue").textContent = value;
+        loadAdminLog();
         $("resetTokenBox").classList.remove("hidden");
         $("resetTokenBox").scrollIntoView({ behavior: "smooth", block: "center" });
       });
@@ -639,7 +768,7 @@
       var list = Array.isArray(raw) ? raw : Object.keys(raw).map(function (id) {
         var cfg = raw[id] || {};
         return { id: id, hidden: cfg.hidden, order: cfg.order,
-                 description: cfg.desc || cfg.description || "" };
+                 description: cfg.desc || cfg.description || "", featured: !!cfg.featured };
       });
       renderTools(list);
     }).catch(function (err) {
@@ -662,7 +791,7 @@
       return;
     }
     el.innerHTML = "<table><thead><tr><th>المعرّف</th><th>الحالة</th><th>الترتيب</th>" +
-      "<th>الوصف</th><th></th></tr></thead><tbody>" +
+      "<th>الوصف</th><th>مميزة</th><th></th></tr></thead><tbody>" +
       tools.map(function (t) {
         var visible = toolVisible(t);
         return "<tr>" +
@@ -671,6 +800,7 @@
             (visible ? "ظاهرة" : "مخفية") + "</span></td>" +
           '<td class="num">' + esc(pick(t, ["sortOrder", "order", "position"], "—")) + "</td>" +
           "<td>" + esc(t.description || "—") + "</td>" +
+          "<td>" + (t.featured ? "★" : "—") + "</td>" +
           '<td><button type="button" class="small ghost" data-edit-tool="' +
             esc(JSON.stringify(t)) + '">تعديل</button></td></tr>';
       }).join("") + "</tbody></table>";
@@ -683,6 +813,7 @@
     try { t = JSON.parse(btn.getAttribute("data-edit-tool")); } catch (e) { return; }
     $("toolId").value = pick(t, ["id", "toolId", "tool"], "");
     $("toolVisible").checked = toolVisible(t);
+    $("toolFeatured").checked = !!t.featured;
     var order = pick(t, ["sortOrder", "order", "position"], "");
     $("toolOrder").value = order === null ? "" : order;
     $("toolDesc").value = t.description || "";
@@ -699,6 +830,7 @@
     var orderRaw = $("toolOrder").value.trim();
     var cfg = {
       hidden: !$("toolVisible").checked,
+      featured: $("toolFeatured").checked,
       desc: $("toolDesc").value.trim()
     };
     if (orderRaw !== "") cfg.order = Number(orderRaw);
@@ -709,6 +841,7 @@
       ok.textContent = "اتحفظ إعداد الأداة — هيتطبق عند تحميل الموقع.";
       ok.classList.remove("hidden");
       loadTools();
+      loadAdminLog();
     }).catch(function (err) {
       $("toolError").textContent = A.errorText(err, "تعذر حفظ إعداد الأداة، جرّب تاني.");
     }).then(function () { btn.disabled = false; });
@@ -736,6 +869,7 @@
       var ok = $("settingsOk");
       ok.textContent = "اتحفظت الإعدادات.";
       ok.classList.remove("hidden");
+      loadAdminLog();
     }).catch(function (err) {
       $("settingsError").textContent = A.errorText(err, "تعذر حفظ الإعدادات، جرّب تاني.");
     }).then(function () { btn.disabled = false; });
@@ -762,6 +896,7 @@
       var ok = $("passwordOk");
       ok.textContent = "اتغيرت كلمة السر بنجاح.";
       ok.classList.remove("hidden");
+      loadAdminLog();
     }).catch(function (err) {
       $("passwordError").textContent = err && (err.status === 400 || err.status === 401)
         ? "كلمة السر الحالية غير صحيحة."
