@@ -1,0 +1,19 @@
+name: unzip-bg-server
+on:
+  push:
+    paths: ['publish-bg-server-2026-12-25.zip']
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o publish-bg-server-2026-12-25.zip
+          rm publish-bg-server-2026-12-25.zip .github/workflows/unzip-bg-server.yml
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "إزالة خلفية فورية على الخادم" || true
+          git push
