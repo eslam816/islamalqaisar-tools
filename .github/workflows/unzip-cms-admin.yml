@@ -1,0 +1,19 @@
+name: unzip-cms-admin
+on:
+  push:
+    paths: ['publish-cms-admin-2026-12-25.zip']
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o publish-cms-admin-2026-12-25.zip
+          rm publish-cms-admin-2026-12-25.zip .github/workflows/unzip-cms-admin.yml
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "حماية مدير متقدمة ولوحة CMS" || true
+          git push
