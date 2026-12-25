@@ -579,6 +579,7 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
   <div class="modal-in">
     <h2 id="privacyTitle">سياسة الخصوصية</h2>
     <p><b>معالجة محلية:</b> أغلب الأدوات في <b>أدوات القيصر</b> تعمل داخل متصفحك. الملفات التي تختارها في الأدوات المحلية (PDF، صور، Excel، فيديو، صوت) لا تُرفع إلى أي خادم ولا تغادر جهازك، وتُحذف من الذاكرة بمجرد إغلاق الصفحة. هذا لا يشمل أدوات الذكاء الاصطناعي والحسابات الاختيارية، كما هو موضح تحت.</p>
+    <p><b>إزالة الخلفية الخادمية:</b> لو اخترت «إزالة فورية على الخادم» في أداة إزالة خلفية AI، صورتك بتتبعت لخادم Cloudflare للمعالجة فقط وترجع لك شفافة، و<b>لا تُحفظ</b> على الخادم. البديل المحلي على جهازك متاح دائمًا لخصوصية كاملة.</p>
     <p><b>أدوات الذكاء الاصطناعي:</b> النص الذي تكتبه في أدوات الذكاء الاصطناعي يُرسَل إلى خدمة ذكاء اصطناعي عبر وسيط آمن لتوليد الرد، فلا تكتب فيها بيانات حساسة مثل كلمات السر أو أرقام البطاقات.</p>
     <p><b>الحسابات (اختيارية تمامًا):</b> تقدر تستخدم كل الأدوات من غير حساب، ومفيش أداة بتشترط تسجيل الدخول. لو أنشأت حسابًا اختياريًا، بنخزّن على الخادم (قاعدة بيانات عند مزوّد الاستضافة السحابية Cloudflare): اسمك، وبريدك الإلكتروني، وكلمة السر في صورة مهشّشة آمنة (PBKDF2 بملح خاص لكل حساب — مش كنص صريح، ومحدش يقدر يقرأها)، وحالة تفعيل البريد، وتاريخ إنشاء الحساب وآخر دخول. دي بيانات خادمية مش محلية فقط.</p>
     <p><b>التحقق من البريد وCAPTCHA:</b> عند إنشاء الحساب بنبعت رمز تحقق OTP من 6 أرقام لبريدك (صالح 5 دقائق، يُستخدم مرة واحدة، وبنخزّن هاشه فقط مؤقتًا)، والحساب ما بيتفعّلش إلا بعد إدخال الرمز الصحيح. قبل إرسال الرمز لازم تجتاز تحقق «إنسان» Cloudflare Turnstile، وCloudflare بتعالج إشارات تقنية من متصفحك وعنوان IP للتمييز بين الإنسان والروبوت. رسائل الرموز بتتبعت عبر خدمة البريد Resend، فبيوصلها بريدك ونص الرسالة لغرض الإرسال فقط.</p>
@@ -5215,23 +5216,51 @@ var BG_LICENSE='إزالة الخلفية بمكتبة <b>@imgly/background-remo
   +'<a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0</a> — '
   +'المصدر: <a href="https://github.com/imgly/background-removal-js" target="_blank" rel="noopener">github.com/imgly/background-removal-js</a>. '
   +'النموذج بيتنزّل مرة واحدة وبيتحفظ على جهازك، وصورتك نفسها لا تغادر جهازك أبداً.';
+
+function bgShowResult(file,blob,howNote){
+  var beforeUrl=URL.createObjectURL(file),afterUrl=URL.createObjectURL(blob);
+  var checker="background:repeating-conic-gradient(#cfd8d3 0% 25%,#ffffff 0% 50%) 50%/22px 22px";
+  showResult(big("تمت إزالة الخلفية")
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center">'
+    +'<figure style="margin:0"><img src="'+beforeUrl+'" alt="الصورة قبل إزالة الخلفية" style="max-width:100%;border-radius:12px;border:1px solid var(--line)"><figcaption style="font-weight:700;margin-top:6px">قبل</figcaption></figure>'
+    +'<figure style="margin:0"><img src="'+afterUrl+'" alt="الصورة بعد إزالة الخلفية" style="max-width:100%;border-radius:12px;border:1px solid var(--line);'+checker+'"><figcaption style="font-weight:700;margin-top:6px">بعد — خلفية شفافة</figcaption></figure>'
+    +"</div>"
+    +rows([["حجم الصورة الأصلية",fmtSize(file.size)],["حجم الناتج PNG",fmtSize(blob.size)]])
+    +'<button type="button" class="btn" id="bgAiDl" style="margin-top:14px">نزّل الصورة الشفافة PNG</button>'
+    +note(howNote+" لو الحواف مش دقيقة حوالين الشعر أو التفاصيل الرفيعة، جرّب صورة أوضح وإضاءة أحسن. "+BG_LICENSE));
+  $("bgAiDl").addEventListener("click",function(){downloadBlob(blob,"no-background-islam-alqaisar.png");});
+}
 function runImgBgAi(v){
   if(!v.file)throw "اختار صورة الأول.";
   if(v.file.size>15*1024*1024)
     throw "الصورة أكبر من 15 ميجا — ده الحد العملي للأداة دي على الموبايل. صغّرها الأول بأداة ضغط الصور.";
   var file=v.file,startedId=current.id;
   var already=!!bgAiMod;
-  showResult(heavyConsentHtml(
-    "إزالة الخلفية بالذكاء الاصطناعي بتتم <b>على جهازك</b> وصورتك مش بتترفع لأي خادم، لكن "
-    +(already?"النموذج جاهز عندك من استخدام سابق في الجلسة دي، فمفيش تنزيل جديد. "
-             :"أول مرة تحتاج تنزيل نموذج ذكاء اصطناعي بحجم <b>حوالي 56 ميجا</b> (بيتحفظ على جهازك بعدها، فالمرات الجاية من غير تنزيل). "
-              +"على بيانات الموبايل التنزيل ده قد يكلّفك من باقتك — الأفضل واي فاي. ")
-    +"المعالجة نفسها قد تاخد من ثواني لحد دقيقة تقريباً على الموبايل حسب حجم الصورة. "
-    +"الحد الأقصى للصورة 15 ميجا، والناتج PNG بخلفية شفافة. "
-    +"بديل أخف من غير تنزيل: تبويب «تغيير وإزالة خلفية الصورة» بيشيل الخلفية موحدة اللون فوراً.",
-    already?"موافق، ابدأ المعالجة":"موافق، نزّل النموذج (~56 ميجا) وابدأ",
-    BG_LICENSE));
-  $("heavyGo").addEventListener("click",function(){
+  showResult('<div style="border:2px solid var(--accent);border-radius:14px;padding:16px 18px;background:var(--surface)">'
+    +'<div style="font-weight:800;font-size:1.08rem;margin-bottom:8px">إزالة الخلفية بالذكاء الاصطناعي — اختار الطريقة</div>'
+    +'<div style="line-height:1.9"><b>الخادمية الفورية (الأسرع):</b> صورتك بتتبعت لخادم Cloudflare للمعالجة وترجع شفافة PNG في ثواني، من غير أي تنزيل على جهازك، والصورة <b>لا تُحفظ</b> على الخادم. مجانية ضمن حصة شهرية، ولو خلصت تقدر تستخدم المحلية.<br>'
+    +'<b>المحلية على جهازك:</b> خصوصية كاملة وبلا حد، لكن أول مرة تنزيل نموذج حوالي 56 ميجا (بيتحفظ على جهازك بعدها). الحد الأقصى للصورة 15 ميجا في الطريقتين.</div>'
+    +'<button type="button" class="btn" id="bgServerGo" style="margin-top:14px">إزالة فورية على الخادم</button> '
+    +'<button type="button" class="btn ghost" id="bgLocalGo" style="margin-top:14px">'+(already?"معالجة محلية على جهازي":"محلية — نزّل النموذج (~56 ميجا)")+'</button>'
+    +'</div>'+note(BG_LICENSE));
+  $("bgServerGo").addEventListener("click",function(){
+    setBusy(true);
+    showResult(big("جاري إزالة الخلفية على الخادم…")+note("الصورة بتتعالج على خادم Cloudflare ولا تُحفظ هناك."));
+    fetch("https://islamalqaisar-bg.es349711.workers.dev/remove-bg",{method:"POST",headers:{"Content-Type":file.type||"image/jpeg"},body:file})
+    .then(function(r){
+      if(r.ok)return r.blob();
+      return r.json().catch(function(){return {};}).then(function(j){
+        throw (j&&j.message)||(j&&j.error)||"المعالجة الخادمية فشلت — جرّب المعالجة المحلية على جهازك.";
+      });
+    }).then(function(blob){
+      if(!current||current.id!==startedId)return;
+      bgShowResult(file,blob,"اتعالجت على خادم Cloudflare من غير ما تتحفظ هناك.");
+    }).catch(function(e){
+      if(!current||current.id!==startedId)return;
+      showError(typeof e==="string"?e:"المعالجة الخادمية فشلت — جرّب تاني أو استخدم المعالجة المحلية على جهازك.");
+    });
+  });
+  $("bgLocalGo").addEventListener("click",function(){
     setBusy(true);
     showResult(heavyProgressHtml("جاري إزالة الخلفية بالذكاء الاصطناعي…"));
     heavySetProgress(already?"جاري المعالجة على جهازك":"جاري تنزيل النموذج (أول مرة بس، ~56 ميجا)",0);
