@@ -546,11 +546,15 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
 <dialog class="modal" id="privacyModal" aria-labelledby="privacyTitle">
   <div class="modal-in">
     <h2 id="privacyTitle">سياسة الخصوصية</h2>
-    <p><b>معالجة محلية:</b> أغلب الأدوات في <b>أدوات القيصر</b> تعمل داخل متصفحك. الملفات التي تختارها في الأدوات المحلية (PDF، صور، Excel، فيديو، صوت) لا تُرفع إلى أي خادم ولا تغادر جهازك، وتُحذف من الذاكرة بمجرد إغلاق الصفحة. هذا الادعاء لا يشمل أدوات الذكاء الاصطناعي، كما هو موضح في الفقرة التالية.</p>
-    <p><b>أدوات الذكاء الاصطناعي:</b> النص الذي تكتبه في أدوات الذكاء الاصطناعي يُرسَل إلى خدمة ذكاء اصطناعي عبر وسيط آمن لتوليد الرد، فلا تكتب فيها بيانات حساسة مثل كلمات السر أو أرقام البطاقات. باقي الأدوات محلية بالكامل كما هو موضح أعلاه.</p>
-    <p><b>الحسابات (اختيارية):</b> تقدر تستخدم كل الأدوات من غير حساب، ومفيش أداة بتشترط تسجيل الدخول. لو أنشأت حسابًا اختياريًا، بنحفظ بريدك الإلكتروني وكلمة السر في صورة مهشّشة (مش كنص صريح)، وبيانات جلسة تسجيل الدخول على جهازك عشان تفضل داخل حسابك، وتسجيل الخروج بيمسح الجلسة من جهازك.</p>
-    <p><b>التحليلات وعدّ الاستخدام:</b> بنستخدم تحليلات عامة لفهم استخدام الموقع وتحسينه، وبنعدّ مرات فتح كل أداة باسم الأداة فقط، من غير ربط العدّ بحسابك أو بياناتك الشخصية. وعند حدوث خطأ تقني قد تُرسَل رسالة الخطأ ومسار الصفحة للمساعدة في إصلاحه.</p>
-    <p><b>تفضيلات محلية:</b> الثيم (داكن/فاتح) واللغة والمفضلة وآخر أدوات استخدمتها تُحفظ محليًا في متصفحك (localStorage) عشان تلاقيها زي ما سيبتها، وتقدر تمسحها في أي وقت من إعدادات المتصفح.</p>
+    <p><b>معالجة محلية:</b> أغلب الأدوات في <b>أدوات القيصر</b> تعمل داخل متصفحك. الملفات التي تختارها في الأدوات المحلية (PDF، صور، Excel، فيديو، صوت) لا تُرفع إلى أي خادم ولا تغادر جهازك، وتُحذف من الذاكرة بمجرد إغلاق الصفحة. هذا لا يشمل أدوات الذكاء الاصطناعي والحسابات الاختيارية، كما هو موضح تحت.</p>
+    <p><b>أدوات الذكاء الاصطناعي:</b> النص الذي تكتبه في أدوات الذكاء الاصطناعي يُرسَل إلى خدمة ذكاء اصطناعي عبر وسيط آمن لتوليد الرد، فلا تكتب فيها بيانات حساسة مثل كلمات السر أو أرقام البطاقات.</p>
+    <p><b>الحسابات (اختيارية تمامًا):</b> تقدر تستخدم كل الأدوات من غير حساب، ومفيش أداة بتشترط تسجيل الدخول. لو أنشأت حسابًا اختياريًا، بنخزّن على الخادم (قاعدة بيانات عند مزوّد الاستضافة السحابية Cloudflare): اسمك، وبريدك الإلكتروني، وكلمة السر في صورة مهشّشة آمنة (PBKDF2 بملح خاص لكل حساب — مش كنص صريح، ومحدش يقدر يقرأها)، وحالة تفعيل البريد، وتاريخ إنشاء الحساب وآخر دخول. دي بيانات خادمية مش محلية فقط.</p>
+    <p><b>التحقق من البريد وCAPTCHA:</b> عند إنشاء الحساب بنبعت رمز تحقق OTP من 6 أرقام لبريدك (صالح 5 دقائق، يُستخدم مرة واحدة، وبنخزّن هاشه فقط مؤقتًا)، والحساب ما بيتفعّلش إلا بعد إدخال الرمز الصحيح. قبل إرسال الرمز لازم تجتاز تحقق «إنسان» Cloudflare Turnstile، وCloudflare بتعالج إشارات تقنية من متصفحك وعنوان IP للتمييز بين الإنسان والروبوت. رسائل الرموز بتتبعت عبر خدمة البريد Resend، فبيوصلها بريدك ونص الرسالة لغرض الإرسال فقط.</p>
+    <p><b>الجلسات:</b> بعد الدخول بنخزّن على الخادم هاش توكن الجلسة فقط (مش التوكن نفسه)، وصلاحيتها 30 يومًا كحد أقصى، وتسجيل الخروج بينهي الجلسة على الخادم فعلًا. التوكن نفسه بيتحفظ في متصفحك عشان تفضل داخل حسابك.</p>
+    <p><b>مدة الاحتفاظ:</b> بيانات حسابك بتفضل محفوظة طول ما الحساب موجود. رموز التحقق المنتهية بتتمسح خلال 7 أيام من انتهائها، والجلسات المنتهية بتتمسح، وسجلات الأخطاء التقنية بتتمسح بعد 180 يومًا.</p>
+    <p><b>حذف حسابك:</b> وانت مسجل دخول، اضغط «حذف حسابي» في أعلى الصفحة وأكّد بكلمة سرك، فيتمسح حسابك وجلساتك ورموزك من الخادم فورًا ونهائيًا. أو ابعت طلب حذف من بريدك المسجل إلى <a href="mailto:islam@islamalqaisar.live">islam@islamalqaisar.live</a>.</p>
+    <p><b>الإحصائيات:</b> نستخدم إحصائيات زيارات مجهولة الهوية لتحسين الموقع، وبنعدّ مرات فتح كل أداة باسم الأداة واليوم فقط في صورة مجمّعة، من غير ربط العدّ بحسابك أو بياناتك الشخصية. وعند حدوث خطأ تقني قد تُرسَل رسالة الخطأ واسم الأداة ومسار الصفحة للمساعدة في إصلاحه، من غير ملفاتك أو بياناتك.</p>
+    <p><b>تفضيلات محلية:</b> الثيم (داكن/فاتح) واللغة والمفضلة وآخر أدوات استخدمتها تُحفظ محليًا في متصفحك (localStorage)، وتقدر تمسحها في أي وقت من إعدادات المتصفح.</p>
     <p><b>خدمات خارجية:</b> تُحمَّل خطوط ومكتبات برمجية مفتوحة المصدر من شبكات توصيل محتوى (CDN) عند الحاجة إليها لتشغيل أداة معينة، دون إرسال ملفاتك إليها.</p>
     <p>لأي استفسار عن الخصوصية: <a href="mailto:islam@islamalqaisar.live">islam@islamalqaisar.live</a></p>
     <button type="button" class="btn ghost modal-close" data-close>إغلاق</button>
@@ -2259,6 +2263,22 @@ function iqRenderAuth(){
   var who=mk("span","auth-user",String(name));
   who.title=String(name);
   if(sess.user.role==="admin")mk("a","auth-btn",L("لوحة التحكم","Dashboard"),"dashboard.html");
+  var del=mk("button","auth-btn",L("حذف حسابي","Delete my account"));
+  del.addEventListener("click",function(){
+    if(!window.confirm(L("حذف حسابك نهائي ويمسح بياناتك من الخادم. متأكد؟","Deleting your account is permanent. Are you sure?")))return;
+    var pw=window.prompt(L("أكّد بكلمة سر حسابك:","Confirm with your account password:"));
+    if(!pw)return;
+    del.disabled=true;
+    fetch(IQ_AUTH_BASE+"/api/delete-account",{method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+sess.token},
+      body:JSON.stringify({password:pw})})
+    .then(function(res){return res.json().catch(function(){return{};}).then(function(d){return{ok:res.ok,d:d};});})
+    .then(function(r){
+      if(r.ok){iqClearSession();iqRenderAuth();window.alert(L("اتمسح حسابك وبياناتك من الخادم.","Your account and data were deleted."));}
+      else{del.disabled=false;window.alert((r.d&&r.d.error)||L("تعذر حذف الحساب، جرّب تاني.","Could not delete the account."));}
+    })
+    .catch(function(){del.disabled=false;window.alert(L("تعذر الاتصال بالخادم، جرّب تاني.","Connection failed."));});
+  });
   var out=mk("button","auth-btn",L("خروج","Log out"));
   out.addEventListener("click",function(){
     out.disabled=true;
@@ -2380,21 +2400,27 @@ function iqLoadPublicConfig(){
       .catch(function(){clearTimeout(timer);});
   }catch(e){}
 }
-/* JS error report: message + path only, at most once a minute, silent */
+/* JS/tool error report: message + tool id + path only, no personal data,
+   at most once a minute, silent. Server stamps the time. */
 var iqLastErrorAt=0;
-window.addEventListener("error",function(e){
+function iqReportError(msg){
   try{
     var now=Date.now();
     if(now-iqLastErrorAt<60000||typeof fetch!=="function")return;
-    var msg=e&&e.message?String(e.message).slice(0,500):"";
+    msg=msg?String(msg).slice(0,300):"";
     if(!msg)return;
     iqLastErrorAt=now;
+    var toolId=(typeof current!=="undefined"&&current&&current.id)?current.id:"";
     fetch(IQ_AUTH_BASE+"/api/error",{
       method:"POST",keepalive:true,
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({message:msg,path:location.pathname+location.hash})
+      body:JSON.stringify({message:msg,path:location.pathname,tool:toolId})
     }).catch(function(){});
   }catch(err){}
+}
+window.addEventListener("error",function(e){iqReportError(e&&e.message);});
+window.addEventListener("unhandledrejection",function(e){
+  var r=e&&e.reason;iqReportError(r&&(r.message||String(r)));
 });
 
 /* ---------- platform UI ---------- */
@@ -3316,6 +3342,7 @@ function setBusy(on){
   }
 }
 function showError(msg){
+  if(/TypeError|ReferenceError|SyntaxError|RangeError|failed|undefined is not|Cannot read|NetworkError/i.test(String(msg)))iqReportError(msg);
   setBusy(false);
   var e=$("toolErr");e.textContent=msg;e.className="err show";
   $("toolResult").className="result";$("copyBtn").style.display="none";

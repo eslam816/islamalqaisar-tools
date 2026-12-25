@@ -496,7 +496,7 @@
       rows.map(function (r) {
         return "<tr><td>" + esc(fmtDate(pick(r, ["createdAt", "ts", "time", "at", "date"], ""))) + "</td>" +
           "<td>" + esc(pick(r, ["message", "error", "name"], "خطأ غير موصوف")) + "</td>" +
-          '<td class="ltr">' + esc(pick(r, ["path", "page", "tool", "toolId", "url"], "—")) + "</td></tr>";
+          '<td class="ltr">' + esc((pick(r,["tool","toolId"],"")?pick(r,["tool","toolId"],"")+" · ":"")+pick(r, ["path", "page", "url"], "—")) + "</td></tr>";
       }).join("") + "</tbody></table>";
   }
 
