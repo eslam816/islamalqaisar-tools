@@ -47,6 +47,8 @@
     direction:ltr; font-variant-numeric:tabular-nums; }
   .back{ display:block; text-align:center; margin-top:18px; }
   .ltr{ direction:ltr; unicode-bidi:embed; }
+  .captcha-box{ margin-top:16px; display:flex; justify-content:center; min-height:65px; }
+  .captcha-note{ color:var(--muted); font-size:.88rem; text-align:center; margin:8px 0 0; }
 </style>
 </head>
 <body>
@@ -68,7 +70,9 @@
         <input type="password" id="password" autocomplete="new-password" required />
         <label for="password2">تأكيد كلمة السر</label>
         <input type="password" id="password2" autocomplete="new-password" required />
-        <button type="submit" id="registerBtn">إنشاء الحساب</button>
+        <div class="captcha-box"><div id="turnstileWidget"></div></div>
+        <p class="captcha-note" id="captchaNote">أكمل التحقق من أنك إنسان عشان يفعّل زر إنشاء الحساب.</p>
+        <button type="submit" id="registerBtn" disabled>إنشاء الحساب</button>
         <p class="error" id="registerError" role="alert"></p>
       </form>
       <p class="note">عندك حساب أصلًا؟ <a href="login.html">تسجيل الدخول</a></p>
@@ -97,6 +101,7 @@
   <a class="back" href="index.html">← رجوع للرئيسية</a>
 </div>
 
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script src="auth.js"></script>
 <script>
 (function () {
@@ -105,6 +110,51 @@
   function $(id) { return document.getElementById(id); }
   var email = "";
   var countdownTimer = null;
+  var captchaToken = "";
+  var captchaWidgetId = null;
+
+  function captchaReset(message) {
+    captchaToken = "";
+    $("registerBtn").disabled = true;
+    if (message) $("captchaNote").textContent = message;
+    if (window.turnstile && captchaWidgetId !== null) {
+      try { window.turnstile.reset(captchaWidgetId); } catch (e) {}
+    }
+  }
+  function renderCaptcha() {
+    if (!window.turnstile || captchaWidgetId !== null) return;
+    captchaWidgetId = window.turnstile.render("#turnstileWidget", {
+      sitekey: "0x4AAAAAAHA_COewDy2izvlv",
+      action: "register",
+      language: "ar",
+      theme: "auto",
+      size: "flexible",
+      callback: function (token) {
+        captchaToken = token;
+        $("captchaNote").textContent = "تم التحقق. تقدر تنشئ الحساب دلوقتي.";
+        $("registerBtn").disabled = false;
+      },
+      "expired-callback": function () {
+        captchaReset("انتهت صلاحية التحقق، أكمله من جديد.");
+      },
+      "error-callback": function () {
+        captchaReset("حصلت مشكلة في التحقق، جرّب تاني.");
+        return true;
+      },
+      "timeout-callback": function () {
+        captchaReset("التحقق أخد وقت طويل، أكمله من جديد.");
+      }
+    });
+  }
+  var captchaWait = setInterval(function () {
+    if (window.turnstile) { clearInterval(captchaWait); renderCaptcha(); }
+  }, 200);
+  setTimeout(function () {
+    if (captchaWidgetId === null) {
+      clearInterval(captchaWait);
+      $("captchaNote").textContent = "تعذر تحميل التحقق، حدّث الصفحة وجرّب تاني.";
+    }
+  }, 15000);
 
   function startResendCountdown() {
     var btn = $("resendBtn");
@@ -137,6 +187,10 @@
 
   $("registerForm").addEventListener("submit", function (event) {
     event.preventDefault();
+    if (!captchaToken) {
+      $("registerError").textContent = "أكمل التحقق من أنك إنسان أولًا.";
+      return;
+    }
     if ($("password").value !== $("password2").value) {
       $("registerError").textContent = "كلمتا السر غير متطابقتين.";
       return;
@@ -147,7 +201,8 @@
     email = $("email").value.trim();
     A.api("/api/register", {
       method: "POST", auth: false,
-      body: { name: $("name").value.trim(), email: email, password: $("password").value }
+      body: { name: $("name").value.trim(), email: email, password: $("password").value,
+              turnstileToken: captchaToken }
     }).then(function (data) {
       /* لو الخادم فعّل الحساب فورًا ورجع جلسة (من غير تحقق) ندخل على طول،
          غير كده شاشة الرمز — مفيش دخول قبل التحقق. */
@@ -164,7 +219,10 @@
       $("registerError").textContent = err && err.status === 409
         ? "البريد ده مسجل أصلًا، جرّب تسجيل الدخول."
         : A.errorText(err, "تعذر إنشاء الحساب، راجع البيانات وجرّب تاني.");
-    }).then(function () { btn.disabled = false; });
+    }).then(function () {
+      /* التوكن أحادي الاستخدام: إعادة التحقق بعد كل محاولة إرسال */
+      captchaReset("أكمل التحقق من جديد لو هتحاول مرة تانية.");
+    });
   });
 
   $("otpForm").addEventListener("submit", function (event) {
