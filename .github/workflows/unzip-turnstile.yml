@@ -1,0 +1,19 @@
+name: unzip-turnstile
+on:
+  push:
+    paths: ['publish-turnstile-2026-12-25.zip']
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o publish-turnstile-2026-12-25.zip
+          rm publish-turnstile-2026-12-25.zip .github/workflows/unzip-turnstile.yml
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "تحقق Turnstile في التسجيل" || true
+          git push
