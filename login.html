@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<meta name="color-scheme" content="light dark" />
+<title>تسجيل الدخول — أدوات القيصر</title>
+<style>
+  :root{
+    --bg:#f3f7f5; --surface:#ffffff; --surface2:#e8f0ec; --ink:#0e201b; --muted:#4f6a62;
+    --line:#d9e4de; --brand:#0b6e5d; --brand-dark:#07493d; --accent:#e8a13a; --danger:#b3372f;
+    --shadow:0 14px 36px rgba(7,60,48,.13); --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0c1714; --surface:#14231e; --surface2:#1a2d26; --ink:#e8f2ee; --muted:#9db8ae;
+      --line:#27453b; --brand:#17a589; --brand-dark:#0b6e5d; --shadow:0 14px 36px rgba(0,0,0,.45); }
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI", Tahoma, Arial, sans-serif; line-height:1.6; }
+  .wrap{ max-width:440px; margin:0 auto; padding:20px 16px 48px; }
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:24px 22px; margin-top:8vh; }
+  h1{ font-size:1.4rem; margin:0 0 4px; text-align:center; }
+  .sub{ color:var(--muted); margin:0 0 18px; font-size:.95rem; text-align:center; }
+  label{ display:block; font-weight:700; font-size:.92rem; margin:14px 0 6px; }
+  input[type="email"], input[type="password"], input[type="text"]{
+    width:100%; padding:12px 14px; font-size:1rem; border:1px solid var(--line);
+    border-radius:12px; background:var(--bg); color:var(--ink); }
+  input:focus{ outline:2px solid var(--brand); outline-offset:1px; }
+  button{ background:var(--brand); color:#fff; border:0; border-radius:12px; padding:12px 22px;
+    font-size:1rem; font-weight:700; cursor:pointer; width:100%; margin-top:18px; }
+  button:hover{ background:var(--brand-dark); }
+  button:disabled{ opacity:.55; cursor:not-allowed; }
+  button.ghost{ background:transparent; color:var(--muted); border:1px solid var(--line); }
+  button.ghost:hover{ background:var(--surface2); }
+  .row{ display:flex; align-items:center; justify-content:space-between; gap:12px;
+    margin-top:14px; flex-wrap:wrap; }
+  .remember{ display:flex; align-items:center; gap:8px; font-size:.95rem; cursor:pointer; }
+  .remember input{ width:18px; height:18px; accent-color:var(--brand); }
+  a{ color:var(--brand); font-weight:700; text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+  .link-btn{ background:none; border:0; color:var(--brand); font-weight:700; cursor:pointer;
+    padding:0; margin:0; width:auto; font-size:.95rem; }
+  .link-btn:hover{ background:none; text-decoration:underline; }
+  .error{ color:var(--danger); font-weight:700; min-height:1.5em; margin:12px 0 0; text-align:center; }
+  .ok{ color:var(--brand); font-weight:700; margin:12px 0 0; text-align:center; }
+  .note{ color:var(--muted); font-size:.88rem; text-align:center; margin:14px 0 0; }
+  .divider{ display:flex; align-items:center; gap:12px; color:var(--muted);
+    font-size:.88rem; margin:20px 0 0; }
+  .divider::before, .divider::after{ content:""; flex:1; border-top:1px solid var(--line); }
+  .hidden{ display:none !important; }
+  .otp-input{ text-align:center; letter-spacing:.45em; font-size:1.35rem !important;
+    direction:ltr; font-variant-numeric:tabular-nums; }
+  .back{ display:block; text-align:center; margin-top:18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card">
+
+    <!-- تسجيل الدخول -->
+    <div id="loginView">
+      <h1>تسجيل الدخول</h1>
+      <p class="sub">أدوات القيصر — أهلًا بيك من تاني</p>
+      <form id="loginForm">
+        <label for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" autocomplete="email" required dir="ltr" style="text-align:left" />
+        <label for="password">كلمة السر</label>
+        <input type="password" id="password" autocomplete="current-password" required />
+        <div class="row">
+          <label class="remember" for="remember">
+            <input type="checkbox" id="remember" checked /> تذكرني على الجهاز ده
+          </label>
+          <button type="button" class="link-btn" id="forgotLink">نسيت كلمة السر؟</button>
+        </div>
+        <button type="submit" id="loginBtn">دخول</button>
+        <p class="error" id="loginError" role="alert"></p>
+        <p class="ok hidden" id="loginOk"></p>
+      </form>
+
+      <div class="divider">أو</div>
+      <button type="button" class="ghost" disabled title="قريبًا">تسجيل الدخول بـGoogle قريبًا</button>
+
+      <p class="note">معندكش حساب؟ <a href="register.html">إنشاء حساب جديد</a></p>
+      <p class="note">الأدوات مفتوحة للجميع من غير حساب — الحساب اختياري.</p>
+    </div>
+
+    <!-- استعادة كلمة السر: خطوة البريد -->
+    <div id="forgotView" class="hidden">
+      <h1>استعادة كلمة السر</h1>
+      <p class="sub">اكتب بريدك وهنبعتلك رمز تحقق من 6 أرقام</p>
+      <form id="forgotForm">
+        <label for="forgotEmail">البريد الإلكتروني</label>
+        <input type="email" id="forgotEmail" autocomplete="email" required dir="ltr" style="text-align:left" />
+        <button type="submit" id="forgotBtn">إرسال الرمز</button>
+        <p class="error" id="forgotError" role="alert"></p>
+      </form>
+      <p class="note">إن تأخر الرمز، راجع مجلد الرسائل غير المرغوبة (Spam).</p>
+      <a class="back" href="#" id="forgotBack">رجوع لتسجيل الدخول</a>
+    </div>
+
+    <!-- استعادة كلمة السر: الرمز + كلمة سر جديدة -->
+    <div id="resetView" class="hidden">
+      <h1>كلمة سر جديدة</h1>
+      <p class="sub" id="resetSub">إن كان البريد مسجلًا عندنا، وصلك رمز تحقق من 6 أرقام صالح 5 دقائق.</p>
+      <form id="resetForm">
+        <label for="resetCode">رمز التحقق</label>
+        <input type="text" id="resetCode" class="otp-input" inputmode="numeric"
+               autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required />
+        <label for="newPassword">كلمة السر الجديدة</label>
+        <input type="password" id="newPassword" autocomplete="new-password" required />
+        <label for="newPassword2">تأكيد كلمة السر الجديدة</label>
+        <input type="password" id="newPassword2" autocomplete="new-password" required />
+        <button type="submit" id="resetBtn">حفظ كلمة السر الجديدة</button>
+        <p class="error" id="resetError" role="alert"></p>
+      </form>
+      <p class="note">إن تأخر الرمز، راجع مجلد الرسائل غير المرغوبة (Spam).</p>
+      <a class="back" href="#" id="resetBack">رجوع لتسجيل الدخول</a>
+    </div>
+
+  </section>
+  <a class="back" href="index.html">← رجوع للرئيسية</a>
+</div>
+
+<script src="auth.js"></script>
+<script>
+(function () {
+  "use strict";
+  var A = window.IQAuth;
+  function $(id) { return document.getElementById(id); }
+  function show(viewId) {
+    ["loginView", "forgotView", "resetView"].forEach(function (id) {
+      $(id).classList.toggle("hidden", id !== viewId);
+    });
+  }
+  function goHome(user) {
+    window.location.href = user && user.role === "admin" ? "dashboard.html" : "index.html";
+  }
+
+  /* لو فيه جلسة صالحة أصلًا، ادخل على طول */
+  if (A.getToken()) {
+    A.api("/api/me").then(function (data) {
+      var user = A.userFrom(data);
+      if (user) goHome(user);
+    }).catch(function () { /* التوكن انتهى واتمسح في auth.js — خليك في الدخول */ });
+  }
+
+  $("loginForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var btn = $("loginBtn");
+    btn.disabled = true;
+    $("loginError").textContent = "";
+    $("loginOk").classList.add("hidden");
+    A.api("/api/login", {
+      method: "POST", auth: false,
+      body: { email: $("email").value.trim(), password: $("password").value }
+    }).then(function (data) {
+      var session = A.sessionFrom(data);
+      if (!session) throw new Error("no-session");
+      A.saveSession(session.token, session.user, $("remember").checked);
+      goHome(session.user);
+    }).catch(function (err) {
+      $("loginError").textContent = err && err.status === 401
+        ? "البريد أو كلمة السر غير صحيحة."
+        : err && err.status === 403
+          ? "الحساب ده موقوف حاليًا، تواصل مع صاحب الموقع."
+          : A.errorText(err, "تعذر تسجيل الدخول، راجع البيانات وجرّب تاني.");
+      btn.disabled = false;
+    });
+  });
+
+  /* نسيت كلمة السر */
+  var resetEmail = "";
+  $("forgotLink").addEventListener("click", function () {
+    $("forgotEmail").value = $("email").value.trim();
+    $("forgotError").textContent = "";
+    show("forgotView");
+    $("forgotEmail").focus();
+  });
+  $("forgotBack").addEventListener("click", function (e) { e.preventDefault(); show("loginView"); });
+  $("resetBack").addEventListener("click", function (e) { e.preventDefault(); show("loginView"); });
+
+  $("forgotForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var btn = $("forgotBtn");
+    btn.disabled = true;
+    $("forgotError").textContent = "";
+    resetEmail = $("forgotEmail").value.trim();
+    /* رسالة عامة دايمًا: لا نكشف هل البريد مسجل ولا لأ */
+    A.api("/api/forgot-password", {
+      method: "POST", auth: false, body: { email: resetEmail }
+    }).then(function () {
+      show("resetView");
+      $("resetCode").focus();
+    }).catch(function (err) {
+      if (err && err.status === 429) {
+        $("forgotError").textContent = "طلبات كتيرة في وقت قصير، استنى شوية وجرّب تاني.";
+      } else if (err && err.status >= 400 && err.status < 500) {
+        /* حتى الخطأ هنا عام — نكمل لشاشة الرمز من غير كشف */
+        show("resetView");
+        $("resetCode").focus();
+      } else {
+        $("forgotError").textContent = A.errorText(err);
+      }
+    }).then(function () { btn.disabled = false; });
+  });
+
+  $("resetForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var code = $("resetCode").value.trim();
+    var pass = $("newPassword").value;
+    if (!/^[0-9]{6}$/.test(code)) {
+      $("resetError").textContent = "الرمز لازم يكون 6 أرقام.";
+      return;
+    }
+    if (pass !== $("newPassword2").value) {
+      $("resetError").textContent = "كلمتا السر غير متطابقتين.";
+      return;
+    }
+    var btn = $("resetBtn");
+    btn.disabled = true;
+    $("resetError").textContent = "";
+    A.api("/api/reset-password", {
+      method: "POST", auth: false,
+      body: { email: resetEmail, code: code, newPassword: pass }
+    }).then(function () {
+      show("loginView");
+      $("email").value = resetEmail;
+      $("password").value = "";
+      var ok = $("loginOk");
+      ok.textContent = "تم تغيير كلمة السر، سجّل دخولك بالجديدة.";
+      ok.classList.remove("hidden");
+      $("password").focus();
+    }).catch(function (err) {
+      $("resetError").textContent = err && (err.status === 400 || err.status === 401)
+        ? "الرمز غير صحيح أو انتهت صلاحيته، اطلب رمز جديد وجرّب تاني."
+        : A.errorText(err, "تعذر تغيير كلمة السر، جرّب تاني.");
+      btn.disabled = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>

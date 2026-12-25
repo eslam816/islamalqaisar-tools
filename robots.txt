@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
 Disallow: /stats.html
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /setup.html
+Disallow: /dashboard.html
 
 Sitemap: https://islamalqaisar.live/sitemap.xml

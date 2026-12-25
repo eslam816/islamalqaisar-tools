@@ -117,6 +117,15 @@ svg{display:block}
 .icon-btn svg{width:20px;height:20px}
 .icon-btn:hover{border-color:var(--brand);color:var(--brand)}
 #langBtn{width:auto;flex-basis:auto;padding:0 13px}
+.auth-area{display:flex;align-items:center;gap:6px}
+.auth-btn{display:inline-flex;align-items:center;min-height:42px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;font-size:.92rem;white-space:nowrap;text-decoration:none;transition:border-color .15s,color .15s,background .15s}
+.auth-btn:hover{border-color:var(--brand);color:var(--brand)}
+.auth-btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.auth-btn.primary:hover{background:var(--brand-dark);color:var(--brand-ink)}
+button.auth-btn{font-family:inherit;cursor:pointer}
+.auth-user{font-weight:800;color:var(--muted);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.92rem}
+.announce-bar{background:color-mix(in srgb,var(--accent) 22%,var(--surface));color:var(--ink);border-bottom:1px solid var(--line);text-align:center;font-weight:700;padding:9px 16px;line-height:1.6}
+.announce-bar[hidden]{display:none}
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;color:#fff;border-radius:24px;margin-top:clamp(20px,6vh,56px);
@@ -310,7 +319,13 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
 }
 @media (max-width:560px){
   .wrap{padding:0 14px}
-  .topbar-in{padding:8px 12px;gap:9px}
+  .topbar-in{padding:8px 12px;gap:7px;flex-wrap:wrap}
+  .topnav{margin-inline-start:auto;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+  .auth-area{gap:5px}
+  .auth-btn{min-height:38px;padding:5px 10px;font-size:.84rem}
+  .auth-user{max-width:84px;font-size:.84rem}
+  .topnav .icon-btn{width:38px;height:38px;flex-basis:38px}
+  #langBtn{padding:0 9px}
   .brand .mark{width:38px;height:38px;flex-basis:38px}
   .brand-tx b{font-size:.96rem}
   .grid{grid-template-columns:1fr 1fr;gap:10px}
@@ -367,11 +382,16 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
     </button>
     <nav class="topnav" aria-label="التنقل الرئيسي">
       <button type="button" class="nav-link" id="navHome">الرئيسية</button>
+      <span class="auth-area" id="authArea">
+        <a class="auth-btn" id="loginBtn" href="login.html">تسجيل الدخول</a>
+        <a class="auth-btn primary" id="registerBtn" href="register.html">إنشاء حساب</a>
+      </span>
       <button type="button" class="icon-btn" id="langBtn" aria-label="English">EN</button>
       <button type="button" class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي"></button>
     </nav>
   </div>
 </header>
+<div id="announceBar" class="announce-bar" role="status" hidden></div>
 
 <main class="wrap">
   <div id="homeView">
@@ -480,7 +500,9 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
     <h2 id="privacyTitle">سياسة الخصوصية</h2>
     <p><b>معالجة محلية:</b> أغلب الأدوات في <b>أدوات القيصر</b> تعمل داخل متصفحك. الملفات التي تختارها في الأدوات المحلية (PDF، صور، Excel، فيديو، صوت) لا تُرفع إلى أي خادم ولا تغادر جهازك، وتُحذف من الذاكرة بمجرد إغلاق الصفحة. هذا الادعاء لا يشمل أدوات الذكاء الاصطناعي، كما هو موضح في الفقرة التالية.</p>
     <p><b>أدوات الذكاء الاصطناعي:</b> النص الذي تكتبه في أدوات الذكاء الاصطناعي يُرسَل إلى خدمة ذكاء اصطناعي عبر وسيط آمن لتوليد الرد، فلا تكتب فيها بيانات حساسة مثل كلمات السر أو أرقام البطاقات. باقي الأدوات محلية بالكامل كما هو موضح أعلاه.</p>
-    <p><b>لا حسابات:</b> لا نطلب تسجيلًا. نستخدم Google Analytics لعدّ الزيارات ومعرفة مصادرها بشكل إجمالي مجهول الهوية، دون تتبع إعلاني. نستخدم إحصائيات زيارات مجهولة الهوية لتحسين الموقع. أما الثيم (داكن/فاتح) واللغة والمفضلة وآخر أدوات استخدمتها فتُحفظ محليًا في متصفحك (localStorage) عشان تلاقيها زي ما سيبتها، ولا تُرسَل إلينا، وتقدر تمسحها في أي وقت من إعدادات المتصفح.</p>
+    <p><b>الحسابات (اختيارية):</b> تقدر تستخدم كل الأدوات من غير حساب، ومفيش أداة بتشترط تسجيل الدخول. لو أنشأت حسابًا اختياريًا، بنحفظ بريدك الإلكتروني وكلمة السر في صورة مهشّشة (مش كنص صريح)، وبيانات جلسة تسجيل الدخول على جهازك عشان تفضل داخل حسابك، وتسجيل الخروج بيمسح الجلسة من جهازك.</p>
+    <p><b>التحليلات وعدّ الاستخدام:</b> بنستخدم تحليلات عامة لفهم استخدام الموقع وتحسينه، وبنعدّ مرات فتح كل أداة باسم الأداة فقط، من غير ربط العدّ بحسابك أو بياناتك الشخصية. وعند حدوث خطأ تقني قد تُرسَل رسالة الخطأ ومسار الصفحة للمساعدة في إصلاحه.</p>
+    <p><b>تفضيلات محلية:</b> الثيم (داكن/فاتح) واللغة والمفضلة وآخر أدوات استخدمتها تُحفظ محليًا في متصفحك (localStorage) عشان تلاقيها زي ما سيبتها، وتقدر تمسحها في أي وقت من إعدادات المتصفح.</p>
     <p><b>خدمات خارجية:</b> تُحمَّل خطوط ومكتبات برمجية مفتوحة المصدر من شبكات توصيل محتوى (CDN) عند الحاجة إليها لتشغيل أداة معينة، دون إرسال ملفاتك إليها.</p>
     <p>لأي استفسار عن الخصوصية: <a href="mailto:islam@islamalqaisar.live">islam@islamalqaisar.live</a></p>
     <button type="button" class="btn ghost modal-close" data-close>إغلاق</button>
@@ -2089,6 +2111,191 @@ function resolveTool(id){
   return null;
 }
 
+/* ---------- accounts / tool-use / public config (optional, never blocks tools) ---------- */
+var IQ_AUTH_BASE="https://islamalqaisar-auth.es349711.workers.dev";
+var iqHidden={};        /* tool/member id -> 1, from /api/public-config */
+var iqSuppressToolUse=false;
+function iqIsHidden(t){
+  if(!t)return false;
+  if(iqHidden[t.id])return true;
+  if(t.tabs&&t.tabs.length&&t.tabs.every(function(m){return !!iqHidden[m.id];}))return true;
+  return false;
+}
+function iqVisibleTools(){return TOOLS.filter(function(t){return !iqIsHidden(t);});}
+function iqReadSession(){
+  /* "remember me" may keep the session in sessionStorage instead of localStorage */
+  var token=null,userRaw=null;
+  try{token=localStorage.getItem("iq_token");userRaw=localStorage.getItem("iq_user");}catch(e){}
+  if(!token){try{token=sessionStorage.getItem("iq_token");userRaw=sessionStorage.getItem("iq_user");}catch(e){}}
+  if(!token)return null;
+  var user=null;
+  try{user=userRaw?JSON.parse(userRaw):null;}catch(e){user=null;}
+  if(!user||typeof user!=="object")user={};
+  return{token:token,user:user};
+}
+function iqClearSession(){
+  try{localStorage.removeItem("iq_token");localStorage.removeItem("iq_user");}catch(e){}
+  try{sessionStorage.removeItem("iq_token");sessionStorage.removeItem("iq_user");}catch(e){}
+}
+function iqRenderAuth(){
+  var area=$("authArea");if(!area)return;
+  var sess=iqReadSession();
+  area.innerHTML="";
+  function mk(tag,cls,text,href){
+    var el=document.createElement(tag);
+    if(cls)el.className=cls;
+    el.textContent=text;
+    if(href)el.href=href;
+    if(tag==="button")el.type="button";
+    area.appendChild(el);
+    return el;
+  }
+  if(!sess){
+    mk("a","auth-btn",L("تسجيل الدخول","Log in"),"login.html").id="loginBtn";
+    mk("a","auth-btn primary",L("إنشاء حساب","Create account"),"register.html").id="registerBtn";
+    return;
+  }
+  var name=sess.user.name||sess.user.username||sess.user.email||L("حسابي","My account");
+  var who=mk("span","auth-user",String(name));
+  who.title=String(name);
+  if(sess.user.role==="admin")mk("a","auth-btn",L("لوحة التحكم","Dashboard"),"dashboard.html");
+  var out=mk("button","auth-btn",L("خروج","Log out"));
+  out.addEventListener("click",function(){
+    out.disabled=true;
+    var done=false;
+    function finish(){if(done)return;done=true;iqClearSession();iqRenderAuth();}
+    try{
+      if(typeof fetch!=="function"){finish();return;}
+      var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+      var timer=setTimeout(function(){try{if(ctrl)ctrl.abort();}catch(e){}finish();},3000);
+      fetch(IQ_AUTH_BASE+"/api/logout",{
+        method:"POST",keepalive:true,
+        headers:{"Content-Type":"application/json","Authorization":"Bearer "+sess.token},
+        body:JSON.stringify({token:sess.token}),
+        signal:ctrl?ctrl.signal:undefined
+      }).then(function(){clearTimeout(timer);finish();},
+              function(){clearTimeout(timer);finish();});
+    }catch(e){finish();}
+  });
+}
+window.addEventListener("storage",function(e){
+  if(e&&(e.key==="iq_token"||e.key==="iq_user"))iqRenderAuth();
+});
+/* tool-use beacon: tool id only, no user data, fire-and-forget, deduped per tool */
+var iqLastToolUse={};
+function iqReportToolUse(id){
+  try{
+    if(!id||iqSuppressToolUse||typeof fetch!=="function")return;
+    var now=Date.now();
+    if(iqLastToolUse[id]&&now-iqLastToolUse[id]<5000)return;
+    iqLastToolUse[id]=now;
+    fetch(IQ_AUTH_BASE+"/api/tool-use",{
+      method:"POST",keepalive:true,
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({tool:id})
+    }).catch(function(){});
+  }catch(e){}
+}
+/* public config: announcement + per-tool hidden/order/desc, silent fallback */
+function iqApplyPublicConfig(raw){
+  try{
+    if(!raw||typeof raw!=="object")return;
+    var cfg=(raw.config&&typeof raw.config==="object")?raw.config
+      :((raw.data&&typeof raw.data==="object")?raw.data:raw);
+    var ann=cfg.announcement
+      ||(cfg.settings&&typeof cfg.settings==="object"?cfg.settings.announcement:null);
+    if(ann&&typeof ann==="object")ann=ann.text||ann.message||"";
+    if(typeof ann==="string"&&ann.replace(/\s+/g,"")){
+      var bar=$("announceBar");
+      if(bar){bar.textContent=ann.trim();bar.hidden=false;}
+    }
+    var settings={};
+    function put(id,s){
+      if(!id||typeof id!=="string")return;
+      settings[id]=settings[id]||{};
+      if(s&&typeof s==="object")for(var k in s)settings[id][k]=s[k];
+    }
+    var toolsCfg=cfg.tools||cfg.toolSettings||cfg.tool_settings;
+    if(Array.isArray(toolsCfg))toolsCfg.forEach(function(t){if(t)put(t.id||t.toolId||t.tool,t);});
+    else if(toolsCfg&&typeof toolsCfg==="object")
+      Object.keys(toolsCfg).forEach(function(id){put(id,toolsCfg[id]);});
+    if(Array.isArray(cfg.hidden))cfg.hidden.forEach(function(id){put(id,{hidden:true});});
+    else if(cfg.hidden&&typeof cfg.hidden==="object")
+      Object.keys(cfg.hidden).forEach(function(id){if(cfg.hidden[id])put(id,{hidden:true});});
+    if(Array.isArray(cfg.order))cfg.order.forEach(function(id,i){put(id,{order:i});});
+    else if(cfg.order&&typeof cfg.order==="object")
+      Object.keys(cfg.order).forEach(function(id){put(id,{order:cfg.order[id]});});
+    var descCfg=cfg.desc||cfg.descriptions;
+    if(descCfg&&typeof descCfg==="object")
+      Object.keys(descCfg).forEach(function(id){put(id,{desc:descCfg[id]});});
+    var orderOf={},anyOrder=false;
+    Object.keys(settings).forEach(function(id){
+      var s=settings[id],r=resolveTool(id);
+      if(!r)return;
+      var target=(r.tool.id===id)?r.tool:r.tab;
+      var d=(typeof s.desc==="string"&&s.desc)?s.desc
+        :((typeof s.description==="string"&&s.description)?s.description:null);
+      if(d)target.desc=d;
+      if(s.hidden===true||s.visible===false||s.enabled===false)iqHidden[id]=1;
+      var o=(typeof s.order==="number")?s.order
+        :((typeof s.sortOrder==="number")?s.sortOrder
+        :((typeof s.sort_order==="number")?s.sort_order
+        :((typeof s.position==="number")?s.position:null)));
+      if(o!==null&&isFinite(o)){orderOf[id]=o;anyOrder=true;}
+    });
+    if(anyOrder){
+      var decorated=TOOLS.map(function(t,i){return{t:t,i:i};});
+      decorated.sort(function(a,b){
+        var oa=(a.t.id in orderOf)?orderOf[a.t.id]:100000+a.i;
+        var ob=(b.t.id in orderOf)?orderOf[b.t.id]:100000+b.i;
+        return oa-ob||a.i-b.i;
+      });
+      TOOLS.length=0;
+      decorated.forEach(function(x){TOOLS.push(x.t);});
+      TOOLS.forEach(function(t){
+        if(!t.tabs)return;
+        var tabs=t.tabs.map(function(m,i){return{m:m,i:i};});
+        tabs.sort(function(a,b){
+          var oa=(a.m.id in orderOf)?orderOf[a.m.id]:100000+a.i;
+          var ob=(b.m.id in orderOf)?orderOf[b.m.id]:100000+b.i;
+          return oa-ob||a.i-b.i;
+        });
+        t.tabs=tabs.map(function(x){return x.m;});
+      });
+    }
+    renderSidebar();renderCatalog();
+    if(current)$("toolDesc").textContent=currentHub
+      ?toolTitle(current)+" — "+current.desc:current.desc;
+  }catch(e){}
+}
+function iqLoadPublicConfig(){
+  try{
+    if(typeof fetch!=="function")return;
+    var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+    var timer=setTimeout(function(){try{if(ctrl)ctrl.abort();}catch(e){}},2500);
+    fetch(IQ_AUTH_BASE+"/api/public-config",{signal:ctrl?ctrl.signal:undefined})
+      .then(function(res){clearTimeout(timer);return res&&res.ok?res.json():null;})
+      .then(function(data){if(data)iqApplyPublicConfig(data);})
+      .catch(function(){clearTimeout(timer);});
+  }catch(e){}
+}
+/* JS error report: message + path only, at most once a minute, silent */
+var iqLastErrorAt=0;
+window.addEventListener("error",function(e){
+  try{
+    var now=Date.now();
+    if(now-iqLastErrorAt<60000||typeof fetch!=="function")return;
+    var msg=e&&e.message?String(e.message).slice(0,500):"";
+    if(!msg)return;
+    iqLastErrorAt=now;
+    fetch(IQ_AUTH_BASE+"/api/error",{
+      method:"POST",keepalive:true,
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:msg,path:location.pathname+location.hash})
+    }).catch(function(){});
+  }catch(err){}
+});
+
 /* ---------- platform UI ---------- */
 var activeCat=null, query=""; /* null = home; "all"|"hot"|"fresh"|"fav"|catId = catalog */
 var openCats={};
@@ -2199,12 +2406,17 @@ function sideItem(id,icon,name,count){
 function renderSidebar(){
   var nav=$("sideNav");if(!nav)return;
   var keepScroll=nav.scrollTop;
+  var visTools=iqVisibleTools();
+  var favVisible=Object.keys(favTools).filter(function(id){
+    var t=TOOLS.filter(function(x){return x.id===id;})[0];
+    return t&&!iqIsHidden(t);
+  }).length;
   var html='<div class="side-sec">'+L("التنقل","Navigate")+"</div>"
     +sideItem("home",UI_ICONS.home,L("الرئيسية","Home"),null)
-    +sideItem("all",UI_ICONS.all,L("جميع الأدوات","All tools"),TOOLS.length)
-    +sideItem("hot",UI_ICONS.hot,L("الأكثر استخدامًا","Most used"),TOOLS.filter(function(t){return t.hot;}).length)
-    +sideItem("fresh",UI_ICONS.fresh,L("الأدوات الجديدة","New tools"),TOOLS.filter(function(t){return t.fresh;}).length)
-    +sideItem("fav",UI_ICONS.fav,L("المفضلة","Favorites"),Object.keys(favTools).length);
+    +sideItem("all",UI_ICONS.all,L("جميع الأدوات","All tools"),visTools.length)
+    +sideItem("hot",UI_ICONS.hot,L("الأكثر استخدامًا","Most used"),visTools.filter(function(t){return t.hot;}).length)
+    +sideItem("fresh",UI_ICONS.fresh,L("الأدوات الجديدة","New tools"),visTools.filter(function(t){return t.fresh;}).length)
+    +sideItem("fav",UI_ICONS.fav,L("المفضلة","Favorites"),favVisible);
   function sideToolBtn(id,title,isFav){
     var isCur=current&&current.id===id;
     return '<button type="button" class="side-tool'+(isCur?" on":"")+'" data-side-tool="'+id+'"'
@@ -2215,7 +2427,7 @@ function renderSidebar(){
     html+='<div class="side-sec">'+L("آخر أدوات استخدمتها","Recently used")+"</div>"
       +'<div class="side-tools">'
       +recentTools.map(function(id){
-        var r=resolveTool(id);if(!r)return "";
+        var r=resolveTool(id);if(!r||iqIsHidden(r.tool)||iqHidden[id])return "";
         return sideToolBtn(id,toolTitle(r.tab),!!favTools[r.tool.id]);
       }).join("")+"</div>";
   }
@@ -2225,12 +2437,12 @@ function renderSidebar(){
       +'<div class="side-tools">'
       +favIds.map(function(id){
         var t=TOOLS.filter(function(x){return x.id===id;})[0];
-        return t?sideToolBtn(id,toolTitle(t),true):"";
+        return t&&!iqIsHidden(t)?sideToolBtn(id,toolTitle(t),true):"";
       }).join("")+"</div>";
   }
   html+='<div class="side-sec">'+L("أقسام الأدوات","Categories")+"</div>";
   CATS.forEach(function(c){
-    var tools=TOOLS.filter(function(t){return t.cat===c.id;});
+    var tools=visTools.filter(function(t){return t.cat===c.id;});
     var open=!!openCats[c.id];
     html+='<button type="button" class="side-item'+(activeCat===c.id?" on":"")+(open?" open":"")
       +'" data-side-toggle="'+c.id+'" aria-expanded="'+(open?"true":"false")+'">'
@@ -2256,7 +2468,7 @@ function renderSidebar(){
   });
   nav.innerHTML=html;
   nav.scrollTop=keepScroll;
-  $("sideCount").textContent=fmt(TOOLS.length)+" "+L("أداة مجانية","free tools");
+  $("sideCount").textContent=fmt(visTools.length)+" "+L("أداة مجانية","free tools");
 }
 function openSidebar(){
   document.body.classList.add("side-open");
@@ -2303,6 +2515,7 @@ function bestTab(t,q){
   if(!t.tabs)return null;
   var words=q.split(/\s+/).filter(Boolean),best=null,bestScore=0;
   t.tabs.forEach(function(m){
+    if(iqHidden[m.id])return;
     var hay=normAr(m.title+" "+(m.kw||"")+" "+(EN_TITLES[m.id]||"")+" "+m.id),s=0;
     words.forEach(function(w){if(hay.indexOf(w)>-1)s++;});
     if(s>bestScore){bestScore=s;best=m;}
@@ -2317,6 +2530,7 @@ function matchesQuery(t){
   });
 }
 function matches(t){
+  if(iqIsHidden(t))return false;
   if(activeCat==="fav"&&!favTools[t.id])return false;
   if(activeCat==="hot"&&!t.hot)return false;
   if(activeCat==="fresh"&&!t.fresh)return false;
@@ -2339,7 +2553,7 @@ function renderSuggest(){
   var box=$("suggestBox"),q=normAr(query);
   suggestIdx=-1;
   if(!q){box.className="suggest";box.innerHTML="";$("searchInput").setAttribute("aria-expanded","false");return;}
-  var hits=TOOLS.filter(function(t){return matchesQuery(t);})
+  var hits=TOOLS.filter(function(t){return !iqIsHidden(t)&&matchesQuery(t);})
     .sort(function(a,b){return searchScore(b,q)-searchScore(a,q);}).slice(0,9);
   if(!hits.length){
     box.innerHTML='<div class="sg-none">'+L("ما لقيناش أداة بالاسم ده — جرّب كلمة أقصر أو مرادف تاني.","No tool found — try a shorter word or a synonym.")+"</div>";
@@ -2532,10 +2746,11 @@ function syncToolFav(){
 function renderToolTabs(){
   var box=$("toolTabs");
   if(!box)return;
-  if(!currentHub){box.style.display="none";box.innerHTML="";return;}
+  var visTabs=currentHub?currentHub.tabs.filter(function(m){return !iqHidden[m.id];}):[];
+  if(!currentHub||visTabs.length<2){box.style.display="none";box.innerHTML="";return;}
   box.style.display="flex";
   box.innerHTML='<span class="tool-tabs-label">'+L("اختار الأداة:","Choose a tool:")+"</span>"
-    +currentHub.tabs.map(function(m){
+    +visTabs.map(function(m){
       var on=current&&m.id===current.id;
       return '<button type="button" role="tab" data-tab-tool="'+m.id+'" class="'+(on?"on":"")+'" aria-selected="'+(on?"true":"false")+'">'
         +esc(toolTitle(m))+"</button>";
@@ -2551,6 +2766,7 @@ function openTool(id,keepScroll){
   var t=r.tool,tab=r.tab;
   current=tab;currentHub=t.tabs?t:null;stopTimer();setBusy(false);
   recordRecent(tab.id);
+  iqReportToolUse(tab.id);
   openCats[t.cat]=true;
   renderSidebar();
   query="";$("searchInput").value="";closeSidebar();hideSuggest();
@@ -2585,7 +2801,7 @@ function openTool(id,keepScroll){
   $("dlResultBtn").style.display="none";$("shareBtn").style.display="none";
   lastResultText="";
   syncToolFav();
-  var rel=TOOLS.filter(function(x){return x.cat===t.cat&&x.id!==t.id;})
+  var rel=TOOLS.filter(function(x){return x.cat===t.cat&&x.id!==t.id&&!iqIsHidden(x);})
     .sort(function(a,b){return (b.hot?1:0)-(a.hot?1:0);}).slice(0,4);
   $("relatedGrid").innerHTML=rel.map(toolCard).join("");
   bindCards($("relatedGrid"));
@@ -4597,8 +4813,9 @@ function applyLang(){
       :["الرئيسية","الأدوات","بحث"][i];
   });
   syncThemeBtn();
+  iqRenderAuth();
   renderSidebar();renderCatalog();
-  if(current)openTool(current.id);
+  if(current){iqSuppressToolUse=true;try{openTool(current.id);}finally{iqSuppressToolUse=false;}}
 }
 $("langBtn").addEventListener("click",function(){
   LANG=LANG==="ar"?"en":"ar";
@@ -4612,6 +4829,7 @@ $("footCopy").textContent="© "+new Date().getFullYear()+" "
   +L("إسلام القيصر — جميع الحقوق محفوظة","Islam Al Qaisar — All rights reserved");
 syncThemeBtn();
 applyLang();
+iqLoadPublicConfig();
 (function(){
   var m=/#tool=([a-z0-9]+)/.exec(location.hash||"");
   if(m)openTool(m[1]);

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="color-scheme" content="light dark" />
+<title>إعداد صاحب الموقع — أدوات القيصر</title>
+<style>
+  :root{
+    --bg:#f3f7f5; --surface:#ffffff; --surface2:#e8f0ec; --ink:#0e201b; --muted:#4f6a62;
+    --line:#d9e4de; --brand:#0b6e5d; --brand-dark:#07493d; --accent:#e8a13a; --danger:#b3372f;
+    --shadow:0 14px 36px rgba(7,60,48,.13); --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0c1714; --surface:#14231e; --surface2:#1a2d26; --ink:#e8f2ee; --muted:#9db8ae;
+      --line:#27453b; --brand:#17a589; --brand-dark:#0b6e5d; --shadow:0 14px 36px rgba(0,0,0,.45); }
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI", Tahoma, Arial, sans-serif; line-height:1.6; }
+  .wrap{ max-width:440px; margin:0 auto; padding:20px 16px 48px; }
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:24px 22px; margin-top:8vh; }
+  h1{ font-size:1.4rem; margin:0 0 4px; text-align:center; }
+  .sub{ color:var(--muted); margin:0 0 18px; font-size:.95rem; text-align:center; }
+  .warn{ background:var(--surface2); border:1px solid var(--accent); border-radius:12px;
+    padding:12px 14px; font-size:.92rem; margin-bottom:6px; }
+  label{ display:block; font-weight:700; font-size:.92rem; margin:14px 0 6px; }
+  input[type="email"], input[type="password"], input[type="text"]{
+    width:100%; padding:12px 14px; font-size:1rem; border:1px solid var(--line);
+    border-radius:12px; background:var(--bg); color:var(--ink); }
+  input:focus{ outline:2px solid var(--brand); outline-offset:1px; }
+  button{ background:var(--brand); color:#fff; border:0; border-radius:12px; padding:12px 22px;
+    font-size:1rem; font-weight:700; cursor:pointer; width:100%; margin-top:18px; }
+  button:hover{ background:var(--brand-dark); }
+  button:disabled{ opacity:.55; cursor:not-allowed; }
+  a{ color:var(--brand); font-weight:700; text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+  .error{ color:var(--danger); font-weight:700; min-height:1.5em; margin:12px 0 0; text-align:center; }
+  .ok{ color:var(--brand); font-weight:700; margin:12px 0 0; text-align:center; }
+  .note{ color:var(--muted); font-size:.88rem; text-align:center; margin:14px 0 0; }
+  .hidden{ display:none !important; }
+  .back{ display:block; text-align:center; margin-top:18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card">
+    <h1>إعداد حساب صاحب الموقع</h1>
+    <p class="sub">الخطوة دي بتتعمل مرة واحدة بس في أول تشغيل نظام الحسابات</p>
+
+    <div id="checking">
+      <p class="note">جاري التحقق من حالة الإعداد…</p>
+    </div>
+
+    <div id="doneView" class="hidden">
+      <p class="ok">تم الإعداد أصلًا — حساب صاحب الموقع موجود، والصفحة دي مش مطلوبة تاني.</p>
+      <p class="note"><a href="login.html">تسجيل الدخول</a></p>
+    </div>
+
+    <div id="formView" class="hidden">
+      <p class="warn">تنبيه: توكن الإعداد سرّي — لا تشاركه مع أي حد،
+        ولا تبعته في رسالة أو صورة شاشة. اللي معاه التوكن يقدر يبقى صاحب الموقع.</p>
+      <form id="setupForm">
+        <label for="setupToken">توكن الإعداد</label>
+        <input type="password" id="setupToken" autocomplete="off" required dir="ltr" style="text-align:left" />
+        <label for="name">الاسم</label>
+        <input type="text" id="name" autocomplete="name" required maxlength="80" />
+        <label for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" autocomplete="email" required dir="ltr" style="text-align:left" />
+        <label for="password">كلمة السر</label>
+        <input type="password" id="password" autocomplete="new-password" required />
+        <label for="password2">تأكيد كلمة السر</label>
+        <input type="password" id="password2" autocomplete="new-password" required />
+        <button type="submit" id="setupBtn">إنشاء حساب صاحب الموقع</button>
+        <p class="error" id="setupError" role="alert"></p>
+        <p class="ok hidden" id="setupOk"></p>
+      </form>
+    </div>
+  </section>
+  <a class="back" href="index.html">← رجوع للرئيسية</a>
+</div>
+
+<script src="auth.js"></script>
+<script>
+(function () {
+  "use strict";
+  var A = window.IQAuth;
+  function $(id) { return document.getElementById(id); }
+
+  function needsSetup(data) {
+    if (!data) return null;
+    if (typeof data.needsSetup === "boolean") return data.needsSetup;
+    if (typeof data.setupRequired === "boolean") return data.setupRequired;
+    if (typeof data.required === "boolean") return data.required;
+    if (typeof data.initialized === "boolean") return !data.initialized;
+    if (typeof data.done === "boolean") return !data.done;
+    if (typeof data.hasAdmin === "boolean") return !data.hasAdmin;
+    return null;
+  }
+
+  A.api("/api/setup/status", { auth: false }).then(function (data) {
+    $("checking").classList.add("hidden");
+    if (needsSetup(data) === false) {
+      $("doneView").classList.remove("hidden");
+    } else {
+      $("formView").classList.remove("hidden");
+    }
+  }).catch(function () {
+    /* معرفناش نتحقق — نعرض النموذج، والخادم هو اللي بيحمي فعليًا */
+    $("checking").innerHTML =
+      '<p class="note">تعذر التحقق من حالة الإعداد دلوقتي، تقدر تحاول برضه — الخادم هيرفض لو الإعداد تم أصلًا.</p>';
+    $("formView").classList.remove("hidden");
+  });
+
+  $("setupForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    if ($("password").value !== $("password2").value) {
+      $("setupError").textContent = "كلمتا السر غير متطابقتين.";
+      return;
+    }
+    var btn = $("setupBtn");
+    btn.disabled = true;
+    $("setupError").textContent = "";
+    A.api("/api/setup", {
+      method: "POST", auth: false,
+      body: {
+        setupToken: $("setupToken").value.trim(),
+        name: $("name").value.trim(),
+        email: $("email").value.trim(),
+        password: $("password").value
+      }
+    }).then(function (data) {
+      $("setupToken").value = "";
+      var session = A.sessionFrom(data);
+      if (session) {
+        A.saveSession(session.token, session.user, true);
+        window.location.href = "dashboard.html";
+      } else {
+        var ok = $("setupOk");
+        ok.innerHTML = 'تم إنشاء حساب صاحب الموقع. <a href="login.html">سجّل دخولك من هنا</a>';
+        ok.classList.remove("hidden");
+        btn.disabled = false;
+      }
+    }).catch(function (err) {
+      $("setupError").textContent =
+        err && (err.status === 401 || err.status === 403)
+          ? "توكن الإعداد غير صحيح."
+          : err && err.status === 409
+            ? "الإعداد تم أصلًا — حساب صاحب الموقع موجود."
+            : A.errorText(err, "تعذر إتمام الإعداد، راجع البيانات وجرّب تاني.");
+      btn.disabled = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>

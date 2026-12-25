@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<meta name="color-scheme" content="light dark" />
+<title>إنشاء حساب — أدوات القيصر</title>
+<style>
+  :root{
+    --bg:#f3f7f5; --surface:#ffffff; --surface2:#e8f0ec; --ink:#0e201b; --muted:#4f6a62;
+    --line:#d9e4de; --brand:#0b6e5d; --brand-dark:#07493d; --accent:#e8a13a; --danger:#b3372f;
+    --shadow:0 14px 36px rgba(7,60,48,.13); --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0c1714; --surface:#14231e; --surface2:#1a2d26; --ink:#e8f2ee; --muted:#9db8ae;
+      --line:#27453b; --brand:#17a589; --brand-dark:#0b6e5d; --shadow:0 14px 36px rgba(0,0,0,.45); }
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI", Tahoma, Arial, sans-serif; line-height:1.6; }
+  .wrap{ max-width:440px; margin:0 auto; padding:20px 16px 48px; }
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:24px 22px; margin-top:8vh; }
+  h1{ font-size:1.4rem; margin:0 0 4px; text-align:center; }
+  .sub{ color:var(--muted); margin:0 0 18px; font-size:.95rem; text-align:center; }
+  .notice{ background:var(--surface2); border:1px solid var(--line); border-radius:12px;
+    padding:12px 14px; font-size:.92rem; margin-bottom:6px; }
+  label{ display:block; font-weight:700; font-size:.92rem; margin:14px 0 6px; }
+  input[type="email"], input[type="password"], input[type="text"]{
+    width:100%; padding:12px 14px; font-size:1rem; border:1px solid var(--line);
+    border-radius:12px; background:var(--bg); color:var(--ink); }
+  input:focus{ outline:2px solid var(--brand); outline-offset:1px; }
+  button{ background:var(--brand); color:#fff; border:0; border-radius:12px; padding:12px 22px;
+    font-size:1rem; font-weight:700; cursor:pointer; width:100%; margin-top:18px; }
+  button:hover{ background:var(--brand-dark); }
+  button:disabled{ opacity:.55; cursor:not-allowed; }
+  button.ghost{ background:transparent; color:var(--muted); border:1px solid var(--line); }
+  button.ghost:hover{ background:var(--surface2); }
+  a{ color:var(--brand); font-weight:700; text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+  .error{ color:var(--danger); font-weight:700; min-height:1.5em; margin:12px 0 0; text-align:center; }
+  .ok{ color:var(--brand); font-weight:700; margin:12px 0 0; text-align:center; }
+  .note{ color:var(--muted); font-size:.88rem; text-align:center; margin:14px 0 0; }
+  .hidden{ display:none !important; }
+  .otp-input{ text-align:center; letter-spacing:.45em; font-size:1.35rem !important;
+    direction:ltr; font-variant-numeric:tabular-nums; }
+  .back{ display:block; text-align:center; margin-top:18px; }
+  .ltr{ direction:ltr; unicode-bidi:embed; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card">
+
+    <!-- نموذج التسجيل -->
+    <div id="registerView">
+      <h1>إنشاء حساب</h1>
+      <p class="sub">أدوات القيصر</p>
+      <p class="notice">التسجيل اختياري تمامًا — كل الأدوات مفتوحة ومجانية للجميع
+        من غير حساب. الحساب بس عشان تجربتك تبقى شخصية أكتر.</p>
+      <form id="registerForm">
+        <label for="name">الاسم</label>
+        <input type="text" id="name" autocomplete="name" required maxlength="80" />
+        <label for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" autocomplete="email" required dir="ltr" style="text-align:left" />
+        <label for="password">كلمة السر</label>
+        <input type="password" id="password" autocomplete="new-password" required />
+        <label for="password2">تأكيد كلمة السر</label>
+        <input type="password" id="password2" autocomplete="new-password" required />
+        <button type="submit" id="registerBtn">إنشاء الحساب</button>
+        <p class="error" id="registerError" role="alert"></p>
+      </form>
+      <p class="note">عندك حساب أصلًا؟ <a href="login.html">تسجيل الدخول</a></p>
+    </div>
+
+    <!-- التحقق برمز البريد -->
+    <div id="otpView" class="hidden">
+      <h1>تأكيد البريد</h1>
+      <p class="sub">بعتنا رمز تحقق من 6 أرقام إلى
+        <span class="ltr" id="otpEmail"></span><br />
+        الرمز صالح 5 دقائق — الحساب مش هيتفعّل قبل ما تأكد الرمز.</p>
+      <form id="otpForm">
+        <label for="otpCode">رمز التحقق</label>
+        <input type="text" id="otpCode" class="otp-input" inputmode="numeric"
+               autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required />
+        <button type="submit" id="otpBtn">تأكيد ودخول</button>
+        <p class="error" id="otpError" role="alert"></p>
+        <p class="ok hidden" id="otpOk"></p>
+      </form>
+      <button type="button" class="ghost" id="resendBtn" disabled>إعادة إرسال الرمز</button>
+      <p class="note">إن تأخر الرمز، راجع مجلد الرسائل غير المرغوبة (Spam).</p>
+      <a class="back" href="#" id="otpBack">غلطت في البريد؟ ارجع وعدّله</a>
+    </div>
+
+  </section>
+  <a class="back" href="index.html">← رجوع للرئيسية</a>
+</div>
+
+<script src="auth.js"></script>
+<script>
+(function () {
+  "use strict";
+  var A = window.IQAuth;
+  function $(id) { return document.getElementById(id); }
+  var email = "";
+  var countdownTimer = null;
+
+  function startResendCountdown() {
+    var btn = $("resendBtn");
+    var left = 60;
+    btn.disabled = true;
+    btn.textContent = "إعادة إرسال الرمز بعد " + A.num(left) + " ثانية";
+    clearInterval(countdownTimer);
+    countdownTimer = setInterval(function () {
+      left -= 1;
+      if (left <= 0) {
+        clearInterval(countdownTimer);
+        btn.disabled = false;
+        btn.textContent = "إعادة إرسال الرمز";
+      } else {
+        btn.textContent = "إعادة إرسال الرمز بعد " + A.num(left) + " ثانية";
+      }
+    }, 1000);
+  }
+
+  function showOtp() {
+    $("registerView").classList.add("hidden");
+    $("otpView").classList.remove("hidden");
+    $("otpEmail").textContent = email;
+    $("otpError").textContent = "";
+    $("otpOk").classList.add("hidden");
+    $("otpCode").value = "";
+    startResendCountdown();
+    $("otpCode").focus();
+  }
+
+  $("registerForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    if ($("password").value !== $("password2").value) {
+      $("registerError").textContent = "كلمتا السر غير متطابقتين.";
+      return;
+    }
+    var btn = $("registerBtn");
+    btn.disabled = true;
+    $("registerError").textContent = "";
+    email = $("email").value.trim();
+    A.api("/api/register", {
+      method: "POST", auth: false,
+      body: { name: $("name").value.trim(), email: email, password: $("password").value }
+    }).then(function (data) {
+      /* لو الخادم فعّل الحساب فورًا ورجع جلسة (من غير تحقق) ندخل على طول،
+         غير كده شاشة الرمز — مفيش دخول قبل التحقق. */
+      var session = A.sessionFrom(data);
+      var needsOtp = !data || data.needsVerification || data.verificationRequired ||
+                     data.otpRequired || !session;
+      if (session && !needsOtp) {
+        A.saveSession(session.token, session.user, true);
+        window.location.href = "index.html";
+        return;
+      }
+      showOtp();
+    }).catch(function (err) {
+      $("registerError").textContent = err && err.status === 409
+        ? "البريد ده مسجل أصلًا، جرّب تسجيل الدخول."
+        : A.errorText(err, "تعذر إنشاء الحساب، راجع البيانات وجرّب تاني.");
+    }).then(function () { btn.disabled = false; });
+  });
+
+  $("otpForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var code = $("otpCode").value.trim();
+    if (!/^[0-9]{6}$/.test(code)) {
+      $("otpError").textContent = "الرمز لازم يكون 6 أرقام.";
+      return;
+    }
+    var btn = $("otpBtn");
+    btn.disabled = true;
+    $("otpError").textContent = "";
+    A.api("/api/verify-otp", {
+      method: "POST", auth: false, body: { email: email, code: code }
+    }).then(function (data) {
+      var session = A.sessionFrom(data);
+      if (session) {
+        A.saveSession(session.token, session.user, true);
+        window.location.href = "index.html";
+      } else {
+        /* اتحقق بس مفيش جلسة في الرد — يروح يسجل دخول */
+        window.location.href = "login.html";
+      }
+    }).catch(function (err) {
+      $("otpError").textContent = err && (err.status === 400 || err.status === 401)
+        ? "الرمز غير صحيح أو انتهت صلاحيته، راجعه أو اطلب رمز جديد."
+        : A.errorText(err, "تعذر التأكيد، جرّب تاني.");
+      btn.disabled = false;
+    });
+  });
+
+  $("resendBtn").addEventListener("click", function () {
+    var btn = $("resendBtn");
+    btn.disabled = true;
+    $("otpError").textContent = "";
+    A.api("/api/resend-otp", {
+      method: "POST", auth: false, body: { email: email }
+    }).then(function () {
+      var ok = $("otpOk");
+      ok.textContent = "بعتنا رمز جديد، صالح 5 دقائق.";
+      ok.classList.remove("hidden");
+    }).catch(function (err) {
+      $("otpError").textContent = A.errorText(err, "تعذر إعادة الإرسال، جرّب تاني بعد شوية.");
+    }).then(function () { startResendCountdown(); });
+  });
+
+  $("otpBack").addEventListener("click", function (e) {
+    e.preventDefault();
+    clearInterval(countdownTimer);
+    $("otpView").classList.add("hidden");
+    $("registerView").classList.remove("hidden");
+    $("email").focus();
+  });
+})();
+</script>
+</body>
+</html>
