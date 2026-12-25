@@ -1,0 +1,19 @@
+name: unzip-phase2-speed
+on:
+  push:
+    paths: ['publish-phase2-speed-2026-12-25.zip']
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o publish-phase2-speed-2026-12-25.zip
+          rm publish-phase2-speed-2026-12-25.zip .github/workflows/unzip-phase2-speed.yml
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "مرحلة السرعة فصل الكود" || true
+          git push
