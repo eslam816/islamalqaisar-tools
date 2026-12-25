@@ -142,6 +142,18 @@ button.auth-btn{font-family:inherit;cursor:pointer}
 .auth-user{font-weight:800;color:var(--muted);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.92rem}
 .announce-bar{background:color-mix(in srgb,var(--accent) 22%,var(--surface));color:var(--ink);border-bottom:1px solid var(--line);text-align:center;font-weight:700;padding:9px 16px;line-height:1.6}
 .announce-bar[hidden]{display:none}
+.maintenance-bar{background:var(--danger,#b3372f);color:#fff;text-align:center;font-weight:800;padding:11px 16px;line-height:1.6}
+.maintenance-bar[hidden]{display:none}
+.badge.disabled-badge{background:color-mix(in srgb,#b3372f 16%,var(--surface));color:#b3372f}
+.card.tool-disabled{opacity:.75}
+.card.tool-disabled .go{color:#b3372f}
+.foot-social{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px}
+.foot-social a{color:var(--brand);font-weight:700;text-decoration:none;font-size:.92rem}
+.foot-social a:hover{text-decoration:underline}
+.content-body a{color:var(--brand);font-weight:700}
+.content-body table{border-collapse:collapse;width:100%}
+.content-body th,.content-body td{border:1px solid var(--line);padding:7px 9px;text-align:start}
+.card-ico .ico-emoji{font-size:1.35rem;line-height:1}
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;color:#fff;border-radius:24px;margin-top:clamp(20px,6vh,56px);
@@ -447,6 +459,7 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
   </div>
 </header>
 <div id="announceBar" class="announce-bar" role="status" hidden></div>
+<div id="maintenanceBar" class="maintenance-bar" role="alert" hidden></div>
 
 <main class="wrap">
   <div id="homeView">
@@ -519,7 +532,8 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
     <div class="foot-grid">
       <div class="foot-brand">
         <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18h18M4 18l-1-9 5 4 4-7 4 7 5-4-1 9z"/></svg></span>
-        <div><b id="footBrand">أدوات القيصر</b><p id="footText">منصة أدوات رقمية عربية مجانية فيها 48 أداة تضم 163 وظيفة، منها أدوات ذكاء اصطناعي. ملفاتك في الأدوات المحلية تُعالج داخل متصفحك ولا تُرفع إلى أي خادم، أما نصوص أدوات الذكاء الاصطناعي فتُرسَل لخدمة الذكاء الاصطناعي لتوليد الرد.</p></div>
+        <div><b id="footBrand">أدوات القيصر</b><p id="footText">منصة أدوات رقمية عربية مجانية فيها 48 أداة تضم 163 وظيفة، منها أدوات ذكاء اصطناعي. ملفاتك في الأدوات المحلية تُعالج داخل متصفحك ولا تُرفع إلى أي خادم، أما نصوص أدوات الذكاء الاصطناعي فتُرسَل لخدمة الذكاء الاصطناعي لتوليد الرد.</p>
+        <nav class="foot-social" id="footSocial" aria-label="روابط التواصل الاجتماعي"></nav></div>
       </div>
       <div>
         <h3 id="footCatsTitle">أقسام الأدوات</h3>
@@ -528,9 +542,11 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
       <div>
         <h3 id="footLinksTitle">روابط مهمة</h3>
         <div class="foot-links">
-          <button type="button" data-modal="aboutModal" id="footAbout">من نحن</button>
-          <button type="button" data-modal="privacyModal" id="footPrivacy">سياسة الخصوصية</button>
-          <button type="button" data-modal="termsModal" id="footTerms">شروط الاستخدام</button>
+          <button type="button" data-modal="aboutModal" data-content="about" id="footAbout">من نحن</button>
+          <button type="button" data-modal="privacyModal" data-content="privacy" id="footPrivacy">سياسة الخصوصية</button>
+          <button type="button" data-modal="termsModal" data-content="terms" id="footTerms">شروط الاستخدام</button>
+          <button type="button" data-content="contact" id="footContact">تواصل معنا</button>
+          <button type="button" data-content="faq" id="footFaq">الأسئلة الشائعة</button>
           <a href="mailto:islam@islamalqaisar.live" id="footMail">تواصل: islam@islamalqaisar.live</a>
           <a href="mailto:islam@islamalqaisar.live?subject=%D8%A5%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D9%85%D8%B4%D9%83%D9%84%D8%A9%20%D9%81%D9%8A%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D9%82%D9%8A%D8%B5%D8%B1" id="footReport">إبلاغ عن مشكلة</a>
           <a href="tools.html" id="footAllTools">جميع الأدوات</a>
@@ -589,6 +605,14 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
       <li>حسابات الزكاة والميراث مبنية على القواعد المشهورة، وللحالات الخاصة يُرجع لأهل العلم.</li>
       <li>لا نتحمل مسؤولية أي ضرر ناتج عن استخدام النتائج دون مراجعة.</li>
     </ul>
+    <button type="button" class="btn ghost modal-close" data-close>إغلاق</button>
+  </div>
+</dialog>
+
+<dialog class="modal" id="contentModal" aria-labelledby="contentModalTitle">
+  <div class="modal-in">
+    <h2 id="contentModalTitle"></h2>
+    <div class="content-body" id="contentModalBody"></div>
     <button type="button" class="btn ghost modal-close" data-close>إغلاق</button>
   </div>
 </dialog>
@@ -2235,6 +2259,30 @@ function resolveTool(id){
 /* ---------- accounts / tool-use / public config (optional, never blocks tools) ---------- */
 var IQ_AUTH_BASE="https://islamalqaisar-auth.es349711.workers.dev";
 var iqHidden={};
+var iqDisabled={}; /* tool/member id -> رسالة التعطيل */
+var iqToolIcon={}; /* tool/member id -> أيقونة مخصصة (إيموجي أو مسار SVG) */
+var iqCfgSettings=null; /* إعدادات الموقع العامة من public-config */
+var iqMaintenance=null; /* {enabled,message} */
+var iqRegistrationOpen=true;
+var iqHomeSections=null; /* key -> {visible,order} */
+var IQ_ADMIN_ROLES=["super_admin","content_admin","users_admin","stats_admin","moderator","admin"];
+function iqIsAdminSession(){
+  var sess=iqReadSession();
+  return !!(sess&&sess.user&&IQ_ADMIN_ROLES.indexOf(sess.user.role)>-1);
+}
+function iqDisabledMsg(id){
+  return Object.prototype.hasOwnProperty.call(iqDisabled,id)?iqDisabled[id]:null;
+}
+function iqToolIconHtml(t,fallbackPaths){
+  var icon=t?iqToolIcon[t.id]:null;
+  if(icon){
+    if(/^M[0-9\s.,MLHVCSQTAZmlhvcsqtaz-]+$/.test(icon))
+      return svgIcon('<path d="'+esc(icon)+'"/>');
+    if(icon.length<=8)
+      return '<span class="ico-emoji" aria-hidden="true">'+esc(icon)+"</span>";
+  }
+  return svgIcon(fallbackPaths||"");
+}
 var iqFeatured={}; /* tool/member id -> order, from /api/public-config */        /* tool/member id -> 1, from /api/public-config */
 var iqSuppressToolUse=false;
 function iqIsHidden(t){
@@ -2274,13 +2322,14 @@ function iqRenderAuth(){
   }
   if(!sess){
     mk("a","auth-btn",L("تسجيل الدخول","Log in"),"login.html").id="loginBtn";
-    mk("a","auth-btn primary",L("إنشاء حساب","Create account"),"register.html").id="registerBtn";
+    if(iqRegistrationOpen!==false)
+      mk("a","auth-btn primary",L("إنشاء حساب","Create account"),"register.html").id="registerBtn";
     return;
   }
   var name=sess.user.name||sess.user.username||sess.user.email||L("حسابي","My account");
   var who=mk("span","auth-user",String(name));
   who.title=String(name);
-  if(sess.user.role==="admin")mk("a","auth-btn",L("لوحة التحكم","Dashboard"),"dashboard.html");
+  if(IQ_ADMIN_ROLES.indexOf(sess.user.role)>-1)mk("a","auth-btn",L("لوحة التحكم","Dashboard"),"dashboard.html");
   var del=mk("button","auth-btn",L("حذف حسابي","Delete my account"));
   del.addEventListener("click",function(){
     if(!window.confirm(L("حذف حسابك نهائي ويمسح بياناتك من الخادم. متأكد؟","Deleting your account is permanent. Are you sure?")))return;
@@ -2335,24 +2384,153 @@ function iqReportToolUse(id){
     }).catch(function(){});
   }catch(e){}
 }
-/* public config: announcement + per-tool hidden/order/desc, silent fallback */
+/* public config: settings + announcement + maintenance + per-tool
+   overrides (hidden/order/desc/featured/name/icon/category/keywords/
+   disabled), silent fallback — أي فشل يسيب الموقع شغال بالافتراضي. */
+function iqSafeUrl(url){
+  url=String(url==null?"":url).trim();
+  return /^(https?:|mailto:|tel:|#)/i.test(url)?url:null;
+}
+var IQ_SOCIAL_LABELS={facebook:"فيسبوك",youtube:"يوتيوب",tiktok:"تيك توك",
+  instagram:"إنستجرام",x:"إكس",twitter:"إكس",telegram:"تيليجرام",
+  whatsapp:"واتساب",email:"البريد الإلكتروني",website:"الموقع"};
+function iqApplySiteSettings(settings){
+  if(!settings||typeof settings!=="object")return;
+  iqCfgSettings=settings;
+  try{
+    /* إعلان مجدول: public-config بيرجع الفعّال فقط، ونتحقق هنا كمان */
+    var ann=settings.announcement;
+    if(typeof ann==="string")ann={text:ann,enabled:!!ann};
+    var bar=$("announceBar");
+    if(bar){
+      var now=Date.now(),annText=ann&&(ann.text||ann.message);
+      var annActive=!!(ann&&ann.enabled!==false&&annText&&String(annText).trim()&&
+        (!ann.startsAt||new Date(ann.startsAt).getTime()<=now)&&
+        (!ann.endsAt||new Date(ann.endsAt).getTime()>=now));
+      bar.textContent=annActive?String(annText).trim():"";
+      bar.hidden=!annActive;
+    }
+    /* وضع الصيانة */
+    var maint=settings.maintenance;
+    if(typeof maint==="boolean")maint={enabled:maint,message:""};
+    iqMaintenance=(maint&&maint.enabled)
+      ?{enabled:true,message:String(maint.message||"").trim()}:null;
+    var mbar=$("maintenanceBar");
+    if(mbar){
+      mbar.textContent=iqMaintenance
+        ?(iqMaintenance.message||L("الموقع في وضع الصيانة حاليًا، هنرجع قريب إن شاء الله.",
+            "The site is under maintenance, back soon."))
+        :"";
+      mbar.hidden=!iqMaintenance;
+    }
+    if(iqMaintenance&&typeof current!=="undefined"&&current&&!iqIsAdminSession()){
+      closeTool();
+      toast(iqMaintenance.message||L("الموقع في وضع الصيانة حاليًا.","Under maintenance."));
+    }
+    /* التسجيل */
+    iqRegistrationOpen=settings.registration_open!==false;
+    iqRenderAuth();
+    /* أقسام رئيسية */
+    var hs=settings.home_sections;
+    if(hs&&(Array.isArray(hs)||typeof hs==="object")){
+      iqHomeSections={};
+      var putSec=function(key,v,idx){
+        if(!key)return;
+        if(typeof v==="boolean"){iqHomeSections[key]={visible:v,order:idx};return;}
+        v=v||{};
+        iqHomeSections[key]={
+          visible:v.visible!==false&&v.enabled!==false&&v.hidden!==true,
+          order:typeof v.order==="number"?v.order:idx};
+      };
+      if(Array.isArray(hs))hs.forEach(function(item,i){
+        if(item&&typeof item==="object")putSec(item.key||item.id||item.name,item,i);
+      });
+      else Object.keys(hs).forEach(function(key,i){putSec(key,hs[key],i);});
+    }
+    iqApplySiteText();
+  }catch(e){}
+}
+/* نصوص الموقع من الإعدادات — عربي فقط، الإنجليزي يفضل بالافتراضي.
+   تُستدعى بعد applyLang عشان ما تتمسحش بتبديل اللغة. */
+function iqApplySiteText(){
+  var settings=iqCfgSettings;
+  if(!settings||typeof LANG!=="undefined"&&LANG==="en")return;
+  try{
+    var setText=function(id,value){
+      var el=$(id);
+      if(el&&typeof value==="string"&&value.trim())el.textContent=value.trim();
+    };
+    setText("brandName",settings.site_name);
+    setText("sideTitle",settings.site_name);
+    setText("footBrand",settings.site_name);
+    setText("heroTitle",settings.hero_title||settings.site_name);
+    setText("heroText",settings.hero_text);
+    setText("footText",settings.footer_text||settings.site_desc);
+    setText("footCopy",settings.copyright);
+    if(typeof settings.site_desc==="string"&&settings.site_desc.trim()){
+      var meta=document.querySelector('meta[name="description"]');
+      if(meta)meta.setAttribute("content",settings.site_desc.trim());
+    }
+    if(typeof settings.site_name==="string"&&settings.site_name.trim()&&
+       (typeof current==="undefined"||!current)){
+      document.title=settings.site_name.trim();
+      if(typeof BASE_TITLE!=="undefined")BASE_TITLE=document.title;
+    }
+    /* روابط التواصل */
+    var social=settings.social_links;
+    var links=[];
+    if(Array.isArray(social))social.forEach(function(item){
+      if(item&&typeof item==="object")
+        links.push({key:String(item.key||item.name||item.label||"").toLowerCase(),
+                    url:item.url||item.href||""});
+    });
+    else if(social&&typeof social==="object")
+      Object.keys(social).forEach(function(k){
+        links.push({key:k.toLowerCase(),url:social[k]});
+      });
+    var box=$("footSocial");
+    if(box){
+      box.innerHTML=links.filter(function(l){return l.url&&String(l.url).trim();})
+        .map(function(l){
+          var href=l.key==="email"?"mailto:"+String(l.url).trim():String(l.url).trim();
+          var safe=iqSafeUrl(href);
+          if(!safe)return "";
+          return '<a href="'+esc(safe)+'" target="_blank" rel="noopener noreferrer">'
+            +esc(IQ_SOCIAL_LABELS[l.key]||l.key)+"</a>";
+        }).join("");
+    }
+    var emailLink=links.filter(function(l){return l.key==="email"&&l.url;})[0];
+    var footMail=$("footMail");
+    if(emailLink&&footMail){
+      footMail.href="mailto:"+String(emailLink.url).trim();
+      footMail.textContent="تواصل: "+String(emailLink.url).trim();
+    }
+  }catch(e){}
+}
+var iqCustomCatSeq=0;
+function iqEnsureCat(catVal){
+  catVal=String(catVal||"").trim();
+  if(!catVal)return null;
+  var found=CATS.filter(function(c){return c.id===catVal;})[0];
+  if(found)return found.id;
+  if(catVal.length>60)return null;
+  var id="customcat"+(++iqCustomCatSeq);
+  CATS.push({id:id,name:catVal,desc:"",icon:UI_ICONS.all});
+  return id;
+}
 function iqApplyPublicConfig(raw){
   try{
     if(!raw||typeof raw!=="object")return;
     var cfg=(raw.config&&typeof raw.config==="object")?raw.config
       :((raw.data&&typeof raw.data==="object")?raw.data:raw);
-    var ann=cfg.announcement
-      ||(cfg.settings&&typeof cfg.settings==="object"?cfg.settings.announcement:null);
-    if(ann&&typeof ann==="object")ann=ann.text||ann.message||"";
-    if(typeof ann==="string"&&ann.replace(/\s+/g,"")){
-      var bar=$("announceBar");
-      if(bar){bar.textContent=ann.trim();bar.hidden=false;}
-    }
-    var settings={};
+    var settings=(cfg.settings&&typeof cfg.settings==="object")?cfg.settings:{};
+    if(cfg.announcement&&!settings.announcement)settings.announcement=cfg.announcement;
+    iqApplySiteSettings(settings);
+    var toolSettings={};
     function put(id,s){
       if(!id||typeof id!=="string")return;
-      settings[id]=settings[id]||{};
-      if(s&&typeof s==="object")for(var k in s)settings[id][k]=s[k];
+      toolSettings[id]=toolSettings[id]||{};
+      if(s&&typeof s==="object")for(var k in s)toolSettings[id][k]=s[k];
     }
     var toolsCfg=cfg.tools||cfg.toolSettings||cfg.tool_settings;
     if(Array.isArray(toolsCfg))toolsCfg.forEach(function(t){if(t)put(t.id||t.toolId||t.tool,t);});
@@ -2368,13 +2546,25 @@ function iqApplyPublicConfig(raw){
     if(descCfg&&typeof descCfg==="object")
       Object.keys(descCfg).forEach(function(id){put(id,{desc:descCfg[id]});});
     var orderOf={},anyOrder=false;
-    Object.keys(settings).forEach(function(id){
-      var s=settings[id],r=resolveTool(id);
+    Object.keys(toolSettings).forEach(function(id){
+      var s=toolSettings[id],r=resolveTool(id);
       if(!r)return;
       var target=(r.tool.id===id)?r.tool:r.tab;
       var d=(typeof s.desc==="string"&&s.desc)?s.desc
         :((typeof s.description==="string"&&s.description)?s.description:null);
       if(d)target.desc=d;
+      if(typeof s.name==="string"&&s.name.trim())target.title=s.name.trim();
+      if(typeof s.icon==="string"&&s.icon.trim())iqToolIcon[id]=s.icon.trim();
+      if(typeof s.category==="string"&&s.category.trim()&&target===r.tool){
+        var catId=iqEnsureCat(s.category);
+        if(catId)target.cat=catId;
+      }
+      var kw=Array.isArray(s.keywords)?s.keywords.join(" ")
+        :(typeof s.keywords==="string"?s.keywords:"");
+      if(kw.trim())target.kw=((target.kw||"")+" "+kw.trim()).trim();
+      if(s.disabled===true||s.disabled===1)
+        iqDisabled[id]=String(s.disabledMsg||s.disabled_msg||"").trim()||
+          L("الأداة دي متوقفة مؤقتًا، جرّب تاني قريب.","This tool is temporarily disabled.");
       if(s.hidden===true||s.visible===false||s.enabled===false)iqHidden[id]=1;
       if(s.featured===true||s.featured===1)iqFeatured[id]=(typeof s.order==="number")?s.order:0;
       var o=(typeof s.order==="number")?s.order
@@ -2404,8 +2594,13 @@ function iqApplyPublicConfig(raw){
       });
     }
     renderSidebar();renderCatalog();
-    if(current)$("toolDesc").textContent=currentHub
-      ?toolTitle(current)+" — "+current.desc:current.desc;
+    if(current){
+      var openDis=iqDisabledMsg(current.id)||
+        (currentHub?iqDisabledMsg(currentHub.id):null);
+      if(openDis){closeTool();toast(openDis);}
+      else $("toolDesc").textContent=currentHub
+        ?toolTitle(current)+" — "+current.desc:current.desc;
+    }
   }catch(e){}
 }
 function iqLoadPublicConfig(){
@@ -2418,6 +2613,93 @@ function iqLoadPublicConfig(){
       .then(function(data){if(data)iqApplyPublicConfig(data);})
       .catch(function(){clearTimeout(timer);});
   }catch(e){}
+}
+/* content pages (about/privacy/terms/contact/faq) from API,
+   sanitized before display, silent fallback to built-in content */
+var IQ_SAFE_TAGS={P:1,BR:1,B:1,STRONG:1,I:1,EM:1,U:1,S:1,UL:1,OL:1,LI:1,
+  A:1,H2:1,H3:1,H4:1,BLOCKQUOTE:1,CODE:1,PRE:1,SPAN:1,DIV:1,
+  TABLE:1,THEAD:1,TBODY:1,TR:1,TH:1,TD:1,HR:1,SMALL:1,SUB:1,SUP:1};
+function iqSanitizeHtml(html){
+  html=String(html==null?"":html);
+  if(!/<[a-z][^>]*>/i.test(html)){
+    return html.split(/\n\s*\n/).map(function(para){
+      return "<p>"+esc(para.trim()).replace(/\n/g,"<br>")+"</p>";
+    }).join("");
+  }
+  var doc=new DOMParser().parseFromString(html,"text/html");
+  function walk(node){
+    var out="";
+    Array.prototype.forEach.call(node.childNodes,function(child){
+      if(child.nodeType===3){out+=esc(child.textContent);return;}
+      if(child.nodeType!==1)return;
+      var tag=child.tagName;
+      if(tag==="SCRIPT"||tag==="STYLE"||tag==="IFRAME"||tag==="OBJECT"||
+         tag==="EMBED"||tag==="FORM"||tag==="IMG"||tag==="SVG"||
+         tag==="LINK"||tag==="META"||tag==="BUTTON"||tag==="INPUT")return;
+      if(!IQ_SAFE_TAGS[tag]){out+=walk(child);return;}
+      if(tag==="BR"||tag==="HR"){out+="<"+tag.toLowerCase()+">";return;}
+      var attrs="";
+      if(tag==="A"){
+        var href=iqSafeUrl(child.getAttribute("href"));
+        if(href)attrs=' href="'+esc(href)+'" target="_blank" rel="noopener noreferrer"';
+      }
+      out+="<"+tag.toLowerCase()+attrs+">"+walk(child)+"</"+tag.toLowerCase()+">";
+    });
+    return out;
+  }
+  return walk(doc.body);
+}
+var iqContentCache={};
+var IQ_CONTENT_FALLBACK={
+  contact:{title:"تواصل معنا",
+    body:'<p>للتواصل والاقتراحات والإبلاغ عن مشكلة، ابعتلنا على البريد: '
+      +'<a href="mailto:islam@islamalqaisar.live">islam@islamalqaisar.live</a></p>'},
+  faq:{title:"الأسئلة الشائعة",
+    body:"<p>لسه ما اتنشرتش أسئلة شائعة هنا. لو عندك سؤال، "
+      +'ابعتلنا على <a href="mailto:islam@islamalqaisar.live">islam@islamalqaisar.live</a>'
+      +" وهنرد عليك.</p>"}
+};
+function iqShowContentModal(title,bodyHtml){
+  $("contentModalTitle").textContent=title||"";
+  $("contentModalBody").innerHTML=iqSanitizeHtml(bodyHtml||"");
+  var d=$("contentModal");
+  if(d&&d.showModal&&!d.open)d.showModal();
+}
+function iqOpenContentPage(slug,fallbackModalId){
+  function fallback(){
+    if(fallbackModalId){
+      var d=$(fallbackModalId);
+      if(d&&d.showModal){d.showModal();return;}
+    }
+    var fb=IQ_CONTENT_FALLBACK[slug];
+    if(fb)iqShowContentModal(fb.title,fb.body);
+  }
+  if(iqContentCache[slug]){
+    iqShowContentModal(iqContentCache[slug].title,iqContentCache[slug].body);
+    return;
+  }
+  try{
+    if(typeof fetch!=="function"){fallback();return;}
+    var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+    var timer=setTimeout(function(){try{if(ctrl)ctrl.abort();}catch(e){}},2500);
+    fetch(IQ_AUTH_BASE+"/api/content/"+encodeURIComponent(slug),
+          {signal:ctrl?ctrl.signal:undefined})
+      .then(function(res){
+        clearTimeout(timer);
+        return res&&res.ok?res.json():null;
+      })
+      .then(function(data){
+        var page=data&&(data.content||data.page)||data;
+        if(typeof page==="string")page={body:page};
+        var body=page&&(page.body||page.content||page.html||page.text);
+        if(!body||!String(body).trim()){fallback();return;}
+        var titles={about:"من نحن",privacy:"سياسة الخصوصية",terms:"شروط الاستخدام",
+                    contact:"تواصل معنا",faq:"الأسئلة الشائعة"};
+        iqContentCache[slug]={title:(page.title||titles[slug]||""),body:String(body)};
+        iqShowContentModal(iqContentCache[slug].title,iqContentCache[slug].body);
+      })
+      .catch(function(){clearTimeout(timer);fallback();});
+  }catch(e){fallback();}
 }
 /* JS/tool error report: message + tool id + path only, no personal data,
    at most once a minute, silent. Server stamps the time. */
@@ -2508,15 +2790,20 @@ function toolCard(t,openId,disp){
   if(!disp||typeof disp!=="object"||!disp.title)disp=null;
   var c=CATS.filter(function(x){return x.id===t.cat;})[0];
   var favOn=!!favTools[t.id];
-  return '<div class="card" style="--cc:'+catColor(t.cat)+'">'
+  var disMsg=iqDisabledMsg(openId)||iqDisabledMsg(t.id)||
+    (disp?iqDisabledMsg(disp.id):null);
+  return '<div class="card'+(disMsg?" tool-disabled":"")+'" style="--cc:'+catColor(t.cat)+'">'
     +'<button type="button" class="fav'+(favOn?" on":"")+'" data-fav="'+t.id+'" aria-pressed="'+(favOn?"true":"false")+'" aria-label="'+esc(favOn?L("إزالة «"+toolTitle(t)+"» من المفضلة","Remove \u201C"+toolTitle(t)+"\u201D from favorites"):L("إضافة «"+toolTitle(t)+"» للمفضلة","Add \u201C"+toolTitle(t)+"\u201D to favorites"))+'" title="'+L("المفضلة","Favorite")+'">'
     +(favOn?"★":"☆")+"</button>"
     +'<button type="button" class="card-main" data-tool="'+openId+'">'
-    +'<span class="card-top"><span class="card-ico">'+svgIcon(c?c.icon:"")+'</span>'
-    +'<span class="card-badges">'+badgesHtml(disp||t)+"</span></span>"
+    +'<span class="card-top"><span class="card-ico">'+iqToolIconHtml(disp||t,c?c.icon:"")+'</span>'
+    +'<span class="card-badges">'+badgesHtml(disp||t)
+    +(disMsg?'<span class="badge disabled-badge">'+L("متوقفة مؤقتًا","Temporarily off")+"</span>":"")
+    +"</span></span>"
     +'<span class="t">'+esc(toolTitle(disp||t))+"</span>"
-    +'<span class="d">'+esc((disp||t).desc)+"</span>"
-    +'<span class="go">'+L("استخدم الأداة","Use tool")+svgIcon(LANG==="en"?UI_ICONS.arrowLtr:UI_ICONS.arrow,2.2)+"</span></button></div>";
+    +'<span class="d">'+esc(disMsg||(disp||t).desc)+"</span>"
+    +'<span class="go">'+(disMsg?L("غير متاحة حاليًا","Unavailable now"):L("استخدم الأداة","Use tool"))
+    +svgIcon(LANG==="en"?UI_ICONS.arrowLtr:UI_ICONS.arrow,2.2)+"</span></button></div>";
 }
 function bindCards(root){
   if(!root)return;
@@ -3054,19 +3341,20 @@ function renderHome(){
       +esc(L(g.title[0],g.title[1]))+'</span><span class="cc-d">'+esc(L(g.desc[0],g.desc[1]))+'</span></span>'
       +'<span class="cc-n">'+fmt(n)+" "+L("أداة","tools")+"</span></a>";
   }).join("");
-  html+='<section class="home-sec"><div class="cat-head"><div class="cat-ico">'+svgIcon(UI_ICONS.all)
+  var blocks={};
+  blocks.categories='<section class="home-sec"><div class="cat-head"><div class="cat-ico">'+svgIcon(UI_ICONS.all)
     +'</div><div class="sec-tx"><h2>'+L("تصنيفات الأدوات","Tool categories")+"</h2><p>"
     +L("اختار تصنيفًا وهنعرض لك أدواته.","Pick a category to see its tools.")
     +'</p></div></div><div class="cat-grid">'+catCards+"</div></section>";
   /* featured: admin-chosen (tool_settings.featured), else honest default set */
   var featIds=Object.keys(iqFeatured).sort(function(a,b){return iqFeatured[a]-iqFeatured[b];});
   var featured=featIds.length?featIds.slice(0,8):HOME_CHOSEN.slice(0,8);
-  html+=homeSec(UI_ICONS.fav,
+  blocks.featured=homeSec(UI_ICONS.fav,
     L("أدوات مميزة","Featured tools"),
     featIds.length?L("مختارة من إدارة المنصة.","Chosen by the platform admin.")
                   :L("اخترناها لك كنقطة بداية.","Hand-picked as a starting point."),
-    homeCards(featured),"#d97706",null);
-  html+='<p style="text-align:center;margin:6px 0 26px"><a class="cta primary" href="tools.html" '
+    homeCards(featured),"#d97706",null)
+    +'<p style="text-align:center;margin:6px 0 26px"><a class="cta primary" href="tools.html" '
     +'style="text-decoration:none;display:inline-block;padding:12px 26px;border-radius:12px">'
     +L("عرض جميع الأدوات","View all tools")+"</a></p>";
   /* short honest benefits */
@@ -3078,16 +3366,28 @@ function renderHome(){
     [UI_ICONS.phone,L("خفيف على الموبايل","Light on mobile"),
      L("المكتبات التقيلة بتتحمل بس لما تفتح أداة محتاجاها وبموافقتك.","Heavy libraries load only when a tool needs them, with your consent.")]
   ];
-  html+='<section class="home-sec"><div class="feat-grid">'
+  blocks.benefits='<section class="home-sec"><div class="feat-grid">'
     +feats.map(function(f){
       return '<div class="feat"><div class="card-ico">'+svgIcon(f[0])+"</div><b>"+esc(f[1])
         +"</b><p>"+esc(f[2])+"</p></div>";
     }).join("")+"</div></section>";
-  html+='<section class="privacy-line"><div class="card-ico">'+svgIcon(UI_ICONS.shield)+"</div><p><b>"
+  blocks.privacy='<section class="privacy-line"><div class="card-ico">'+svgIcon(UI_ICONS.shield)+"</div><p><b>"
     +L("خصوصيتك: ","Your privacy: ")+"</b>"
     +L("بنستخدم إحصائيات استخدام عامة ومجهولة لتحسين المنصة، من غير ربطها بحسابك أو بملفاتك.",
         "We use general, anonymous usage statistics to improve the platform, without linking them to your account or files.")
-    +'</p><button type="button" data-modal="privacyModal">'+L("سياسة الخصوصية","Privacy policy")+"</button></section>";
+    +'</p><button type="button" data-modal="privacyModal" data-content="privacy">'+L("سياسة الخصوصية","Privacy policy")+"</button></section>";
+  var blockKeys=["categories","featured","benefits","privacy"];
+  if(iqHomeSections){
+    var defaultOrder={categories:0,featured:1,benefits:2,privacy:3};
+    blockKeys=blockKeys.filter(function(k){
+      return !iqHomeSections[k]||iqHomeSections[k].visible;
+    }).sort(function(a,b){
+      var oa=iqHomeSections[a]?iqHomeSections[a].order:defaultOrder[a];
+      var ob=iqHomeSections[b]?iqHomeSections[b].order:defaultOrder[b];
+      return oa-ob||defaultOrder[a]-defaultOrder[b];
+    });
+  }
+  html+=blockKeys.map(function(k){return blocks[k]||"";}).join("");
   box.innerHTML=html;
   bindCards(box);
 }
@@ -3284,6 +3584,13 @@ function openTool(id,keepScroll){
   var r=resolveTool(id);
   if(!r)return;
   var t=r.tool,tab=r.tab;
+  if(iqMaintenance&&!iqIsAdminSession()){
+    toast(iqMaintenance.message||
+      L("الموقع في وضع الصيانة حاليًا، هنرجع قريب إن شاء الله.","Under maintenance."));
+    return;
+  }
+  var disMsg=iqDisabledMsg(id)||iqDisabledMsg(t.id)||iqDisabledMsg(tab.id);
+  if(disMsg){toast(disMsg);return;}
   current=tab;currentHub=t.tabs?t:null;stopTimer();setBusy(false);
   recordRecent(tab.id);
   iqReportToolUse(tab.id);
@@ -3302,7 +3609,7 @@ function openTool(id,keepScroll){
     el.addEventListener("click",function(){selectCat(el.getAttribute("data-crumb"));});
   });
   var ico=$("toolIco");
-  ico.innerHTML=svgIcon(c?c.icon:"");
+  ico.innerHTML=iqToolIconHtml(iqToolIcon[tab.id]?tab:t,c?c.icon:"");
   ico.style.setProperty("--cc",catColor(t.cat));
   ico.parentElement.style.setProperty("--cc",catColor(t.cat));
   $("toolBadges").innerHTML=badgesHtml(t)
@@ -5552,6 +5859,8 @@ $("backBtn").addEventListener("click",function(){closeTool();});
 $("brandBtn").addEventListener("click",goHome);
 $("navHome").addEventListener("click",goHome);
 document.addEventListener("click",function(e){
+  var cp=e.target.closest("[data-content]");
+  if(cp){iqOpenContentPage(cp.getAttribute("data-content"),cp.getAttribute("data-modal"));return;}
   var m=e.target.closest("[data-modal]");
   if(m){var d=$(m.getAttribute("data-modal"));if(d&&d.showModal)d.showModal();return;}
   var cl=e.target.closest("[data-close]");
@@ -5792,7 +6101,7 @@ var UI_TEXT={
   dropHint:"تقدر تسحب ملفك وتفلته هنا بدل ما تدوّر عليه. الملف بيتمعالج على جهازك ومش بيتبعت لأي خادم.",
   footBrand:"أدوات القيصر",
   footText:"منصة أدوات رقمية عربية مجانية فيها 48 أداة تضم 163 وظيفة، منها أدوات ذكاء اصطناعي. ملفاتك في الأدوات المحلية تُعالج داخل متصفحك ولا تُرفع إلى أي خادم، أما نصوص أدوات الذكاء الاصطناعي فتُرسَل لخدمة الذكاء الاصطناعي لتوليد الرد.",footCatsTitle:"أقسام الأدوات",footLinksTitle:"روابط مهمة",
-  footAbout:"من نحن",footPrivacy:"سياسة الخصوصية",footTerms:"شروط الاستخدام",
+  footAbout:"من نحن",footPrivacy:"سياسة الخصوصية",footTerms:"شروط الاستخدام",footContact:"تواصل معنا",footFaq:"الأسئلة الشائعة",
   footNote:"النتائج إرشادية، راجعها قبل الاعتماد عليها في قرارات مهمة.",
   langBtn:"EN"},
  en:{brandName:"Al Qaisar Tools",brandTag:"Arabic Digital Tools Platform",
@@ -5806,7 +6115,7 @@ var UI_TEXT={
   dropHint:"You can drag & drop your file here. It is processed on your device and never sent to a server.",
   footBrand:"Al Qaisar Tools",
   footText:"A free Arabic digital tools platform with 48 tools and 163 functions, including AI tools. Your files in the local tools are processed in your browser and never uploaded; text in the AI tools is sent to the AI service to generate the reply.",footCatsTitle:"Tool categories",footLinksTitle:"Important links",
-  footAbout:"About us",footPrivacy:"Privacy policy",footTerms:"Terms of use",
+  footAbout:"About us",footPrivacy:"Privacy policy",footTerms:"Terms of use",footContact:"Contact us",footFaq:"FAQ",
   footNote:"Results are indicative — review them before important decisions.",
   langBtn:"عربي"}
 };
@@ -5828,6 +6137,7 @@ function applyLang(){
   });
   syncThemeBtn();
   iqRenderAuth();
+  iqApplySiteText();
   renderSidebar();renderCatalog();
   if(current){iqSuppressToolUse=true;try{openTool(current.id);}finally{iqSuppressToolUse=false;}}
 }

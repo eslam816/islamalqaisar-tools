@@ -126,6 +126,21 @@
     return fallback || "حصلت مشكلة، راجع البيانات وجرّب تاني.";
   }
 
+  /* الأدوار الستة + القديم "admin" للتوافق. العرض فقط — الخادم يحسم الصلاحيات. */
+  var ROLES = ["super_admin", "content_admin", "users_admin", "stats_admin", "moderator", "user"];
+  var ADMIN_ROLES = ["super_admin", "content_admin", "users_admin", "stats_admin", "moderator", "admin"];
+  function isAdminRole(role) { return ADMIN_ROLES.indexOf(role) > -1; }
+  function hasPermission(user, perm) {
+    if (!user || !perm) return false;
+    if (user.role === "super_admin" || user.role === "admin") return true;
+    var list = user.permissions;
+    if (!Array.isArray(list)) return false;
+    return list.some(function (x) {
+      x = String(x);
+      return x === "*" || x === perm || x.indexOf(perm) > -1;
+    });
+  }
+
   function logout(redirectTo) {
     var done = function () {
       clearSession();
@@ -147,6 +162,10 @@
     sessionFrom: sessionFrom,
     userFrom: userFrom,
     errorText: errorText,
-    logout: logout
+    logout: logout,
+    ROLES: ROLES,
+    ADMIN_ROLES: ADMIN_ROLES,
+    isAdminRole: isAdminRole,
+    hasPermission: hasPermission
   };
 })();

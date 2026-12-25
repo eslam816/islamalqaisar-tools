@@ -90,6 +90,23 @@
       <p class="note">الأدوات مفتوحة للجميع من غير حساب — الحساب اختياري.</p>
     </div>
 
+    <!-- خطوة التحقق بخطوتين (TOTP / كود استرداد) -->
+    <div id="totpView" class="hidden">
+      <h1>التحقق بخطوتين</h1>
+      <p class="sub">حسابك محمي بالتحقق بخطوتين. اكتب الكود المكوّن من 6 أرقام
+        من تطبيق المصادقة، أو كود استرداد من اللي حفظتهم وقت التفعيل.</p>
+      <form id="totpForm">
+        <label for="totpCode">كود التحقق أو كود الاسترداد</label>
+        <input type="text" id="totpCode" class="otp-input" autocomplete="one-time-code"
+               autocapitalize="characters" spellcheck="false" required />
+        <button type="submit" id="totpBtn">تأكيد ودخول</button>
+        <p class="error" id="totpError" role="alert"></p>
+      </form>
+      <p class="note">الكود بيتغيّر كل 30 ثانية — لو اترفض، استنى الكود اللي بعده وجرّب تاني.
+        كود الاسترداد بيشتغل مرة واحدة بس.</p>
+      <a class="back" href="#" id="totpBack">رجوع لتسجيل الدخول</a>
+    </div>
+
     <!-- استعادة كلمة السر: خطوة البريد -->
     <div id="forgotView" class="hidden">
       <h1>استعادة كلمة السر</h1>
@@ -137,12 +154,12 @@
   var A = window.IQAuth;
   function $(id) { return document.getElementById(id); }
   function show(viewId) {
-    ["loginView", "forgotView", "resetView"].forEach(function (id) {
+    ["loginView", "totpView", "forgotView", "resetView"].forEach(function (id) {
       $(id).classList.toggle("hidden", id !== viewId);
     });
   }
   function goHome(user) {
-    window.location.href = user && user.role === "admin" ? "dashboard.html" : "index.html";
+    window.location.href = user && A.isAdminRole(user.role) ? "dashboard.html" : "index.html";
   }
 
   /* لو فيه جلسة صالحة أصلًا، ادخل على طول */
@@ -153,21 +170,38 @@
     }).catch(function () { /* التوكن انتهى واتمسح في auth.js — خليك في الدخول */ });
   }
 
+  var loginBusy = false;
+  var pendingLogin = null; /* {email, password} أثناء خطوة TOTP — في الذاكرة فقط */
+  function finishLogin(data) {
+    var session = A.sessionFrom(data);
+    if (!session) throw new Error("no-session");
+    pendingLogin = null;
+    A.saveSession(session.token, session.user, $("remember").checked);
+    goHome(session.user);
+  }
+  function tryLogin(body) {
+    return A.api("/api/login", { method: "POST", auth: false, body: body });
+  }
+
   $("loginForm").addEventListener("submit", function (event) {
     event.preventDefault();
+    if (loginBusy) return;
+    loginBusy = true;
     var btn = $("loginBtn");
     btn.disabled = true;
+    btn.textContent = "جاري الدخول…";
     $("loginError").textContent = "";
     $("loginOk").classList.add("hidden");
-    A.api("/api/login", {
-      method: "POST", auth: false,
-      body: { email: $("email").value.trim(), password: $("password").value }
-    }).then(function (data) {
-      var session = A.sessionFrom(data);
-      if (!session) throw new Error("no-session");
-      A.saveSession(session.token, session.user, $("remember").checked);
-      goHome(session.user);
-    }).catch(function (err) {
+    var creds = { email: $("email").value.trim(), password: $("password").value };
+    tryLogin(creds).then(finishLogin).catch(function (err) {
+      if (err && err.status === 403 && err.data && err.data.needsTotp) {
+        pendingLogin = creds;
+        $("totpCode").value = "";
+        $("totpError").textContent = "";
+        show("totpView");
+        $("totpCode").focus();
+        return;
+      }
       $("loginError").textContent = err && err.status === 401
         ? "البريد أو كلمة السر غير صحيحة."
         : err && err.data && err.data.needsVerification
@@ -175,7 +209,62 @@
           : err && err.status === 403
             ? "الحساب ده موقوف حاليًا، تواصل مع صاحب الموقع."
             : A.errorText(err, "تعذر تسجيل الدخول، راجع البيانات وجرّب تاني.");
+    }).then(function () {
+      loginBusy = false;
       btn.disabled = false;
+      btn.textContent = "دخول";
+    });
+  });
+
+  /* خطوة TOTP: إعادة إرسال نفس بيانات الدخول + totpCode (أو كود استرداد) */
+  var totpBusy = false;
+  $("totpBack").addEventListener("click", function (e) {
+    e.preventDefault();
+    pendingLogin = null;
+    $("totpCode").value = "";
+    show("loginView");
+    $("password").focus();
+  });
+  $("totpForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (totpBusy) return;
+    if (!pendingLogin) {
+      $("totpError").textContent = "انتهت خطوة التحقق، سجّل دخولك من الأول.";
+      show("loginView");
+      return;
+    }
+    var code = $("totpCode").value.trim().replace(/\s+/g, "");
+    if (!code) {
+      $("totpError").textContent = "اكتب كود التحقق أو كود الاسترداد الأول.";
+      return;
+    }
+    totpBusy = true;
+    var btn = $("totpBtn");
+    btn.disabled = true;
+    btn.textContent = "جاري التحقق…";
+    $("totpError").textContent = "";
+    tryLogin({
+      email: pendingLogin.email, password: pendingLogin.password, totpCode: code
+    }).then(finishLogin).catch(function (err) {
+      if (err && err.data && err.data.needsTotp) {
+        $("totpError").textContent =
+          "الكود غير صحيح أو انتهت صلاحيته — اكتب الكود الحالي من تطبيق المصادقة وجرّب تاني.";
+        $("totpCode").value = "";
+        $("totpCode").focus();
+      } else if (err && err.status === 401) {
+        pendingLogin = null;
+        show("loginView");
+        $("loginError").textContent = "البريد أو كلمة السر غير صحيحة، سجّل دخولك من الأول.";
+      } else if (err && err.status === 403) {
+        $("totpError").textContent = "الحساب ده موقوف حاليًا، تواصل مع صاحب الموقع.";
+      } else {
+        $("totpError").textContent =
+          A.errorText(err, "تعذر إتمام التحقق، راجع الكود وجرّب تاني.");
+      }
+    }).then(function () {
+      totpBusy = false;
+      btn.disabled = false;
+      btn.textContent = "تأكيد ودخول";
     });
   });
 
@@ -263,8 +352,10 @@
     });
   });
 
+  var resetBusy = false;
   $("resetForm").addEventListener("submit", function (event) {
     event.preventDefault();
+    if (resetBusy) return;
     var code = $("resetCode").value.trim();
     var pass = $("newPassword").value;
     if (!/^[0-9]{6}$/.test(code)) {
@@ -275,6 +366,7 @@
       $("resetError").textContent = "كلمتا السر غير متطابقتين.";
       return;
     }
+    resetBusy = true;
     var btn = $("resetBtn");
     btn.disabled = true;
     $("resetError").textContent = "";
@@ -293,6 +385,8 @@
       $("resetError").textContent = err && (err.status === 400 || err.status === 401)
         ? "الرمز غير صحيح أو انتهت صلاحيته، اطلب رمز جديد وجرّب تاني."
         : A.errorText(err, "تعذر تغيير كلمة السر، جرّب تاني.");
+    }).then(function () {
+      resetBusy = false;
       btn.disabled = false;
     });
   });

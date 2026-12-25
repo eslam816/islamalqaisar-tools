@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.sheetjs.com; connect-src 'self' https://islamalqaisar-auth.es349711.workers.dev https://cdn.sheetjs.com; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.sheetjs.com https://cdnjs.cloudflare.com; connect-src 'self' https://islamalqaisar-auth.es349711.workers.dev https://cdn.sheetjs.com; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="color-scheme" content="light dark" />
@@ -102,6 +102,53 @@
   .token-box code{ display:block; direction:ltr; text-align:left; word-break:break-all;
     font-size:.92rem; margin:8px 0; }
   .center-card{ max-width:460px; margin:10vh auto 0; text-align:center; }
+  .dash-nav{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .dash-nav button{ background:var(--surface2); color:var(--ink); border:1px solid var(--line);
+    padding:7px 14px; font-size:.9rem; }
+  .dash-nav button.active{ background:var(--brand); color:#fff; border-color:var(--brand); }
+  .dash-search{ flex:1; min-width:180px; }
+  .perm-hidden{ display:none !important; }
+  select{ padding:9px 10px; font-size:.95rem; border:1px solid var(--line); border-radius:10px;
+    background:var(--bg); color:var(--ink); font-family:inherit; }
+  input[type="datetime-local"], input[type="url"], input[type="email"], input[type="search"]{
+    padding:10px 12px; font-size:.98rem; border:1px solid var(--line); border-radius:10px;
+    background:var(--bg); color:var(--ink); font-family:inherit; }
+  .warn-box{ border:1px solid var(--accent); background:var(--surface2); border-radius:12px;
+    padding:12px 14px; margin:0 0 14px; font-weight:700; }
+  .preview{ border:1px dashed var(--brand); border-radius:12px; padding:14px; margin-top:16px;
+    background:var(--bg); }
+  .preview .pv-announce{ background:var(--accent); color:#3a2703; border-radius:8px;
+    padding:8px 12px; font-weight:700; text-align:center; margin-bottom:10px; }
+  .preview .pv-maint{ background:var(--danger); color:#fff; border-radius:8px;
+    padding:8px 12px; font-weight:700; text-align:center; margin-bottom:10px; }
+  .preview h4{ margin:4px 0; font-size:1.15rem; }
+  .preview p{ margin:4px 0; color:var(--muted); }
+  .preview .pv-foot{ border-top:1px solid var(--line); margin-top:12px; padding-top:10px;
+    font-size:.9rem; }
+  .preview .pv-social a{ margin-left:12px; }
+  .content-preview{ border:1px dashed var(--line); border-radius:12px; padding:14px;
+    margin-top:12px; background:var(--bg); max-height:340px; overflow:auto; }
+  .codes-box{ background:var(--surface2); border:1px dashed var(--danger); border-radius:12px;
+    padding:14px; margin-top:14px; }
+  .codes-box code{ display:block; direction:ltr; text-align:left; font-size:1rem;
+    letter-spacing:.08em; margin:4px 0; }
+  .qr-box{ display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start; margin-top:12px; }
+  .qr-box .qr-img{ background:#fff; padding:10px; border-radius:12px; border:1px solid var(--line); }
+  .secret-text{ direction:ltr; text-align:left; word-break:break-all; font-size:1.05rem;
+    letter-spacing:.12em; font-weight:700; }
+  .modal-overlay{ position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:200;
+    display:flex; align-items:center; justify-content:center; padding:16px; }
+  .modal-box{ background:var(--surface); color:var(--ink); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:22px; max-width:440px; width:100%; }
+  .modal-box h3{ margin-top:0; }
+  .modal-actions{ display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
+  .home-sec-row{ display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    padding:8px 0; border-bottom:1px solid var(--line); }
+  .home-sec-row .hs-name{ flex:1; min-width:160px; font-weight:700; }
+  .home-sec-row input[type="number"]{ width:84px; }
+  .switch-row{ display:flex; align-items:center; gap:10px; margin-top:14px; font-weight:700;
+    cursor:pointer; }
+  .switch-row input{ width:20px; height:20px; accent-color:var(--brand); }
 </style>
 </head>
 <body>
@@ -129,6 +176,16 @@
     <div class="alert hidden" id="errorsAlert" role="alert"></div>
 
     <div class="card">
+      <div class="dash-nav" id="dashNav" role="navigation" aria-label="أقسام اللوحة"></div>
+      <div style="margin-top:12px">
+        <input type="search" id="dashSearch" class="dash-search" style="width:100%"
+               placeholder="دوّر في أقسام اللوحة… مثال: أمان، إعلان، مستخدمين، نسخ احتياطي"
+               aria-label="بحث في أقسام اللوحة" />
+      </div>
+      <p class="note">الأقسام اللي مش من صلاحياتك مخفية هنا للعرض فقط — الحسم النهائي عند الخادم.</p>
+    </div>
+
+    <div class="card dash-sec" data-sec="stats">
       <h3>الفترة</h3>
       <div class="periods" id="periods">
         <button type="button" data-period="today">اليوم</button>
@@ -150,9 +207,9 @@
       <span class="note" id="exportNote"></span>
     </div>
 
-    <div class="grid" id="cards"></div>
+    <div class="grid dash-sec" data-sec="stats" id="cards"></div>
 
-    <div class="card chart-wrap">
+    <div class="card chart-wrap dash-sec" data-sec="stats">
       <h3>الزيارات واستخدامات الأدوات يوم بيوم</h3>
       <div class="legend">
         <span><span class="swatch" style="background:var(--brand)"></span>زيارات</span>
@@ -162,7 +219,7 @@
       <p class="empty hidden" id="chartEmpty">لا بيانات بعد في الفترة دي</p>
     </div>
 
-    <div class="cols">
+    <div class="cols dash-sec" data-sec="stats">
       <div class="card"><h3>الدول</h3><div id="byCountry"></div></div>
       <div class="card"><h3>الأجهزة</h3><div id="byDevice"></div></div>
       <div class="card"><h3>أكتر الصفحات</h3><div id="byPage"></div></div>
@@ -176,14 +233,111 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card dash-sec" data-sec="stats">
       <h3>أخطاء حديثة</h3>
       <div class="table-scroll" id="recentErrors"></div>
     </div>
 
-    <div class="card">
+    <div class="card dash-sec" data-sec="security">
+      <h3>أمان المدير — التحقق بخطوتين (2FA)</h3>
+      <p id="totpStatus">جاري جلب حالة التحقق بخطوتين…</p>
+      <p class="error" id="totpError" role="alert"></p>
+
+      <form id="totpSetupForm">
+        <label for="totpSetupPassword">كلمة سر حسابك (لتوليد سر التحقق)</label>
+        <input type="password" id="totpSetupPassword" autocomplete="current-password"
+               style="width:100%;max-width:420px" />
+        <div style="margin-top:12px">
+          <button type="submit" id="totpSetupBtn">تفعيل التحقق بخطوتين</button>
+        </div>
+      </form>
+
+      <div id="totpEnroll" class="hidden">
+        <p class="note">امسح رمز QR بتطبيق المصادقة (Google Authenticator أو غيره)،
+          أو اكتب السر يدويًا. السر ده بيظهر مرة واحدة — ما تشاركهوش مع حد.</p>
+        <div class="qr-box">
+          <div class="qr-img" id="totpQr" aria-label="رمز QR لإعداد التحقق بخطوتين"></div>
+          <div style="flex:1;min-width:220px">
+            <label style="margin-top:0">السر (إدخال يدوي)</label>
+            <p class="secret-text" id="totpSecret"></p>
+            <div class="actions">
+              <button type="button" class="small ghost" id="copySecretBtn">نسخ السر</button>
+              <a id="totpOtpauth" href="#" rel="noopener">فتح في تطبيق المصادقة</a>
+            </div>
+          </div>
+        </div>
+        <form id="totpEnableForm">
+          <label for="totpEnableCode">الكود المكوّن من 6 أرقام من التطبيق (للتأكيد)</label>
+          <input type="text" id="totpEnableCode" inputmode="numeric" autocomplete="one-time-code"
+                 pattern="[0-9]{6}" maxlength="6" dir="ltr"
+                 style="text-align:center;letter-spacing:.4em;max-width:260px;width:100%" />
+          <div style="margin-top:12px">
+            <button type="submit" id="totpEnableBtn">تأكيد التفعيل</button>
+            <button type="button" class="ghost" id="totpCancelBtn">إلغاء</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="codes-box hidden" id="recoveryBox">
+        <strong>أكواد الاسترداد — تظهر مرة واحدة بس:</strong>
+        <p class="note" style="margin-top:4px">احفظها في مكان آمن بره الموبايل.
+          كل كود بيشتغل مرة واحدة لو ضاع تطبيق المصادقة. بعد ما تقفل الصندوق ده
+          مش هتظهر تاني.</p>
+        <div id="recoveryCodes"></div>
+        <div class="actions" style="margin-top:10px">
+          <button type="button" class="small" id="downloadCodesBtn">تنزيل الأكواد (TXT)</button>
+          <button type="button" class="small ghost" id="copyCodesBtn">نسخ الكل</button>
+          <button type="button" class="small ghost" id="hideCodesBtn">حفظتها — إخفاء</button>
+        </div>
+      </div>
+
+      <form id="totpDisableForm" class="hidden">
+        <h3 style="margin-top:22px">تعطيل التحقق بخطوتين</h3>
+        <p class="warn-box">التعطيل بيقلل أمان حساب المدير. لازم كلمة السر + كود حالي
+          من التطبيق (أو كود استرداد).</p>
+        <div class="form-grid">
+          <div>
+            <label for="totpDisablePassword">كلمة السر</label>
+            <input type="password" id="totpDisablePassword" autocomplete="current-password"
+                   style="width:100%" />
+          </div>
+          <div>
+            <label for="totpDisableCode">كود التحقق أو كود استرداد</label>
+            <input type="text" id="totpDisableCode" autocomplete="one-time-code"
+                   dir="ltr" style="width:100%;text-align:left" />
+          </div>
+        </div>
+        <button type="submit" class="danger" id="totpDisableBtn" style="margin-top:14px">
+          تعطيل التحقق بخطوتين</button>
+      </form>
+
+      <h3 style="margin-top:26px">جلساتي</h3>
+      <p class="note" style="margin-top:0">الأجهزة/المتصفحات اللي حسابك داخل منها دلوقتي.
+        لو شفت جلسة مش بتاعتك، ألغيها وغيّر كلمة سرك فورًا.</p>
+      <p class="error" id="sessionsError" role="alert"></p>
+      <div class="table-scroll" id="mySessionsTable"></div>
+      <div class="actions" style="margin-top:12px">
+        <button type="button" class="ghost" id="revokeOthersBtn">إلغاء كل الجلسات عدا الحالية</button>
+        <button type="button" class="danger" id="revokeAllBtn">إلغاء كل الجلسات بما فيها الحالية</button>
+      </div>
+
+      <label class="switch-row" for="securityAlerts">
+        <input type="checkbox" id="securityAlerts" />
+        تنبيهات الأمان (إشعار عند أحداث أمنية مهمة على الحساب/الموقع)
+      </label>
+      <p class="ok hidden" id="securityAlertsOk"></p>
+    </div>
+
+    <div class="card dash-sec" data-sec="users">
       <h3>إدارة المستخدمين</h3>
+      <form id="userSearchForm" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <input type="search" id="userSearch" placeholder="ابحث بالاسم أو البريد…"
+               aria-label="بحث في المستخدمين" style="flex:1;min-width:200px" />
+        <button type="submit" id="userSearchBtn">بحث</button>
+        <button type="button" class="ghost" id="userSearchClear">عرض الكل</button>
+      </form>
       <p class="error" id="usersError" role="alert"></p>
+      <p class="ok hidden" id="usersOk"></p>
       <div class="table-scroll" id="usersTable"></div>
       <div class="token-box hidden" id="resetTokenBox">
         <strong>رابط/توكن الاستعادة — يظهر مرة واحدة بس:</strong>
@@ -193,10 +347,19 @@
         <p class="note">ابعته للمستخدم بنفسك من قناة آمنة، وبعد ما تقفل الصندوق ده مش هيظهر تاني —
           لو ضاع، ولّد واحد جديد.</p>
       </div>
+      <div id="userLogBox" class="hidden" style="margin-top:18px">
+        <h3 id="userLogTitle">سجل إجراءات المستخدم</h3>
+        <p class="error" id="userLogError" role="alert"></p>
+        <div class="table-scroll" id="userLogTable"></div>
+        <button type="button" class="small ghost" id="userLogClose" style="margin-top:10px">إغلاق السجل</button>
+      </div>
     </div>
 
-    <div class="card">
+    <div class="card dash-sec" data-sec="tools">
       <h3>إدارة الأدوات</h3>
+      <p class="warn-box">تنبيه صريح: إضافة أداة هنا بيانات عرض فقط ولا تعمل وظيفة جديدة بلا كود —
+        الأداة لازم تكون موجودة أصلًا في كود الموقع، وهنا بتتحكم في عرضها بس
+        (الاسم/الأيقونة/الوصف/التصنيف/الكلمات/الإخفاء/التعطيل).</p>
       <p class="note" style="margin:0 0 6px">الإعداد بيُطبّق عند تحميل الموقع،
         ولو تعذر جلب الإعدادات الموقع بيشتغل بالوضع الافتراضي (fallback) من غير ما يقف.</p>
       <form id="toolForm">
@@ -218,8 +381,42 @@
             </label>
           </div>
         </div>
+        <div class="form-grid">
+          <div>
+            <label for="toolName">اسم العرض (اختياري — يغيّر الاسم الظاهر)</label>
+            <input type="text" id="toolName" maxlength="120" style="width:100%" />
+          </div>
+          <div>
+            <label for="toolIcon">الأيقونة (إيموجي أو مسار SVG يبدأ بـ M)</label>
+            <input type="text" id="toolIcon" maxlength="300" style="width:100%" />
+          </div>
+          <div>
+            <label for="toolCategory">التصنيف (معرّف قسم موجود، أو اسم قسم جديد)</label>
+            <input type="text" id="toolCategory" list="toolCatList" maxlength="60" style="width:100%" />
+            <datalist id="toolCatList">
+              <option value="ai"></option><option value="money"></option>
+              <option value="time"></option><option value="text"></option>
+              <option value="media"></option><option value="units"></option>
+              <option value="health"></option><option value="study"></option>
+              <option value="pdf"></option><option value="data"></option>
+              <option value="video"></option><option value="web"></option>
+              <option value="business"></option><option value="advanced"></option>
+            </datalist>
+          </div>
+          <div>
+            <label for="toolKeywords">كلمات بحث إضافية (مفصولة بمسافات)</label>
+            <input type="text" id="toolKeywords" maxlength="300" style="width:100%" />
+          </div>
+        </div>
         <label for="toolDesc">وصف مخصص (اختياري)</label>
         <input type="text" id="toolDesc" maxlength="300" style="width:100%" />
+        <label class="switch-row" for="toolDisabled">
+          <input type="checkbox" id="toolDisabled" />
+          الأداة معطّلة مؤقتًا (تظهر للزوار لكن ما تتفتحش)
+        </label>
+        <label for="toolDisabledMsg">رسالة التعطيل اللي هتظهر للزائر</label>
+        <input type="text" id="toolDisabledMsg" maxlength="300" style="width:100%"
+               placeholder="مثال: الأداة دي في الصيانة دلوقتي، جرّب تاني قريب." />
         <button type="submit" id="toolSaveBtn" style="margin-top:16px">حفظ إعداد الأداة</button>
         <p class="error" id="toolError" role="alert"></p>
         <p class="ok hidden" id="toolOk"></p>
@@ -228,18 +425,156 @@
       <div class="table-scroll" id="toolsTable"></div>
     </div>
 
-    <div class="card">
-      <h3>إعدادات الموقع</h3>
+    <div class="card dash-sec" data-sec="settings">
+      <h3>إعدادات الموقع (CMS)</h3>
       <form id="settingsForm">
-        <label for="announcement">إعلان الموقع (يظهر للزوار — سيبه فاضي لإخفائه)</label>
+        <div class="form-grid">
+          <div>
+            <label for="setSiteName">اسم الموقع</label>
+            <input type="text" id="setSiteName" maxlength="80" style="width:100%" />
+          </div>
+          <div>
+            <label for="setSiteDesc">وصف الموقع (وصف تعريفي/SEO)</label>
+            <input type="text" id="setSiteDesc" maxlength="300" style="width:100%" />
+          </div>
+          <div>
+            <label for="setHeroTitle">عنوان الواجهة (Hero)</label>
+            <input type="text" id="setHeroTitle" maxlength="120" style="width:100%" />
+          </div>
+          <div>
+            <label for="setCopyright">نص الحقوق (الفوتر)</label>
+            <input type="text" id="setCopyright" maxlength="160" style="width:100%"
+                   placeholder="© إسلام القيصر — جميع الحقوق محفوظة" />
+          </div>
+        </div>
+        <label for="setHeroText">نص الواجهة (Hero)</label>
+        <textarea id="setHeroText" maxlength="500"></textarea>
+        <label for="setFooterText">نص الفوتر</label>
+        <textarea id="setFooterText" maxlength="600"></textarea>
+
+        <h3 style="margin-top:22px">روابط التواصل الاجتماعي</h3>
+        <div class="form-grid">
+          <div><label for="socialFacebook">فيسبوك</label>
+            <input type="url" id="socialFacebook" dir="ltr" style="width:100%;text-align:left" placeholder="https://…" /></div>
+          <div><label for="socialYoutube">يوتيوب</label>
+            <input type="url" id="socialYoutube" dir="ltr" style="width:100%;text-align:left" placeholder="https://…" /></div>
+          <div><label for="socialTiktok">تيك توك</label>
+            <input type="url" id="socialTiktok" dir="ltr" style="width:100%;text-align:left" placeholder="https://…" /></div>
+          <div><label for="socialInstagram">إنستجرام</label>
+            <input type="url" id="socialInstagram" dir="ltr" style="width:100%;text-align:left" placeholder="https://…" /></div>
+          <div><label for="socialX">إكس (تويتر)</label>
+            <input type="url" id="socialX" dir="ltr" style="width:100%;text-align:left" placeholder="https://…" /></div>
+          <div><label for="socialTelegram">تيليجرام</label>
+            <input type="url" id="socialTelegram" dir="ltr" style="width:100%;text-align:left" placeholder="https://…" /></div>
+          <div><label for="socialWhatsapp">واتساب</label>
+            <input type="url" id="socialWhatsapp" dir="ltr" style="width:100%;text-align:left" placeholder="https://…" /></div>
+          <div><label for="socialEmail">بريد التواصل</label>
+            <input type="email" id="socialEmail" dir="ltr" style="width:100%;text-align:left" placeholder="name@example.com" /></div>
+        </div>
+
+        <h3 style="margin-top:22px">إعلان الموقع (بجدولة)</h3>
+        <label class="switch-row" for="annEnabled" style="margin-top:6px">
+          <input type="checkbox" id="annEnabled" /> الإعلان مفعّل
+        </label>
+        <label for="announcement">نص الإعلان (يظهر للزوار أعلى الموقع)</label>
         <textarea id="announcement" maxlength="500"></textarea>
-        <button type="submit" id="settingsSaveBtn" style="margin-top:14px">حفظ الإعدادات</button>
+        <div class="form-grid">
+          <div>
+            <label for="annStartsAt">يبدأ في (اختياري)</label>
+            <input type="datetime-local" id="annStartsAt" style="width:100%" />
+          </div>
+          <div>
+            <label for="annEndsAt">ينتهي في (اختياري)</label>
+            <input type="datetime-local" id="annEndsAt" style="width:100%" />
+          </div>
+        </div>
+        <p class="note">بره فترة الجدولة الإعلان ما بيظهرش للزوار حتى لو مفعّل هنا.</p>
+
+        <h3 style="margin-top:22px">التسجيل والصيانة</h3>
+        <label class="switch-row" for="registrationOpen" style="margin-top:6px">
+          <input type="checkbox" id="registrationOpen" checked />
+          التسجيل مفتوح (إنشاء حسابات جديدة) — إيقافه بيخفي زر «إنشاء حساب»
+        </label>
+        <label class="switch-row" for="maintenanceEnabled">
+          <input type="checkbox" id="maintenanceEnabled" />
+          وضع الصيانة (بانر للزوار + منع فتح الأدوات لغير المدير المسجل)
+        </label>
+        <label for="maintenanceMessage">رسالة الصيانة</label>
+        <textarea id="maintenanceMessage" maxlength="500"
+          placeholder="مثال: الموقع في صيانة قصيرة دلوقتي، هنرجع قريب إن شاء الله."></textarea>
+
+        <h3 style="margin-top:22px">أقسام الصفحة الرئيسية (إظهار وترتيب)</h3>
+        <div id="homeSectionsEditor"></div>
+
+        <div class="preview" id="settingsPreview" aria-label="معاينة حية قبل الحفظ">
+          <strong>معاينة حية (قبل الحفظ — مش منشورة لسه):</strong>
+          <div class="pv-maint hidden" id="pvMaint"></div>
+          <div class="pv-announce hidden" id="pvAnnounce"></div>
+          <h4 id="pvHeroTitle"></h4>
+          <p id="pvHeroText"></p>
+          <p id="pvSiteLine"></p>
+          <div class="pv-foot">
+            <p id="pvFooterText" style="margin:0"></p>
+            <p class="pv-social" id="pvSocial"></p>
+            <p id="pvCopyright" style="margin:0"></p>
+            <p id="pvFlags" style="margin:6px 0 0"></p>
+          </div>
+        </div>
+
+        <button type="submit" id="settingsSaveBtn" style="margin-top:16px">حفظ الإعدادات</button>
         <p class="error" id="settingsError" role="alert"></p>
         <p class="ok hidden" id="settingsOk"></p>
       </form>
     </div>
 
-    <div class="card">
+    <div class="card dash-sec" data-sec="content">
+      <h3>محرر صفحات المحتوى</h3>
+      <p class="note" style="margin-top:0">الصفحات دي بتتفتح للزوار من فوتر الموقع.
+        تقدر تكتب نص عادي (سطر فاضي = فقرة جديدة) أو HTML بسيط آمن —
+        أي أكواد خطرة بتتشال قبل العرض. لو الصفحة فاضية، الموقع بيعرض المحتوى الافتراضي.</p>
+      <div class="form-grid">
+        <div>
+          <label for="contentSlug">الصفحة</label>
+          <select id="contentSlug" style="width:100%">
+            <option value="about">من نحن</option>
+            <option value="privacy">سياسة الخصوصية</option>
+            <option value="terms">شروط الاستخدام</option>
+            <option value="contact">تواصل معنا</option>
+            <option value="faq">الأسئلة الشائعة</option>
+          </select>
+        </div>
+        <div>
+          <label for="contentTitle">عنوان الصفحة</label>
+          <input type="text" id="contentTitle" maxlength="160" style="width:100%" />
+        </div>
+      </div>
+      <label for="contentBody">محتوى الصفحة</label>
+      <textarea id="contentBody" style="min-height:200px"></textarea>
+      <strong style="display:block;margin-top:14px">معاينة:</strong>
+      <div class="content-preview" id="contentPreview"></div>
+      <button type="button" id="contentSaveBtn" style="margin-top:16px">حفظ الصفحة</button>
+      <p class="error" id="contentError" role="alert"></p>
+      <p class="ok hidden" id="contentOk"></p>
+    </div>
+
+    <div class="card dash-sec" data-sec="backup">
+      <h3>النسخ الاحتياطي والاستعادة</h3>
+      <p class="note" style="margin-top:0">النسخة الاحتياطية ملف JSON فيه إعدادات الموقع
+        والمحتوى وإعدادات الأدوات. العمليتين بيطلبوا تأكيد هويتك (كلمة سر أو كود تحقق).</p>
+      <div class="actions">
+        <button type="button" id="backupBtn">تنزيل نسخة احتياطية (JSON)</button>
+      </div>
+      <label for="restoreFile">استعادة من ملف نسخة احتياطية</label>
+      <input type="file" id="restoreFile" accept=".json,application/json" />
+      <p class="note" id="restoreSummary"></p>
+      <p class="warn-box">الاستعادة بتكتب فوق الإعدادات والمحتوى الحاليين — نزّل نسخة
+        احتياطية الأول لو عايز ترجع للوضع الحالي بعدين.</p>
+      <button type="button" class="danger" id="restoreBtn" disabled>استعادة النسخة دي</button>
+      <p class="error" id="backupError" role="alert"></p>
+      <p class="ok hidden" id="backupOk"></p>
+    </div>
+
+    <div class="card dash-sec" data-sec="security">
       <h3>تغيير كلمة سر المدير</h3>
       <form id="passwordForm">
         <div class="form-grid">
@@ -262,7 +597,7 @@
       </form>
     </div>
 
-    <div class="card">
+    <div class="card dash-sec" data-sec="log">
       <h3>سجل إجراءات المدير</h3>
       <p class="note" style="margin:0 0 6px">أحدث 100 إجراء إداري (حظر، ترقية، إعدادات، إعلان…) —
         السجل لا يحتوي كلمات سر ولا توكنات.</p>
@@ -270,6 +605,27 @@
       <div class="table-scroll" id="adminLogTable"></div>
     </div>
   </section>
+</div>
+
+<div class="modal-overlay hidden" id="stepUpModal" role="dialog" aria-modal="true"
+     aria-labelledby="stepUpTitle">
+  <div class="modal-box">
+    <h3 id="stepUpTitle">تأكيد هويتك</h3>
+    <p class="note" style="margin-top:0">العملية دي حساسة، فالخادم طالب تأكيد إضافي.
+      اكتب كلمة سر حسابك <strong>أو</strong> كود التحقق بخطوتين (أو كود استرداد).</p>
+    <form id="stepUpForm">
+      <label for="stepUpPassword">كلمة السر</label>
+      <input type="password" id="stepUpPassword" autocomplete="current-password" style="width:100%" />
+      <label for="stepUpCode">أو كود التحقق / الاسترداد</label>
+      <input type="text" id="stepUpCode" autocomplete="one-time-code" dir="ltr"
+             style="width:100%;text-align:left" />
+      <p class="error" id="stepUpError" role="alert"></p>
+      <div class="modal-actions">
+        <button type="submit" id="stepUpConfirmBtn">تأكيد وتنفيذ</button>
+        <button type="button" class="ghost" id="stepUpCancelBtn">إلغاء</button>
+      </div>
+    </form>
+  </div>
 </div>
 
 <script src="auth.js"></script>
@@ -291,6 +647,241 @@
 
   var me = null;
   var period = "30";
+
+  var ROLE_LABELS = {
+    super_admin: "مدير عام", content_admin: "مدير محتوى", users_admin: "مدير مستخدمين",
+    stats_admin: "مدير إحصائيات", moderator: "مشرف", user: "مستخدم", admin: "صاحب الموقع"
+  };
+  var SECTIONS = [
+    { key: "stats", title: "الإحصائيات", perm: "stats",
+      kw: "زيارات دول أجهزة أخطاء فترة تصدير رسم بياني" },
+    { key: "security", title: "أمان المدير", perm: null,
+      kw: "تحقق بخطوتين 2fa totp جلساتي كلمة سر تنبيهات أمان أكواد استرداد" },
+    { key: "users", title: "المستخدمون", perm: "users",
+      kw: "حظر دور حذف بحث سجل مستخدم ترقية" },
+    { key: "tools", title: "الأدوات", perm: "tools|content",
+      kw: "إخفاء تعطيل ترتيب مميزة أداة أيقونة تصنيف" },
+    { key: "settings", title: "إعدادات الموقع", perm: "settings|content",
+      kw: "cms إعلان صيانة تسجيل فوتر روابط تواصل أقسام رئيسية hero اسم الموقع" },
+    { key: "content", title: "صفحات المحتوى", perm: "content|settings",
+      kw: "من نحن خصوصية شروط تواصل أسئلة شائعة faq محرر" },
+    { key: "backup", title: "النسخ الاحتياطي", perm: "backup",
+      kw: "backup استعادة تنزيل json نسخة" },
+    { key: "log", title: "سجل الإجراءات", perm: "log|stats",
+      kw: "log إجراءات مدير تدقيق سجل" }
+  ];
+  var ROLE_SECTIONS = {
+    content_admin: ["security", "tools", "settings", "content"],
+    users_admin: ["security", "users", "log"],
+    stats_admin: ["stats", "security", "log"],
+    moderator: ["security", "users"]
+  };
+  function sectionOf(key) {
+    for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i].key === key) return SECTIONS[i];
+    return null;
+  }
+  /* إخفاء حسب permissions للعرض فقط — الخادم يحسم. بلا قائمة صلاحيات
+     نرجع لخريطة الدور، والمدير العام/القديم يشوف الكل. */
+  function canSeeKey(key) {
+    var sec = sectionOf(key);
+    if (!sec || !sec.perm) return true;
+    if (!me) return true;
+    if (me.role === "super_admin" || me.role === "admin") return true;
+    var perms = me.permissions;
+    if (Array.isArray(perms) && perms.length) {
+      return sec.perm.split("|").some(function (alt) {
+        return perms.some(function (x) {
+          x = String(x);
+          return x === "*" || x.indexOf(alt) > -1;
+        });
+      });
+    }
+    var allowed = ROLE_SECTIONS[me.role];
+    return allowed ? allowed.indexOf(key) > -1 : true;
+  }
+
+  var activeSec = "all";
+  function buildSections() {
+    var nav = $("dashNav");
+    nav.innerHTML = "";
+    function chip(key, title) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = title;
+      b.setAttribute("data-nav-sec", key);
+      if (key === activeSec) b.classList.add("active");
+      b.addEventListener("click", function () {
+        activeSec = key;
+        Array.prototype.forEach.call(nav.querySelectorAll("button"), function (x) {
+          x.classList.toggle("active", x === b);
+        });
+        filterSections();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      nav.appendChild(b);
+    }
+    chip("all", "كل الأقسام");
+    SECTIONS.forEach(function (sec) {
+      if (canSeeKey(sec.key)) chip(sec.key, sec.title);
+    });
+    document.querySelectorAll(".dash-sec").forEach(function (el) {
+      el.classList.toggle("perm-hidden", !canSeeKey(el.getAttribute("data-sec")));
+    });
+    filterSections();
+  }
+  function filterSections() {
+    var q = ($("dashSearch").value || "").trim().toLowerCase();
+    document.querySelectorAll(".dash-sec").forEach(function (el) {
+      if (el.classList.contains("perm-hidden")) { el.classList.add("hidden"); return; }
+      var sec = sectionOf(el.getAttribute("data-sec"));
+      var hay = sec ? (sec.title + " " + sec.kw).toLowerCase() : "";
+      var show = (activeSec === "all" || el.getAttribute("data-sec") === activeSec) &&
+                 (!q || hay.indexOf(q) > -1);
+      el.classList.toggle("hidden", !show);
+    });
+  }
+  $("dashSearch").addEventListener("input", filterSections);
+
+  /* ---------- تأكيد + نسخ + تنزيل ---------- */
+  function confirmDanger(message) { return window.confirm(message); }
+  function copyText(value, btn, doneLabel) {
+    function done() {
+      if (!btn) return;
+      var old = btn.textContent;
+      btn.textContent = doneLabel || "اتنسخ ✓";
+      setTimeout(function () { btn.textContent = old; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, function () {});
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = value;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      ta.remove();
+    }
+  }
+  function downloadText(filename, text, type) {
+    var url = URL.createObjectURL(new Blob([text], { type: type || "text/plain;charset=utf-8" }));
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
+  /* ---------- تعقيم HTML وارد قبل العرض (قائمة سماح) ---------- */
+  var SAFE_TAGS = { P:1, BR:1, B:1, STRONG:1, I:1, EM:1, U:1, S:1, UL:1, OL:1, LI:1,
+    A:1, H2:1, H3:1, H4:1, BLOCKQUOTE:1, CODE:1, PRE:1, SPAN:1, DIV:1,
+    TABLE:1, THEAD:1, TBODY:1, TR:1, TH:1, TD:1, HR:1, SMALL:1, SUB:1, SUP:1 };
+  function safeHref(href) {
+    href = String(href || "").trim();
+    if (/^(https?:|mailto:|tel:|#)/i.test(href)) return href;
+    return null;
+  }
+  function sanitizeHtml(html) {
+    html = String(html == null ? "" : html);
+    if (!/<[a-z][^>]*>/i.test(html)) {
+      return html.split(/\n\s*\n/).map(function (para) {
+        return "<p>" + esc(para.trim()).replace(/\n/g, "<br>") + "</p>";
+      }).join("");
+    }
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    function walk(node) {
+      var out = "";
+      Array.prototype.forEach.call(node.childNodes, function (child) {
+        if (child.nodeType === 3) { out += esc(child.textContent); return; }
+        if (child.nodeType !== 1) return;
+        var tag = child.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "IFRAME" ||
+            tag === "OBJECT" || tag === "EMBED" || tag === "FORM" ||
+            tag === "IMG" || tag === "SVG" || tag === "LINK" || tag === "META") return;
+        if (!SAFE_TAGS[tag]) { out += walk(child); return; }
+        if (tag === "BR" || tag === "HR") { out += "<" + tag.toLowerCase() + ">"; return; }
+        var attrs = "";
+        if (tag === "A") {
+          var href = safeHref(child.getAttribute("href"));
+          if (href) attrs = ' href="' + esc(href) + '" target="_blank" rel="noopener noreferrer"';
+        }
+        out += "<" + tag.toLowerCase() + attrs + ">" + walk(child) +
+               "</" + tag.toLowerCase() + ">";
+      });
+      return out;
+    }
+    return walk(doc.body);
+  }
+
+  /* ---------- Step-up: مودال كلمة سر/كود يعيد الطلب عند needsStepUp ---------- */
+  var stepUpPending = null;
+  function askStepUp(errorMessage) {
+    return new Promise(function (resolve, reject) {
+      stepUpPending = { resolve: resolve, reject: reject };
+      $("stepUpPassword").value = "";
+      $("stepUpCode").value = "";
+      $("stepUpError").textContent = errorMessage || "";
+      $("stepUpModal").classList.remove("hidden");
+      $("stepUpPassword").focus();
+    });
+  }
+  function closeStepUp(result, cancelled) {
+    $("stepUpModal").classList.add("hidden");
+    $("stepUpPassword").value = "";
+    $("stepUpCode").value = "";
+    if (!stepUpPending) return;
+    var pending = stepUpPending;
+    stepUpPending = null;
+    if (cancelled) {
+      var err = new Error("step-up-cancelled");
+      err.cancelled = true;
+      pending.reject(err);
+    } else {
+      pending.resolve(result);
+    }
+  }
+  $("stepUpForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var code = $("stepUpCode").value.trim().replace(/\s+/g, "");
+    var password = $("stepUpPassword").value;
+    if (!code && !password) {
+      $("stepUpError").textContent = "اكتب كلمة السر أو كود التحقق الأول.";
+      return;
+    }
+    closeStepUp(code ? { stepUpCode: code } : { stepUpPassword: password }, false);
+  });
+  $("stepUpCancelBtn").addEventListener("click", function () { closeStepUp(null, true); });
+  $("stepUpModal").addEventListener("click", function (event) {
+    if (event.target === $("stepUpModal")) closeStepUp(null, true);
+  });
+
+  /* apiStep: زي A.api، ولو الخادم رد 403 needsStepUp يفتح المودال ويعيد
+     نفس الطلب مع stepUpPassword/stepUpCode (حتى 3 محاولات). */
+  function apiStep(path, opts, attempt) {
+    attempt = attempt || 0;
+    return A.api(path, opts).catch(function (err) {
+      if (err && err.status === 403 && err.data && err.data.needsStepUp && attempt < 3) {
+        return askStepUp(attempt > 0
+          ? "التأكيد ما اتقبلش — راجع كلمة السر أو الكود وجرّب تاني." : "")
+          .then(function (step) {
+            var next = {};
+            Object.keys(opts || {}).forEach(function (k) { next[k] = opts[k]; });
+            next.body = {};
+            Object.keys((opts && opts.body) || {}).forEach(function (k) {
+              next.body[k] = opts.body[k];
+            });
+            Object.keys(step).forEach(function (k) { next.body[k] = step[k]; });
+            return apiStep(path, next, attempt + 1);
+          });
+      }
+      throw err;
+    });
+  }
+  function stepUpErrorText(err, fallback) {
+    if (err && err.cancelled) return "اتلغت العملية — ما اتنفذش أي تغيير.";
+    return A.errorText(err, fallback);
+  }
 
   /* ---------- أدوات قراءة متسامحة لأشكال الاستجابة ---------- */
   function pick(obj, keys, fallback) {
@@ -320,15 +911,17 @@
 
   A.api("/api/me").then(function (data) {
     me = A.userFrom(data);
-    if (!me || me.role !== "admin") {
+    if (!me || !A.isAdminRole(me.role)) {
       $("gateText").textContent = "هذه الصفحة لصاحب الموقع فقط — جاري الرجوع للرئيسية…";
       $("gateHome").classList.remove("hidden");
       setTimeout(function () { window.location.href = "index.html"; }, 3500);
       return;
     }
-    $("meLine").textContent = (me.name || "") + (me.email ? " (" + me.email + ")" : "");
+    $("meLine").textContent = (me.name || "") + (me.email ? " (" + me.email + ")" : "") +
+      " — " + (ROLE_LABELS[me.role] || me.role || "");
     $("gate").classList.add("hidden");
     $("dash").classList.remove("hidden");
+    buildSections();
     loadAll();
   }).catch(function (err) {
     if (err && err.status === 401) { window.location.href = "login.html"; return; }
@@ -337,11 +930,13 @@
   });
 
   function loadAll() {
-    loadOverview();
-    loadUsers();
-    loadTools();
-    loadSettings();
-    loadAdminLog();
+    if (canSeeKey("stats")) loadOverview();
+    loadSecurity();
+    if (canSeeKey("users")) loadUsers();
+    if (canSeeKey("tools")) loadTools();
+    loadSettings(); /* كمان عشان مفتاح تنبيهات الأمان في قسم الأمان */
+    if (canSeeKey("content")) loadContent($("contentSlug").value);
+    if (canSeeKey("log")) loadAdminLog();
   }
   $("refreshBtn").addEventListener("click", loadAll);
   $("logoutBtn").addEventListener("click", function () { A.logout("login.html"); });
@@ -611,7 +1206,17 @@
     "tool_settings.update": "إعدادات أدوات",
     "announcement.update": "إعلان الموقع",
     "password.change": "تغيير كلمة سر المدير",
-    "setup.denied": "محاولة إعداد مرفوضة"
+    "setup.denied": "محاولة إعداد مرفوضة",
+    "user.delete": "حذف مستخدم",
+    "user.role": "تغيير دور",
+    "settings.update": "إعدادات الموقع",
+    "content.update": "تعديل محتوى",
+    "backup.create": "إنشاء نسخة احتياطية",
+    "backup.restore": "استعادة نسخة احتياطية",
+    "2fa.enable": "تفعيل التحقق بخطوتين",
+    "2fa.disable": "تعطيل التحقق بخطوتين",
+    "session.revoke": "إلغاء جلسة",
+    "session.revoke_all": "إلغاء كل الجلسات"
   };
 
   function loadAdminLog() {
@@ -645,15 +1250,28 @@
   }
 
   /* ---------- إدارة المستخدمين ---------- */
+  var userQuery = "";
   function loadUsers() {
     $("usersError").textContent = "";
-    A.api("/api/admin/users").then(function (data) {
+    var path = "/api/admin/users" +
+      (userQuery ? "?q=" + encodeURIComponent(userQuery) : "");
+    A.api(path).then(function (data) {
       renderUsers(rowsOf(data, ["users", "items"]));
     }).catch(function (err) {
       $("usersError").textContent = A.errorText(err, "تعذر جلب قائمة المستخدمين.");
       $("usersTable").innerHTML = '<p class="empty">لا بيانات بعد</p>';
     });
   }
+  $("userSearchForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    userQuery = $("userSearch").value.trim();
+    loadUsers();
+  });
+  $("userSearchClear").addEventListener("click", function () {
+    $("userSearch").value = "";
+    userQuery = "";
+    loadUsers();
+  });
 
   function isBanned(u) {
     return u.banned === true || u.status === "banned" || u.status === "blocked" ||
@@ -662,22 +1280,45 @@
 
   function renderUsers(users) {
     var el = $("usersTable");
-    if (!users.length) { el.innerHTML = '<p class="empty">لا بيانات بعد — مفيش مستخدمين مسجلين</p>'; return; }
+    if (!users.length) {
+      el.innerHTML = '<p class="empty">' + (userQuery
+        ? "مفيش مستخدمين مطابقين لبحثك"
+        : "لا بيانات بعد — مفيش مستخدمين مسجلين") + "</p>";
+      return;
+    }
     el.innerHTML = "<table><thead><tr><th>المستخدم</th><th>الدور</th><th>الحالة</th>" +
-      "<th>تاريخ التسجيل</th><th>إجراءات</th></tr></thead><tbody>" +
+      "<th>تاريخ التسجيل</th><th>آخر نشاط</th><th>إجراءات</th></tr></thead><tbody>" +
       users.map(function (u) {
         var banned = isBanned(u);
-        var isAdmin = u.role === "admin";
+        var role = u.role || "user";
         var isSelf = me && String(u.id) === String(me.id);
         var id = esc(u.id);
+        var roleOptions = A.ROLES.map(function (r) {
+          return '<option value="' + r + '"' + (r === role ? " selected" : "") + ">" +
+            esc(ROLE_LABELS[r] || r) + "</option>";
+        }).join("");
+        if (role === "admin") {
+          roleOptions = '<option value="admin" selected>' +
+            esc(ROLE_LABELS.admin) + "</option>" + roleOptions;
+        }
         return "<tr>" +
           "<td><strong>" + esc(u.name || "—") + '</strong><br><span class="ltr">' +
-            esc(u.email || "") + "</span></td>" +
-          '<td><span class="badge' + (isAdmin ? " admin" : "") + '">' +
-            (isAdmin ? "صاحب الموقع" : "مستخدم") + "</span></td>" +
+            esc(u.email || "") + "</span>" +
+            (u.totpEnabled ? '<br><span class="badge">2FA مفعّل</span>' : "") + "</td>" +
+          '<td><span class="badge' + (A.isAdminRole(role) ? " admin" : "") + '">' +
+            esc(ROLE_LABELS[role] || role) + "</span>" +
+            '<div style="margin-top:6px;display:flex;gap:4px;flex-wrap:wrap">' +
+            '<select data-role-select="' + id + '" aria-label="دور المستخدم"' +
+              (isSelf ? ' disabled title="مش هينفع تغيّر دور نفسك"' : "") + ">" +
+              roleOptions + "</select>" +
+            '<button type="button" class="small ghost" data-action="role" data-id="' + id +
+              '" data-role="' + esc(role) + '"' +
+              (isSelf ? " disabled" : "") + ">حفظ الدور</button></div></td>" +
           '<td><span class="badge' + (banned ? " banned" : "") + '">' +
             (banned ? "محظور" : "نشط") + "</span></td>" +
           "<td>" + esc(fmtDate(pick(u, ["createdAt", "created_at", "registeredAt"], ""))) + "</td>" +
+          "<td>" + esc(fmtDate(pick(u,
+            ["lastActiveAt", "last_active_at", "lastLoginAt", "last_login_at", "lastSeenAt"], ""))) + "</td>" +
           '<td><div class="actions">' +
             '<button type="button" class="small ' + (banned ? "" : "danger") +
               '" data-action="ban" data-id="' + id + '" data-banned="' + (banned ? "1" : "0") + '"' +
@@ -687,10 +1328,12 @@
               '">إلغاء الجلسات</button>' +
             '<button type="button" class="small warn-btn" data-action="reset" data-id="' + id +
               '">رابط استعادة</button>' +
-            '<button type="button" class="small ghost" data-action="role" data-id="' + id +
-              '" data-admin="' + (isAdmin ? "1" : "0") + '"' +
-              (isSelf ? ' disabled title="مش هينفع تغيّر دور نفسك"' : "") + ">" +
-              (isAdmin ? "تنزيل لمستخدم" : "ترقية لمدير") + "</button>" +
+            '<button type="button" class="small ghost" data-action="log" data-id="' + id +
+              '" data-email="' + esc(u.email || "") + '">سجل الإجراءات</button>' +
+            '<button type="button" class="small danger" data-action="delete" data-id="' + id +
+              '" data-email="' + esc(u.email || "") + '"' +
+              (isSelf ? ' disabled title="مش هينفع تحذف نفسك من هنا"' : "") +
+              ">حذف الحساب</button>" +
           "</div></td></tr>";
       }).join("") + "</tbody></table>";
   }
@@ -702,30 +1345,33 @@
     var action = btn.getAttribute("data-action");
     var base = "/api/admin/users/" + encodeURIComponent(id);
     $("usersError").textContent = "";
+    $("usersOk").classList.add("hidden");
 
     function run(promise, after) {
       btn.disabled = true;
       promise.then(after || function () { loadUsers(); loadAdminLog(); }).catch(function (err) {
-        $("usersError").textContent = A.errorText(err, "تعذر تنفيذ الإجراء، جرّب تاني.");
+        $("usersError").textContent =
+          stepUpErrorText(err, "تعذر تنفيذ الإجراء، جرّب تاني.");
         btn.disabled = false;
       });
     }
 
     if (action === "ban") {
       var banned = btn.getAttribute("data-banned") === "1";
-      if (!window.confirm(banned ? "فك حظر المستخدم ده؟" : "حظر المستخدم ده؟ مش هيقدر يسجل دخول.")) return;
-      run(A.api(base + "/ban", { method: "POST", body: { banned: !banned } }));
+      if (!confirmDanger(banned ? "فك حظر المستخدم ده؟"
+        : "حظر المستخدم ده؟ مش هيقدر يسجل دخول.")) return;
+      run(apiStep(base + "/ban", { method: "POST", body: { banned: !banned } }));
     } else if (action === "revoke") {
-      if (!window.confirm("إلغاء كل جلسات المستخدم ده؟ هيتسجل خروجه من كل أجهزته.")) return;
-      run(A.api(base + "/revoke-sessions", { method: "POST", body: {} }), function () {
+      if (!confirmDanger("إلغاء كل جلسات المستخدم ده؟ هيتسجل خروجه من كل أجهزته.")) return;
+      run(apiStep(base + "/revoke-sessions", { method: "POST", body: {} }), function () {
         btn.disabled = false;
         btn.textContent = "تم الإلغاء ✓";
         loadAdminLog();
         setTimeout(loadUsers, 1200);
       });
     } else if (action === "reset") {
-      if (!window.confirm("توليد رابط/توكن استعادة جديد؟ أي رابط قديم هيبطل يشتغل.")) return;
-      run(A.api(base + "/reset-token", { method: "POST", body: {} }), function (data) {
+      if (!confirmDanger("توليد رابط/توكن استعادة جديد؟ أي رابط قديم هيبطل يشتغل.")) return;
+      run(apiStep(base + "/reset-token", { method: "POST", body: {} }), function (data) {
         btn.disabled = false;
         var value = pick(data, ["resetUrl", "url", "link", "resetToken", "token"], "");
         if (!value) {
@@ -738,13 +1384,63 @@
         $("resetTokenBox").scrollIntoView({ behavior: "smooth", block: "center" });
       });
     } else if (action === "role") {
-      var isAdmin = btn.getAttribute("data-admin") === "1";
-      var nextRole = isAdmin ? "user" : "admin";
-      if (!window.confirm(isAdmin
-        ? "تنزيل المستخدم ده من مدير لمستخدم عادي؟ هيفقد صلاحيات لوحة التحكم."
-        : "ترقية المستخدم ده لمدير؟ هيبقى عنده صلاحيات صاحب الموقع كاملة.")) return;
-      run(A.api(base + "/role", { method: "POST", body: { role: nextRole } }));
+      var select = document.querySelector(
+        'select[data-role-select="' + id.replace(/"/g, "") + '"]');
+      var nextRole = select ? select.value : "";
+      var currentRole = btn.getAttribute("data-role");
+      if (!nextRole || nextRole === currentRole) {
+        $("usersError").textContent = "اختار دور مختلف الأول، وبعدين اضغط حفظ الدور.";
+        return;
+      }
+      if (!confirmDanger("تغيير دور المستخدم من «" + (ROLE_LABELS[currentRole] || currentRole) +
+          "» إلى «" + (ROLE_LABELS[nextRole] || nextRole) + "»؟")) return;
+      run(apiStep(base + "/role", { method: "POST", body: { role: nextRole } }));
+    } else if (action === "log") {
+      loadUserLog(id, btn.getAttribute("data-email") || "");
+    } else if (action === "delete") {
+      var email = btn.getAttribute("data-email") || "";
+      if (!confirmDanger("حذف حساب «" + email + "» نهائيًا؟\n" +
+          "هيتمسح الحساب وجلساته وبياناته من الخادم، ومفيش رجوع في العملية دي.")) return;
+      if (!confirmDanger("تأكيد أخير: متأكد إنك عايز تحذف «" + email + "»؟")) return;
+      run(apiStep(base, { method: "DELETE", body: {} }), function () {
+        var ok = $("usersOk");
+        ok.textContent = "اتحذف حساب «" + email + "» نهائيًا.";
+        ok.classList.remove("hidden");
+        loadUsers();
+        loadAdminLog();
+      });
     }
+  });
+
+  function loadUserLog(id, email) {
+    $("userLogBox").classList.remove("hidden");
+    $("userLogTitle").textContent = "سجل إجراءات المستخدم" + (email ? " — " + email : "");
+    $("userLogError").textContent = "";
+    $("userLogTable").innerHTML = '<p class="empty">جاري جلب السجل…</p>';
+    A.api("/api/admin/users/" + encodeURIComponent(id) + "/log").then(function (data) {
+      var rows = rowsOf(data, ["log", "items", "entries"]);
+      if (!rows.length) {
+        $("userLogTable").innerHTML = '<p class="empty">لا إجراءات مسجلة للمستخدم ده</p>';
+        return;
+      }
+      $("userLogTable").innerHTML =
+        "<table><thead><tr><th>الوقت</th><th>الإجراء</th><th>المنفذ</th><th>تفاصيل</th></tr></thead><tbody>" +
+        rows.map(function (r) {
+          var act = pick(r, ["action"], "");
+          return "<tr>" +
+            "<td>" + esc(fmtDate(pick(r, ["ts", "createdAt", "time", "at"], ""))) + "</td>" +
+            "<td>" + esc(LOG_ACTIONS[act] || act || "—") + "</td>" +
+            '<td class="ltr">' + esc(pick(r, ["actor_email", "actorEmail"], "—")) + "</td>" +
+            '<td class="ltr">' + esc(pick(r, ["detail"], "") || "—") + "</td></tr>";
+        }).join("") + "</tbody></table>";
+    }).catch(function (err) {
+      $("userLogError").textContent = A.errorText(err, "تعذر جلب سجل المستخدم.");
+      $("userLogTable").innerHTML = "";
+    });
+    $("userLogBox").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  $("userLogClose").addEventListener("click", function () {
+    $("userLogBox").classList.add("hidden");
   });
 
   $("copyTokenBtn").addEventListener("click", function () {
@@ -774,7 +1470,13 @@
       var list = Array.isArray(raw) ? raw : Object.keys(raw).map(function (id) {
         var cfg = raw[id] || {};
         return { id: id, hidden: cfg.hidden, order: cfg.order,
-                 description: cfg.desc || cfg.description || "", featured: !!cfg.featured };
+                 description: cfg.desc || cfg.description || "", featured: !!cfg.featured,
+                 name: cfg.name || "", icon: cfg.icon || "",
+                 category: cfg.category || "",
+                 keywords: Array.isArray(cfg.keywords)
+                   ? cfg.keywords.join(" ") : (cfg.keywords || ""),
+                 disabled: !!cfg.disabled,
+                 disabledMsg: cfg.disabled_msg || cfg.disabledMsg || "" };
       });
       renderTools(list);
     }).catch(function (err) {
@@ -797,15 +1499,19 @@
       return;
     }
     el.innerHTML = "<table><thead><tr><th>المعرّف</th><th>الحالة</th><th>الترتيب</th>" +
-      "<th>الوصف</th><th>مميزة</th><th></th></tr></thead><tbody>" +
+      "<th>الاسم/الوصف</th><th>التصنيف</th><th>مميزة</th><th></th></tr></thead><tbody>" +
       tools.map(function (t) {
         var visible = toolVisible(t);
         return "<tr>" +
           '<td class="ltr">' + esc(pick(t, ["id", "toolId", "tool"], "")) + "</td>" +
           '<td><span class="badge' + (visible ? "" : " banned") + '">' +
-            (visible ? "ظاهرة" : "مخفية") + "</span></td>" +
+            (visible ? "ظاهرة" : "مخفية") + "</span>" +
+            (t.disabled ? ' <span class="badge banned">معطّلة</span>' : "") + "</td>" +
           '<td class="num">' + esc(pick(t, ["sortOrder", "order", "position"], "—")) + "</td>" +
-          "<td>" + esc(t.description || "—") + "</td>" +
+          "<td>" + esc([t.icon, t.name].filter(Boolean).join(" ") || "—") +
+            (t.description ? "<br>" + esc(t.description) : "") +
+            (t.disabled && t.disabledMsg ? "<br>" + esc(t.disabledMsg) : "") + "</td>" +
+          "<td>" + esc(t.category || "—") + "</td>" +
           "<td>" + (t.featured ? "★" : "—") + "</td>" +
           '<td><button type="button" class="small ghost" data-edit-tool="' +
             esc(JSON.stringify(t)) + '">تعديل</button></td></tr>';
@@ -823,6 +1529,12 @@
     var order = pick(t, ["sortOrder", "order", "position"], "");
     $("toolOrder").value = order === null ? "" : order;
     $("toolDesc").value = t.description || "";
+    $("toolName").value = t.name || "";
+    $("toolIcon").value = t.icon || "";
+    $("toolCategory").value = t.category || "";
+    $("toolKeywords").value = t.keywords || "";
+    $("toolDisabled").checked = !!t.disabled;
+    $("toolDisabledMsg").value = t.disabledMsg || "";
     $("toolId").focus();
     window.scrollTo({ top: $("toolForm").offsetTop - 80, behavior: "smooth" });
   });
@@ -837,47 +1549,269 @@
     var cfg = {
       hidden: !$("toolVisible").checked,
       featured: $("toolFeatured").checked,
-      desc: $("toolDesc").value.trim()
+      desc: $("toolDesc").value.trim(),
+      name: $("toolName").value.trim(),
+      icon: $("toolIcon").value.trim(),
+      category: $("toolCategory").value.trim(),
+      keywords: $("toolKeywords").value.trim(),
+      disabled: $("toolDisabled").checked,
+      disabled_msg: $("toolDisabledMsg").value.trim()
     };
     if (orderRaw !== "") cfg.order = Number(orderRaw);
     var body = { tools: {} };
     body.tools[$("toolId").value.trim()] = cfg;
-    A.api("/api/admin/tools", { method: "PUT", body: body }).then(function () {
+    apiStep("/api/admin/tools", { method: "PUT", body: body }).then(function () {
       var ok = $("toolOk");
       ok.textContent = "اتحفظ إعداد الأداة — هيتطبق عند تحميل الموقع.";
       ok.classList.remove("hidden");
       loadTools();
       loadAdminLog();
     }).catch(function (err) {
-      $("toolError").textContent = A.errorText(err, "تعذر حفظ إعداد الأداة، جرّب تاني.");
+      $("toolError").textContent =
+        stepUpErrorText(err, "تعذر حفظ إعداد الأداة، جرّب تاني.");
     }).then(function () { btn.disabled = false; });
   });
 
-  /* ---------- إعدادات الموقع ---------- */
+  /* ---------- إعدادات الموقع (CMS) ---------- */
+  var SOCIAL_FIELDS = [
+    ["facebook", "socialFacebook", "فيسبوك"],
+    ["youtube", "socialYoutube", "يوتيوب"],
+    ["tiktok", "socialTiktok", "تيك توك"],
+    ["instagram", "socialInstagram", "إنستجرام"],
+    ["x", "socialX", "إكس"],
+    ["telegram", "socialTelegram", "تيليجرام"],
+    ["whatsapp", "socialWhatsapp", "واتساب"],
+    ["email", "socialEmail", "البريد"]
+  ];
+  var HOME_SECTION_DEFS = [
+    ["categories", "تصنيفات الأدوات"],
+    ["featured", "أدوات مميزة"],
+    ["benefits", "مميزات المنصة"],
+    ["privacy", "سطر الخصوصية"]
+  ];
+  var settingsLoaded = {};
+  var homeSectionsShape = "array"; /* نحفظ بنفس شكل ما رجع من الخادم */
+
+  function toLocalInput(value) {
+    if (!value) return "";
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return "";
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) +
+      "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+  function fromLocalInput(value) {
+    if (!value) return null;
+    var d = new Date(value);
+    return isNaN(d.getTime()) ? null : d.toISOString();
+  }
+  function socialLinksOf(settings) {
+    var raw = settings.social_links || settings.socialLinks || {};
+    var out = {};
+    if (Array.isArray(raw)) {
+      raw.forEach(function (item) {
+        if (item && typeof item === "object") {
+          var key = String(item.key || item.name || item.label || "").toLowerCase();
+          if (key) out[key] = item.url || item.href || "";
+        }
+      });
+    } else if (raw && typeof raw === "object") {
+      Object.keys(raw).forEach(function (k) { out[k.toLowerCase()] = raw[k]; });
+    }
+    if (out.twitter && !out.x) out.x = out.twitter;
+    return out;
+  }
+  function homeSectionsOf(settings) {
+    var raw = settings.home_sections || settings.homeSections;
+    var map = {};
+    HOME_SECTION_DEFS.forEach(function (def, i) {
+      map[def[0]] = { visible: true, order: i + 1 };
+    });
+    if (Array.isArray(raw)) {
+      homeSectionsShape = "array";
+      raw.forEach(function (item, i) {
+        if (!item || typeof item !== "object") return;
+        var key = item.key || item.id || item.name;
+        if (!key || !map[key]) return;
+        map[key].visible = item.visible !== false && item.enabled !== false &&
+                           item.hidden !== true;
+        map[key].order = typeof item.order === "number" ? item.order : i + 1;
+      });
+    } else if (raw && typeof raw === "object") {
+      homeSectionsShape = "object";
+      Object.keys(raw).forEach(function (key) {
+        if (!map[key]) return;
+        var v = raw[key];
+        if (typeof v === "boolean") { map[key].visible = v; return; }
+        if (v && typeof v === "object") {
+          map[key].visible = v.visible !== false && v.enabled !== false && v.hidden !== true;
+          if (typeof v.order === "number") map[key].order = v.order;
+        }
+      });
+    }
+    return map;
+  }
+  function renderHomeSectionsEditor(map) {
+    $("homeSectionsEditor").innerHTML = HOME_SECTION_DEFS.map(function (def) {
+      var cfg = map[def[0]];
+      return '<div class="home-sec-row">' +
+        '<span class="hs-name">' + esc(def[1]) + "</span>" +
+        '<label class="check" style="margin:0"><input type="checkbox" data-hs-visible="' +
+          def[0] + '"' + (cfg.visible ? " checked" : "") + " /> ظاهر</label>" +
+        '<label style="margin:0">الترتيب <input type="number" step="1" data-hs-order="' +
+          def[0] + '" value="' + esc(cfg.order) + '" /></label>' +
+        "</div>";
+    }).join("");
+  }
+  function collectHomeSections() {
+    var rows = HOME_SECTION_DEFS.map(function (def) {
+      var vis = document.querySelector('[data-hs-visible="' + def[0] + '"]');
+      var ord = document.querySelector('[data-hs-order="' + def[0] + '"]');
+      return { key: def[0], visible: vis ? vis.checked : true,
+               order: ord && ord.value !== "" ? Number(ord.value) : 99 };
+    });
+    if (homeSectionsShape === "object") {
+      var obj = {};
+      rows.forEach(function (r) { obj[r.key] = { visible: r.visible, order: r.order }; });
+      return obj;
+    }
+    return rows;
+  }
+
+  function collectSettings() {
+    var social = {};
+    var previous = socialLinksOf(settingsLoaded);
+    Object.keys(previous).forEach(function (k) { social[k] = previous[k]; });
+    SOCIAL_FIELDS.forEach(function (f) {
+      var v = $(f[1]).value.trim();
+      if (v) social[f[0]] = v; else delete social[f[0]];
+    });
+    return {
+      site_name: $("setSiteName").value.trim(),
+      site_desc: $("setSiteDesc").value.trim(),
+      hero_title: $("setHeroTitle").value.trim(),
+      hero_text: $("setHeroText").value.trim(),
+      social_links: social,
+      footer_text: $("setFooterText").value.trim(),
+      copyright: $("setCopyright").value.trim(),
+      announcement: {
+        text: $("announcement").value.trim(),
+        startsAt: fromLocalInput($("annStartsAt").value),
+        endsAt: fromLocalInput($("annEndsAt").value),
+        enabled: $("annEnabled").checked
+      },
+      registration_open: $("registrationOpen").checked,
+      maintenance: {
+        enabled: $("maintenanceEnabled").checked,
+        message: $("maintenanceMessage").value.trim()
+      },
+      home_sections: collectHomeSections()
+    };
+  }
+
+  function renderSettingsPreview() {
+    var cfg = collectSettings();
+    var now = Date.now();
+    var ann = cfg.announcement;
+    var annActive = ann.enabled && ann.text &&
+      (!ann.startsAt || new Date(ann.startsAt).getTime() <= now) &&
+      (!ann.endsAt || new Date(ann.endsAt).getTime() >= now);
+    $("pvAnnounce").textContent = annActive ? ann.text : "";
+    $("pvAnnounce").classList.toggle("hidden", !annActive);
+    var maint = cfg.maintenance;
+    $("pvMaint").textContent = maint.enabled
+      ? (maint.message || "الموقع في وضع الصيانة حاليًا.") : "";
+    $("pvMaint").classList.toggle("hidden", !maint.enabled);
+    $("pvHeroTitle").textContent = cfg.hero_title || cfg.site_name || "أدوات القيصر";
+    $("pvHeroText").textContent = cfg.hero_text || "";
+    $("pvSiteLine").textContent =
+      (cfg.site_name || "") + (cfg.site_desc ? " — " + cfg.site_desc : "");
+    $("pvFooterText").textContent = cfg.footer_text || cfg.site_desc || "";
+    $("pvCopyright").textContent = cfg.copyright || "";
+    var socialHtml = SOCIAL_FIELDS.filter(function (f) {
+      return cfg.social_links[f[0]];
+    }).map(function (f) {
+      var v = String(cfg.social_links[f[0]]);
+      var href = f[0] === "email" ? "mailto:" + v : v;
+      return '<a href="' + esc(safeHref(href) || "#") +
+        '" target="_blank" rel="noopener noreferrer">' + esc(f[2]) + "</a>";
+    }).join("");
+    $("pvSocial").innerHTML = socialHtml || '<span class="note">لا روابط تواصل</span>';
+    var flags = [];
+    flags.push(cfg.registration_open ? "التسجيل مفتوح" : "التسجيل مقفل (زر إنشاء حساب مخفي)");
+    if (ann.enabled && ann.text && !annActive) flags.push("الإعلان مجدول بره وقته الحالي");
+    var hs = homeSectionsOf({ home_sections: cfg.home_sections });
+    flags.push("أقسام الرئيسية الظاهرة: " + HOME_SECTION_DEFS.filter(function (d) {
+      return hs[d[0]].visible;
+    }).sort(function (a, b) { return hs[a[0]].order - hs[b[0]].order; })
+      .map(function (d) { return d[1]; }).join(" ← ") || "لا شيء");
+    $("pvFlags").textContent = flags.join(" · ");
+  }
+  $("settingsForm").addEventListener("input", renderSettingsPreview);
+  $("settingsForm").addEventListener("change", renderSettingsPreview);
+
   function loadSettings() {
     A.api("/api/admin/settings").then(function (data) {
       var settings = (data && data.settings) || data || {};
-      $("announcement").value = settings.announcement || "";
+      settingsLoaded = settings;
+      $("setSiteName").value = settings.site_name || "";
+      $("setSiteDesc").value = settings.site_desc || "";
+      $("setHeroTitle").value = settings.hero_title || "";
+      $("setHeroText").value = settings.hero_text || "";
+      $("setFooterText").value = settings.footer_text || "";
+      $("setCopyright").value = settings.copyright || "";
+      var social = socialLinksOf(settings);
+      SOCIAL_FIELDS.forEach(function (f) { $(f[1]).value = social[f[0]] || ""; });
+      var ann = settings.announcement;
+      if (typeof ann === "string") ann = { text: ann, enabled: !!ann };
+      ann = ann || {};
+      $("announcement").value = ann.text || ann.message || "";
+      $("annEnabled").checked = ann.enabled !== false && !!($("announcement").value);
+      if (ann.enabled === true) $("annEnabled").checked = true;
+      $("annStartsAt").value = toLocalInput(ann.startsAt || ann.starts_at);
+      $("annEndsAt").value = toLocalInput(ann.endsAt || ann.ends_at);
+      $("registrationOpen").checked = settings.registration_open !== false;
+      var maint = settings.maintenance || {};
+      if (typeof maint === "boolean") maint = { enabled: maint, message: "" };
+      $("maintenanceEnabled").checked = !!maint.enabled;
+      $("maintenanceMessage").value = maint.message || "";
+      renderHomeSectionsEditor(homeSectionsOf(settings));
+      var alerts = settings.security_alerts;
+      $("securityAlerts").checked = alerts === true ||
+        (alerts && typeof alerts === "object" && alerts.enabled === true);
+      renderSettingsPreview();
     }).catch(function (err) {
       $("settingsError").textContent = A.errorText(err, "تعذر جلب إعدادات الموقع.");
+      renderHomeSectionsEditor(homeSectionsOf({}));
+      renderSettingsPreview();
     });
   }
 
   $("settingsForm").addEventListener("submit", function (event) {
     event.preventDefault();
+    var cfg = collectSettings();
+    if (cfg.announcement.startsAt && cfg.announcement.endsAt &&
+        cfg.announcement.startsAt > cfg.announcement.endsAt) {
+      $("settingsError").textContent = "تاريخ نهاية الإعلان قبل تاريخ بدايته — راجع الجدولة.";
+      return;
+    }
+    if (cfg.maintenance.enabled && !confirmDanger(
+        "تفعيل وضع الصيانة؟ الزوار مش هيقدروا يفتحوا الأدوات (المدير المسجل بس يقدر).")) return;
+    if (!cfg.registration_open && settingsLoaded.registration_open !== false &&
+        !confirmDanger("قفل التسجيل؟ زر «إنشاء حساب» هيختفي ومش هتتعمل حسابات جديدة.")) return;
     var btn = $("settingsSaveBtn");
     btn.disabled = true;
     $("settingsError").textContent = "";
     $("settingsOk").classList.add("hidden");
-    A.api("/api/admin/settings", {
-      method: "PUT", body: { announcement: $("announcement").value.trim() }
-    }).then(function () {
+    apiStep("/api/admin/settings", { method: "PUT", body: cfg }).then(function () {
+      settingsLoaded = cfg;
       var ok = $("settingsOk");
-      ok.textContent = "اتحفظت الإعدادات.";
+      ok.textContent = "اتحفظت الإعدادات — هتظهر للزوار عند تحميل الموقع.";
       ok.classList.remove("hidden");
       loadAdminLog();
     }).catch(function (err) {
-      $("settingsError").textContent = A.errorText(err, "تعذر حفظ الإعدادات، جرّب تاني.");
+      $("settingsError").textContent =
+        stepUpErrorText(err, "تعذر حفظ الإعدادات، جرّب تاني.");
     }).then(function () { btn.disabled = false; });
   });
 
@@ -908,6 +1842,454 @@
         ? "كلمة السر الحالية غير صحيحة."
         : A.errorText(err, "تعذر تغيير كلمة السر، جرّب تاني.");
     }).then(function () { btn.disabled = false; });
+  });
+
+  /* ---------- أمان المدير: 2FA + جلساتي + تنبيهات ---------- */
+  var totpEnabled = false;
+  var recoveryCodes = [];
+  function loadSecurity() {
+    loadTotpStatus();
+    loadMySessions();
+  }
+  function renderTotpState() {
+    $("totpStatus").innerHTML = totpEnabled
+      ? '<span class="badge admin">التحقق بخطوتين مفعّل</span> ' +
+        "دخولك بيطلب كود من تطبيق المصادقة بعد كلمة السر."
+      : '<span class="badge banned">التحقق بخطوتين غير مفعّل</span> ' +
+        "فعّله عشان حساب المدير يبقى محمي حتى لو كلمة السر اتسربت.";
+    $("totpSetupForm").classList.toggle("hidden", totpEnabled);
+    $("totpDisableForm").classList.toggle("hidden", !totpEnabled);
+    if (totpEnabled) $("totpEnroll").classList.add("hidden");
+  }
+  function loadTotpStatus() {
+    A.api("/api/admin/2fa/status").then(function (data) {
+      totpEnabled = !!(data && (data.totpEnabled || data.enabled));
+      renderTotpState();
+    }).catch(function (err) {
+      /* خادم أقدم بلا 2FA: نعتمد على /api/me إن فيه totpEnabled */
+      totpEnabled = !!(me && me.totpEnabled);
+      renderTotpState();
+      if (err && err.status && err.status !== 404) {
+        $("totpError").textContent = A.errorText(err, "تعذر جلب حالة التحقق بخطوتين.");
+      }
+    });
+  }
+
+  var qrLibPromise = null;
+  function loadQrLib() {
+    if (typeof window.QRCode !== "undefined") return Promise.resolve();
+    if (!qrLibPromise) {
+      qrLibPromise = new Promise(function (resolve, reject) {
+        var sc = document.createElement("script");
+        sc.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+        sc.integrity = "sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU";
+        sc.crossOrigin = "anonymous";
+        sc.async = true;
+        sc.onload = function () { resolve(); };
+        sc.onerror = function () { qrLibPromise = null; reject(new Error("qr lib")); };
+        document.head.appendChild(sc);
+      });
+    }
+    return qrLibPromise;
+  }
+  function drawTotpQr(otpauthUri) {
+    var box = $("totpQr");
+    box.innerHTML = "";
+    if (!otpauthUri) {
+      box.innerHTML = '<p class="note">مفيش رابط QR — استخدم السر النصي.</p>';
+      return;
+    }
+    /* الرسم محلي في المتصفح؛ السر ما بيتبعتش لأي خدمة خارجية. */
+    loadQrLib().then(function () {
+      box.innerHTML = "";
+      new window.QRCode(box, {
+        text: otpauthUri, width: 200, height: 200,
+        correctLevel: window.QRCode.CorrectLevel.M
+      });
+    }).catch(function () {
+      box.innerHTML = '<p class="note">تعذر رسم QR هنا — اكتب السر يدويًا ' +
+        "في تطبيق المصادقة أو افتح رابط الإعداد.</p>";
+    });
+  }
+
+  var totpBusy = false;
+  $("totpSetupForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (totpBusy) return;
+    var password = $("totpSetupPassword").value;
+    if (!password) {
+      $("totpError").textContent = "اكتب كلمة سر حسابك الأول.";
+      return;
+    }
+    totpBusy = true;
+    var btn = $("totpSetupBtn");
+    btn.disabled = true;
+    $("totpError").textContent = "";
+    A.api("/api/admin/2fa/setup", { method: "POST", body: { password: password } })
+      .then(function (data) {
+        $("totpSetupPassword").value = "";
+        var secret = (data && data.secret) || "";
+        var uri = (data && (data.otpauthUri || data.otpauth_uri || data.uri)) || "";
+        $("totpSecret").textContent =
+          secret.replace(/(.{4})/g, "$1 ").trim() || "—";
+        $("totpSecret").setAttribute("data-raw", secret);
+        var link = $("totpOtpauth");
+        if (uri && /^otpauth:\/\//i.test(uri)) {
+          link.href = uri;
+          link.classList.remove("hidden");
+        } else {
+          link.classList.add("hidden");
+        }
+        $("totpEnroll").classList.remove("hidden");
+        drawTotpQr(uri);
+        $("totpEnableCode").value = "";
+        $("totpEnableCode").focus();
+      }).catch(function (err) {
+        $("totpError").textContent = err && (err.status === 400 || err.status === 401)
+          ? "كلمة السر غير صحيحة."
+          : A.errorText(err, "تعذر بدء تفعيل التحقق بخطوتين، جرّب تاني.");
+      }).then(function () { totpBusy = false; btn.disabled = false; });
+  });
+  $("copySecretBtn").addEventListener("click", function () {
+    copyText($("totpSecret").getAttribute("data-raw") || "", $("copySecretBtn"));
+  });
+  $("totpCancelBtn").addEventListener("click", function () {
+    $("totpEnroll").classList.add("hidden");
+    $("totpSecret").textContent = "";
+    $("totpSecret").removeAttribute("data-raw");
+    $("totpQr").innerHTML = "";
+  });
+
+  $("totpEnableForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (totpBusy) return;
+    var code = $("totpEnableCode").value.trim();
+    if (!/^[0-9]{6}$/.test(code)) {
+      $("totpError").textContent = "الكود لازم يكون 6 أرقام من تطبيق المصادقة.";
+      return;
+    }
+    totpBusy = true;
+    var btn = $("totpEnableBtn");
+    btn.disabled = true;
+    $("totpError").textContent = "";
+    A.api("/api/admin/2fa/enable", { method: "POST", body: { code: code } })
+      .then(function (data) {
+        totpEnabled = true;
+        if (me) me.totpEnabled = true;
+        $("totpEnroll").classList.add("hidden");
+        $("totpSecret").textContent = "";
+        $("totpSecret").removeAttribute("data-raw");
+        $("totpQr").innerHTML = "";
+        renderTotpState();
+        recoveryCodes = (data && (data.recoveryCodes || data.recovery_codes)) || [];
+        if (recoveryCodes.length) {
+          $("recoveryCodes").innerHTML = recoveryCodes.map(function (c) {
+            return "<code>" + esc(c) + "</code>";
+          }).join("");
+          $("recoveryBox").classList.remove("hidden");
+          $("recoveryBox").scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        loadAdminLog();
+      }).catch(function (err) {
+        $("totpError").textContent = err && err.status >= 400 && err.status < 500
+          ? "الكود غير صحيح أو انتهت صلاحيته — اكتب الكود الحالي وجرّب تاني، " +
+            "ولو السر اتولّد من زمان أعد التفعيل من الأول."
+          : A.errorText(err, "تعذر تأكيد التفعيل، جرّب تاني.");
+      }).then(function () { totpBusy = false; btn.disabled = false; });
+  });
+  $("downloadCodesBtn").addEventListener("click", function () {
+    downloadText("islamalqaisar-recovery-codes.txt",
+      "أكواد استرداد أدوات القيصر — كل كود يستخدم مرة واحدة\n" +
+      recoveryCodes.join("\n") + "\n");
+  });
+  $("copyCodesBtn").addEventListener("click", function () {
+    copyText(recoveryCodes.join("\n"), $("copyCodesBtn"));
+  });
+  $("hideCodesBtn").addEventListener("click", function () {
+    if (!confirmDanger("حفظت أكواد الاسترداد في مكان آمن؟ مش هتظهر تاني بعد الإخفاء.")) return;
+    recoveryCodes = [];
+    $("recoveryCodes").innerHTML = "";
+    $("recoveryBox").classList.add("hidden");
+  });
+
+  $("totpDisableForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (totpBusy) return;
+    var password = $("totpDisablePassword").value;
+    var code = $("totpDisableCode").value.trim().replace(/\s+/g, "");
+    if (!password || !code) {
+      $("totpError").textContent = "لازم كلمة السر وكود التحقق (أو كود استرداد) للتعطيل.";
+      return;
+    }
+    if (!confirmDanger("تعطيل التحقق بخطوتين؟ حساب المدير هيبقى بكلمة السر بس.")) return;
+    totpBusy = true;
+    var btn = $("totpDisableBtn");
+    btn.disabled = true;
+    $("totpError").textContent = "";
+    A.api("/api/admin/2fa/disable", {
+      method: "POST", body: { password: password, code: code }
+    }).then(function () {
+      totpEnabled = false;
+      if (me) me.totpEnabled = false;
+      $("totpDisablePassword").value = "";
+      $("totpDisableCode").value = "";
+      renderTotpState();
+      loadAdminLog();
+    }).catch(function (err) {
+      $("totpError").textContent = err && err.status >= 400 && err.status < 500
+        ? "كلمة السر أو الكود غير صحيح — راجعهم وجرّب تاني."
+        : A.errorText(err, "تعذر تعطيل التحقق بخطوتين، جرّب تاني.");
+    }).then(function () { totpBusy = false; btn.disabled = false; });
+  });
+
+  function loadMySessions() {
+    $("sessionsError").textContent = "";
+    A.api("/api/admin/my-sessions").then(function (data) {
+      renderMySessions(rowsOf(data, ["sessions", "items"]));
+    }).catch(function (err) {
+      if (err && err.status === 404) {
+        $("mySessionsTable").innerHTML =
+          '<p class="empty">إدارة الجلسات مش متاحة على الخادم الحالي بعد</p>';
+        return;
+      }
+      $("sessionsError").textContent = A.errorText(err, "تعذر جلب جلساتك.");
+      $("mySessionsTable").innerHTML = '<p class="empty">لا بيانات بعد</p>';
+    });
+  }
+  function renderMySessions(rows) {
+    var el = $("mySessionsTable");
+    if (!rows.length) {
+      el.innerHTML = '<p class="empty">لا جلسات ظاهرة</p>';
+      return;
+    }
+    el.innerHTML = "<table><thead><tr><th>بدأت</th><th>آخر نشاط</th><th>الجهاز</th>" +
+      "<th></th></tr></thead><tbody>" +
+      rows.map(function (r) {
+        var current = r.current === true || r.isCurrent === true || r.is_current === true;
+        var device = pick(r, ["device", "userAgent", "user_agent", "ua"], "جهاز غير معروف");
+        var ip = pick(r, ["ip", "ipAddress"], "");
+        return "<tr>" +
+          "<td>" + esc(fmtDate(pick(r, ["createdAt", "created_at", "startedAt"], ""))) + "</td>" +
+          "<td>" + esc(fmtDate(pick(r,
+            ["lastSeenAt", "last_seen_at", "lastActiveAt", "last_active_at"], ""))) + "</td>" +
+          "<td>" + esc(device) + (ip ? '<br><span class="ltr">' + esc(ip) + "</span>" : "") +
+            (current ? ' <span class="badge admin">الجلسة الحالية</span>' : "") + "</td>" +
+          '<td><button type="button" class="small danger" data-revoke-session="' +
+            esc(r.id) + '"' + (current ? ' data-current="1"' : "") + ">إلغاء</button></td>" +
+          "</tr>";
+      }).join("") + "</tbody></table>";
+  }
+  $("mySessionsTable").addEventListener("click", function (event) {
+    var btn = event.target.closest("button[data-revoke-session]");
+    if (!btn || btn.disabled) return;
+    var current = btn.getAttribute("data-current") === "1";
+    if (!confirmDanger(current
+      ? "دي جلستك الحالية — إلغاؤها هيسجل خروجك فورًا. متأكد؟"
+      : "إلغاء الجلسة دي؟ الجهاز ده هيتسجل خروجه فورًا.")) return;
+    btn.disabled = true;
+    $("sessionsError").textContent = "";
+    apiStep("/api/admin/my-sessions/" +
+        encodeURIComponent(btn.getAttribute("data-revoke-session")) + "/revoke",
+        { method: "POST", body: {} })
+      .then(function () {
+        if (current) { A.clearSession(); window.location.href = "login.html"; return; }
+        loadMySessions();
+        loadAdminLog();
+      }).catch(function (err) {
+        $("sessionsError").textContent =
+          stepUpErrorText(err, "تعذر إلغاء الجلسة، جرّب تاني.");
+        btn.disabled = false;
+      });
+  });
+  function revokeAllSessions(keepCurrent, btn) {
+    if (!confirmDanger(keepCurrent
+      ? "إلغاء كل جلساتك عدا الحالية؟ كل أجهزتك التانية هتتسجل خروجها."
+      : "إلغاء كل جلساتك بما فيها الحالية؟ هتتسجل خروجك من كل حتة فورًا.")) return;
+    btn.disabled = true;
+    $("sessionsError").textContent = "";
+    apiStep("/api/admin/my-sessions/revoke-all", {
+      method: "POST", body: { keepCurrent: keepCurrent }
+    }).then(function () {
+      if (!keepCurrent) {
+        A.clearSession();
+        window.location.href = "login.html";
+        return;
+      }
+      loadMySessions();
+      loadAdminLog();
+    }).catch(function (err) {
+      $("sessionsError").textContent =
+        stepUpErrorText(err, "تعذر إلغاء الجلسات، جرّب تاني.");
+    }).then(function () { btn.disabled = false; });
+  }
+  $("revokeOthersBtn").addEventListener("click", function () {
+    revokeAllSessions(true, $("revokeOthersBtn"));
+  });
+  $("revokeAllBtn").addEventListener("click", function () {
+    revokeAllSessions(false, $("revokeAllBtn"));
+  });
+
+  $("securityAlerts").addEventListener("change", function () {
+    var box = $("securityAlerts");
+    var value = box.checked;
+    box.disabled = true;
+    $("securityAlertsOk").classList.add("hidden");
+    apiStep("/api/admin/settings", {
+      method: "PUT", body: { security_alerts: value }
+    }).then(function () {
+      var ok = $("securityAlertsOk");
+      ok.textContent = value ? "تنبيهات الأمان مفعّلة." : "تنبيهات الأمان متوقفة.";
+      ok.classList.remove("hidden");
+      loadAdminLog();
+    }).catch(function (err) {
+      box.checked = !value;
+      $("totpError").textContent =
+        stepUpErrorText(err, "تعذر حفظ إعداد تنبيهات الأمان.");
+    }).then(function () { box.disabled = false; });
+  });
+
+  /* ---------- محرر صفحات المحتوى ---------- */
+  var contentBusy = false;
+  function renderContentPreview() {
+    var body = $("contentBody").value;
+    $("contentPreview").innerHTML = body.trim()
+      ? sanitizeHtml(body)
+      : '<p class="empty">المعاينة هتظهر هنا — الصفحة فاضية دلوقتي، ' +
+        "فالموقع هيعرض المحتوى الافتراضي.</p>";
+  }
+  function loadContent(slug) {
+    $("contentError").textContent = "";
+    $("contentOk").classList.add("hidden");
+    A.api("/api/admin/content/" + encodeURIComponent(slug)).then(function (data) {
+      var page = (data && (data.content || data.page)) || data || {};
+      if (typeof page === "string") page = { body: page };
+      $("contentTitle").value = page.title || "";
+      $("contentBody").value = page.body || page.content || page.html || page.text || "";
+      renderContentPreview();
+    }).catch(function (err) {
+      if (err && err.status === 404) {
+        $("contentTitle").value = "";
+        $("contentBody").value = "";
+        renderContentPreview();
+        return;
+      }
+      $("contentError").textContent = A.errorText(err, "تعذر جلب محتوى الصفحة.");
+    });
+  }
+  $("contentSlug").addEventListener("change", function () {
+    loadContent($("contentSlug").value);
+  });
+  $("contentBody").addEventListener("input", renderContentPreview);
+  $("contentSaveBtn").addEventListener("click", function () {
+    if (contentBusy) return;
+    var slug = $("contentSlug").value;
+    var title = $("contentTitle").value.trim();
+    var body = $("contentBody").value;
+    if (!body.trim() && !confirmDanger(
+        "المحتوى فاضي — الحفظ هيخلي الموقع يعرض المحتوى الافتراضي للصفحة دي. أكمل؟")) return;
+    contentBusy = true;
+    var btn = $("contentSaveBtn");
+    btn.disabled = true;
+    $("contentError").textContent = "";
+    $("contentOk").classList.add("hidden");
+    apiStep("/api/admin/content/" + encodeURIComponent(slug), {
+      method: "PUT", body: { title: title, body: body, content: body }
+    }).then(function () {
+      var ok = $("contentOk");
+      ok.textContent = "اتحفظت الصفحة — هتظهر للزوار عند فتحها من الموقع.";
+      ok.classList.remove("hidden");
+      loadAdminLog();
+    }).catch(function (err) {
+      $("contentError").textContent =
+        stepUpErrorText(err, "تعذر حفظ الصفحة، جرّب تاني.");
+    }).then(function () { contentBusy = false; btn.disabled = false; });
+  });
+
+  /* ---------- النسخ الاحتياطي والاستعادة ---------- */
+  var backupBusy = false;
+  var restoreData = null;
+  $("backupBtn").addEventListener("click", function () {
+    if (backupBusy) return;
+    backupBusy = true;
+    var btn = $("backupBtn");
+    btn.disabled = true;
+    $("backupError").textContent = "";
+    $("backupOk").classList.add("hidden");
+    /* الخادم بيطلب stepUpPassword في جسم الطلب: نسأل الأول،
+       وapiStep بيعيد المحاولة لو رد needsStepUp. */
+    askStepUp("").then(function (step) {
+      return apiStep("/api/admin/backup", { method: "POST", body: step });
+    }).then(function (data) {
+      var backup = data && data.backup !== undefined ? data.backup : data;
+      var text = typeof backup === "string" ? backup : JSON.stringify(backup, null, 2);
+      downloadText("islamalqaisar-backup-" +
+        new Date().toISOString().slice(0, 10) + ".json", text, "application/json");
+      var ok = $("backupOk");
+      ok.textContent = "اتنزّلت النسخة الاحتياطية — احفظها في مكان آمن.";
+      ok.classList.remove("hidden");
+      loadAdminLog();
+    }).catch(function (err) {
+      $("backupError").textContent =
+        stepUpErrorText(err, "تعذر إنشاء النسخة الاحتياطية، جرّب تاني.");
+    }).then(function () { backupBusy = false; btn.disabled = false; });
+  });
+
+  $("restoreFile").addEventListener("change", function () {
+    restoreData = null;
+    $("restoreBtn").disabled = true;
+    $("restoreSummary").textContent = "";
+    $("backupError").textContent = "";
+    var file = $("restoreFile").files && $("restoreFile").files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(String(reader.result || ""));
+        var backup = parsed && parsed.backup !== undefined ? parsed.backup : parsed;
+        if (!backup || typeof backup !== "object") throw new Error("shape");
+        restoreData = backup;
+        var keys = Object.keys(backup);
+        $("restoreSummary").textContent = "الملف جاهز: " + file.name +
+          " — بيحتوي على: " + (keys.join("، ") || "بيانات فاضية") +
+          " (" + Math.max(1, Math.round(file.size / 1024)) + " كيلوبايت).";
+        $("restoreBtn").disabled = false;
+      } catch (e) {
+        $("backupError").textContent =
+          "الملف ده مش نسخة احتياطية صالحة (JSON) — اختار ملف النسخة اللي نزلته من هنا.";
+      }
+    };
+    reader.onerror = function () {
+      $("backupError").textContent = "تعذر قراءة الملف، جرّب تاني.";
+    };
+    reader.readAsText(file);
+  });
+
+  $("restoreBtn").addEventListener("click", function () {
+    if (backupBusy || !restoreData) return;
+    if (!confirmDanger("استعادة النسخة دي هتكتب فوق الإعدادات والمحتوى الحاليين. متأكد؟")) return;
+    if (!confirmDanger("تأكيد أخير للاستعادة — العملية دي مش بتتلغي. أكمل؟")) return;
+    backupBusy = true;
+    var btn = $("restoreBtn");
+    btn.disabled = true;
+    $("backupError").textContent = "";
+    $("backupOk").classList.add("hidden");
+    askStepUp("").then(function (step) {
+      var body = { backup: restoreData };
+      Object.keys(step).forEach(function (k) { body[k] = step[k]; });
+      return apiStep("/api/admin/backup/restore", { method: "POST", body: body });
+    }).then(function () {
+      var ok = $("backupOk");
+      ok.textContent = "تمت الاستعادة — بنحدّث أقسام اللوحة بالبيانات المستعادة.";
+      ok.classList.remove("hidden");
+      restoreData = null;
+      $("restoreFile").value = "";
+      $("restoreSummary").textContent = "";
+      loadAll();
+    }).catch(function (err) {
+      $("backupError").textContent =
+        stepUpErrorText(err, "تعذر استعادة النسخة، جرّب تاني.");
+      btn.disabled = !restoreData;
+    }).then(function () { backupBusy = false; });
   });
 })();
 </script>
