@@ -115,6 +115,11 @@
  ]
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app-e80722b839.css">
+<style>.iq-standalone{margin:18px 0}.iq-standalone .tool-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}.iq-standalone .tool-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}.iq-standalone .tool-head h2{margin:0;font-size:1.45rem}#iqStubs{display:none!important}</style>
 <style>*{box-sizing:border-box}body{font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;margin:0;background:#f3f7f5;color:#0e201b;line-height:1.9}
 header{background:#07493d;color:#fff;padding:14px 20px}header a{color:#fff;text-decoration:none;font-weight:800;font-size:1.25rem}
 header span{display:block;font-size:.9rem;opacity:.85;font-weight:400}
@@ -139,10 +144,46 @@ h2{color:#2fd3ae}.crumbs,footer{color:#9db8ae}.badge{background:#182a21;border-c
 <p><span class="badge">بيانات وExcel</span> <span class="badge">معالجة محلية على جهازك</span> <span class="badge">مجانية وبدون تسجيل</span></p>
 <p>افتح ملف Excel أو CSV، نظّف الصفوف الفاضية والمكررة، ونزّل النتيجة CSV أو JSON.</p>
 
-<p><a class="cta" href="/#tool=exceltool">افتح الأداة دلوقتي</a></p>
+<section class="iq-standalone" aria-label="استخدام الأداة مباشرة">
+<div id="toolView">
+<nav class="crumbs" id="crumbs" aria-label="مسار التنقل" style="display:none"></nav>
+<div class="tool-head">
+<div class="card-ico" id="toolIco" aria-hidden="true"></div>
+<div class="th-tx">
+<h2 id="toolTitle"></h2>
+<p class="desc" id="toolDesc"></p>
+<div class="card-badges" id="toolBadges"></div>
+</div>
+<div class="tool-head-actions">
+<button type="button" class="icon-btn" id="toolFavBtn" aria-label="المفضلة" title="المفضلة"></button>
+<button type="button" class="icon-btn" id="toolShareBtn" aria-label="مشاركة الأداة" title="مشاركة الأداة"></button>
+</div>
+</div>
+<div class="tool-tabs" id="toolTabs" role="tablist" style="display:none"></div>
+<div class="tool-box">
+<form id="toolForm" novalidate>
+<div class="fields" id="toolFields"></div>
+<div class="actions" id="toolActions">
+<button class="btn" type="submit" id="runBtn">احسب</button>
+<button class="btn ghost" type="button" id="copyBtn" style="display:none">انسخ النتيجة</button>
+<button class="btn ghost" type="button" id="dlResultBtn" style="display:none">نزّل النتيجة TXT</button>
+<button class="btn ghost" type="button" id="shareBtn" style="display:none">شارك النتيجة</button>
+</div>
+</form>
+<p class="drop-hint" id="dropHint" style="display:none">تقدر تسحب ملفك وتفلته هنا بدل ما تدوّر عليه.</p>
+<div class="err" id="toolErr" role="alert"></div>
+<div class="result" id="toolResult" aria-live="polite"></div>
+</div>
+<button class="back" type="button" id="backBtn" style="display:none">→ رجوع</button>
+<div class="related" style="display:none">
+<h3 id="relatedTitle">أدوات مرتبطة</h3>
+<div class="grid" id="relatedGrid"></div>
+</div>
+</div>
+</section>
 <div class="card"><h2>الخصوصية والمعالجة</h2><p><strong>معالجة محلية على جهازك:</strong> الأداة دي بتشتغل جوه متصفحك على جهازك: اللي تدخّله أو تختاره من ملفات ما بيترفعش لأي خادم وما بيغادرش جهازك. (ممكن تتحمّل مكتبات برمجية مفتوحة المصدر من شبكة توصيل محتوى عند الحاجة لتشغيل الأداة، من غير ما ملفاتك تتبعت ليها.)</p></div>
 <h2>طريقة الاستخدام</h2>
-<ol><li>افتح «Excel وCSV: تنظيف وتحويل بيانات» من زر «افتح الأداة دلوقتي» — هتلاقيها ضمن أدوات القيصر (48 أداة فيها 163 وظيفة).</li><li>املأ الخانات المطلوبة: «تنظيف البيانات»، «اختار ملف Excel أو CSV».</li><li>اضغط زر «عالج الملف» وهتظهر النتيجة على طول.</li><li>انسخ النتيجة أو نزّلها لو الأداة بتوفّر تحميل، وعدّل المدخلات وجرّب تاني لو حبيت.</li></ol>
+<ol><li>استخدم الأداة مباشرة من النموذج اللي فوق في نفس الصفحة — من غير ما تروح لأي صفحة تانية.</li><li>املأ الخانات المطلوبة: «تنظيف البيانات»، «اختار ملف Excel أو CSV».</li><li>اضغط زر «عالج الملف» وهتظهر النتيجة على طول.</li><li>انسخ النتيجة أو نزّلها لو الأداة بتوفّر تحميل، وعدّل المدخلات وجرّب تاني لو حبيت.</li></ol>
 
 <h2>أسئلة شائعة</h2>
 <details><summary>هل «Excel وCSV: تنظيف وتحويل بيانات» مجانية؟</summary><p>أيوه، مجانية بالكامل وبالعربي، وبتشتغل من المتصفح على الموبايل والكمبيوتر من غير ما تدفع حاجة.</p></details><details><summary>هل محتاج أسجّل حساب عشان أستخدمها؟</summary><p>لا، من غير تسجيل ومن غير حساب — افتح الأداة واستخدمها على طول.</p></details><details><summary>إيه اللي محتاج أدخّله في «Excel وCSV: تنظيف وتحويل بيانات»؟</summary><p>الخانات المطلوبة: «تنظيف البيانات»، «اختار ملف Excel أو CSV». افتح ملف Excel أو CSV، نظّف الصفوف الفاضية والمكررة، ونزّل النتيجة CSV أو JSON.</p></details><details><summary>هل بياناتي أو ملفاتي بتغادر جهازي؟</summary><p>الأداة دي بتشتغل جوه متصفحك على جهازك: اللي تدخّله أو تختاره من ملفات ما بيترفعش لأي خادم وما بيغادرش جهازك. (ممكن تتحمّل مكتبات برمجية مفتوحة المصدر من شبكة توصيل محتوى عند الحاجة لتشغيل الأداة، من غير ما ملفاتك تتبعت ليها.)</p></details>
@@ -151,6 +192,10 @@ h2{color:#2fd3ae}.crumbs,footer{color:#9db8ae}.badge{background:#182a21;border-c
 <p><a class="cta" href="/#tool=exceltool">افتح «Excel وCSV: تنظيف وتحويل بيانات»</a></p>
 </main>
 <footer><a href="/">أدوات القيصر</a> — 48 أداة فيها 163 وظيفة، مجانية وبالعربي وبدون تسجيل.<br>
-النتائج إرشادية — راجعها قبل الاعتماد عليها في قرارات مالية أو شرعية أو صحية مهمة.</footer>
+النتائج إرشادية — راجعها قبل الاعتماد عليها في قرارات مالية أو شرعية أو صحية مهمة.<br><a href="/about.html">من نحن</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">الشروط</a> · <a href="/contact.html">تواصل معنا</a> · <a href="/tools.html">كل الأدوات</a></footer>
+<div id="iqStubs" hidden aria-hidden="true"><div id="announceBar"></div><div id="authArea"></div><div id="brandName"></div><div id="brandTag"></div><div id="catalog"></div><div id="emptyState"></div><div id="emptyText"></div><div id="emptyTitle"></div><div id="footCats"></div><div id="footCopy"></div><div id="footMail"></div><div id="footSocial"></div><div id="hero"></div><div id="heroChips"></div><div id="heroMeta"></div><div id="heroText"></div><div id="heroTitle"></div><div id="homeSections"></div><div id="homeView"></div><div id="maintenanceBar"></div><div id="navAllTools"></div><div id="sideCount"></div><div id="sideFoot"></div><div id="sideNav"></div><div id="sideOverlay"></div><div id="sideTitle"></div><div id="sidebar"></div><div id="suggestBox"></div><div id="toast"></div><div id="footAbout"></div><div id="footBrand"></div><div id="footCatsTitle"></div><div id="footContact"></div><div id="footFaq"></div><div id="footLinksTitle"></div><div id="footNote"></div><div id="footPrivacy"></div><div id="footReport"></div><div id="footTerms"></div><div id="footText"></div><div id="footAllTools"></div><div id="loginBtn"></div><div id="registerBtn"></div><div id="aboutTitle"></div><div id="privacyTitle"></div><div id="termsTitle"></div><div id="contentModalBody"></div><div id="contentModalTitle"></div><button type="button" id="brandBtn"></button><button type="button" id="heroMenuBtn"></button><button type="button" id="langBtn"></button><button type="button" id="menuBtn"></button><button type="button" id="navHome"></button><button type="button" id="searchBtn"></button><button type="button" id="sideClose"></button><button type="button" id="themeBtn"></button><dialog class="modal" id="aboutModal"></dialog><dialog class="modal" id="contentModal"></dialog><dialog class="modal" id="privacyModal"></dialog><dialog class="modal" id="termsModal"></dialog><form id="searchForm"><input id="searchInput" type="search"></form><nav id="bottomNav"><button type="button" data-bnav="home"><span></span></button><button type="button" data-bnav="cats"><span></span></button><button type="button" data-bnav="search"><span></span></button></nav></div><!-- iq-standalone-tool -->
+<script src="/assets/core-bf113bc1cc.js"></script>
+<script defer src="/assets/beacon-e278f18f9d.js"></script>
+<script>openTool('exceltool',true);</script>
 </body>
 </html>

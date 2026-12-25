@@ -45,7 +45,7 @@ document.head.appendChild(gaScript);
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"أدوات القيصر","alternateName":"Al Qaisar Tools","url":"https://islamalqaisar.live/","inLanguage":"ar","description":"أدوات القيصر — منصة أدوات رقمية عربية مجانية فيها 48 أداة تضم 163 وظيفة: PDF وصور وسيرة ذاتية وحاسبات وأدوات ملفات، أغلبها يعمل على جهاز المستخدم عدا نصوص أدوات الذكاء الاصطناعي.","publisher":{"@type":"Person","name":"إسلام القيصر","email":"islam@islamalqaisar.live"}}
 </script>
-<link rel="stylesheet" href="assets/app-003bf0b28c.css">
+<link rel="stylesheet" href="assets/app-e80722b839.css">
 </head>
 <body>
 
@@ -60,30 +60,44 @@ document.head.appendChild(gaScript);
     </div>
     <button type="button" id="sideClose" aria-label="إغلاق القائمة">✕</button>
   </div>
+  <div class="drawer-quick" id="drawerQuick">
+    <div class="drawer-sec" id="drawerLinksTitle">روابط سريعة</div>
+    <nav class="drawer-links" aria-label="روابط سريعة">
+      <a href="tools.html" id="drawerAllTools">جميع الأدوات</a>
+      <a href="about.html" id="drawerAbout">من نحن</a>
+      <a href="contact.html" id="drawerContact">تواصل معنا</a>
+    </nav>
+    <div class="drawer-auth auth-area" id="drawerAuthArea">
+      <a class="auth-btn" href="login.html">تسجيل الدخول</a>
+      <a class="auth-btn primary" href="register.html">إنشاء حساب</a>
+    </div>
+  </div>
   <nav class="side-nav" id="sideNav"></nav>
   <div class="side-foot"><span class="dot" aria-hidden="true"></span><span id="sideFoot">كل الأدوات مجانية وبدون تسجيل</span></div>
 </aside>
 <div id="sideOverlay" aria-hidden="true"></div>
 
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="topbar-in">
-    <button type="button" id="menuBtn" aria-label="فتح قائمة الأقسام" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button type="button" class="brand" id="brandBtn" aria-label="أدوات القيصر — الرئيسية">
       <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18h18M4 18l-1-9 5 4 4-7 4 7 5-4-1 9z"/></svg></span>
       <span class="brand-tx"><b id="brandName">أدوات القيصر</b><small id="brandTag">منصة الأدوات الرقمية العربية</small></span>
     </button>
     <nav class="topnav" aria-label="التنقل الرئيسي">
       <button type="button" class="nav-link" id="navHome">الرئيسية</button>
-      <a class="nav-link" id="navAllTools" href="tools.html" style="text-decoration:none">جميع الأدوات</a>
-      <a class="nav-link" href="about.html" style="text-decoration:none">من نحن</a>
-      <a class="nav-link" href="contact.html" style="text-decoration:none">تواصل معنا</a>
+      <a class="nav-link" id="navAllTools" href="tools.html">جميع الأدوات</a>
+      <a class="nav-link" id="navAbout" href="about.html">من نحن</a>
+      <a class="nav-link" id="navContact" href="contact.html">تواصل معنا</a>
       <span class="auth-area" id="authArea">
         <a class="auth-btn" id="loginBtn" href="login.html">تسجيل الدخول</a>
         <a class="auth-btn primary" id="registerBtn" href="register.html">إنشاء حساب</a>
       </span>
-      <button type="button" class="icon-btn" id="langBtn" aria-label="English">EN</button>
-      <button type="button" class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي"></button>
     </nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي"></button>
+      <button type="button" class="icon-btn lang-btn" id="langBtn" aria-label="English">EN</button>
+      <button type="button" id="menuBtn" aria-label="فتح قائمة الأقسام" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
   </div>
 </header>
 <div id="announceBar" class="announce-bar" role="status" hidden></div>
@@ -97,7 +111,7 @@ document.head.appendChild(gaScript);
         <p id="heroText">48 أداة عربية مجانية فيها 163 وظيفة. دوّر بكلامك العادي أو اختار تصنيفًا — بدون تسجيل.</p>
         <form class="searchbox search-wrap" id="searchForm" role="search" autocomplete="off">
           <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
-          <input id="searchInput" type="search" placeholder="دوّر بكلامك… مثال: صغّر ملف، شيل الخلفية، اعمل CV، زكاة" aria-label="ابحث عن أداة" aria-expanded="false" aria-controls="suggestBox">
+          <input id="searchInput" type="search" placeholder="ابحث: ضغط صورة، زكاة..." aria-label="ابحث عن أداة" aria-expanded="false" aria-controls="suggestBox">
           <span class="search-kbd" aria-hidden="true">Ctrl K</span>
           <button type="submit" id="searchBtn">ابحث</button>
           <div class="suggest" id="suggestBox" role="listbox" aria-label="اقتراحات البحث"></div>
@@ -106,7 +120,7 @@ document.head.appendChild(gaScript);
         <div class="hero-cta">
           <button type="button" class="cta primary" id="heroMenuBtn">افتح قائمة الأدوات</button>
         </div>
-        <div class="hero-meta" id="heroMeta"></div>
+        <div class="hero-meta" id="heroMeta">48 أداة مجانية · بدون تسجيل · أغلبها على جهازك</div>
       </div>
     </section>
 
@@ -197,9 +211,9 @@ document.head.appendChild(gaScript);
 <dialog class="modal" id="aboutModal" aria-labelledby="aboutTitle">
   <div class="modal-in">
     <h2 id="aboutTitle">من نحن</h2>
-    <p><b>أدوات القيصر</b> منصة أدوات رقمية عربية مجانية، هدفها إن أي حد يقدر ينجز شغله اليومي — تحويل ملفات، تحرير صور، إنشاء سيرة ذاتية، حسابات مالية وشرعية، وأدوات دراسة وشغل — من مكان واحد وبالعربي، من غير تسجيل، وملفاته في الأدوات المحلية ما تطلعش من جهازه (عدا نصوص أدوات الذكاء الاصطناعي اللي بتتبعت لخدمة الذكاء الاصطناعي).</p>
-    <p>للتواصل والاقتراحات: <a href="mailto:islam@islamalqaisar.live">islam@islamalqaisar.live</a></p>
-    <button type="button" class="btn ghost modal-close" data-close>إغلاق</button>
+    <div id="aboutBody"><p><b>أدوات القيصر</b> منصة أدوات رقمية عربية مجانية، هدفها إن أي حد يقدر ينجز شغله اليومي — تحويل ملفات، تحرير صور، إنشاء سيرة ذاتية، حسابات مالية وشرعية، وأدوات دراسة وشغل — من مكان واحد وبالعربي، من غير تسجيل، وملفاته في الأدوات المحلية ما تطلعش من جهازه (عدا نصوص أدوات الذكاء الاصطناعي اللي بتتبعت لخدمة الذكاء الاصطناعي).</p>
+    <p>للتواصل والاقتراحات: <a href="mailto:islam@islamalqaisar.live">islam@islamalqaisar.live</a></p></div>
+    <button type="button" class="btn ghost modal-close" id="aboutClose" data-close>إغلاق</button>
   </div>
 </dialog>
 
@@ -228,14 +242,14 @@ document.head.appendChild(gaScript);
 <dialog class="modal" id="termsModal" aria-labelledby="termsTitle">
   <div class="modal-in">
     <h2 id="termsTitle">شروط الاستخدام</h2>
-    <p>استخدامك لمنصة <b>أدوات القيصر</b> يعني موافقتك على الشروط التالية:</p>
+    <div id="termsBody"><p>استخدامك لمنصة <b>أدوات القيصر</b> يعني موافقتك على الشروط التالية:</p>
     <ul>
       <li>الأدوات مجانية للاستخدام الشخصي والمهني، والنتائج <b>إرشادية</b> — راجعها قبل الاعتماد عليها في قرارات مالية أو شرعية أو قانونية مهمة.</li>
       <li>أنت مسؤول عن الملفات التي تعالجها وعن امتلاكك حق استخدامها وتعديلها.</li>
       <li>حسابات الزكاة والميراث مبنية على القواعد المشهورة، وللحالات الخاصة يُرجع لأهل العلم.</li>
       <li>لا نتحمل مسؤولية أي ضرر ناتج عن استخدام النتائج دون مراجعة.</li>
-    </ul>
-    <button type="button" class="btn ghost modal-close" data-close>إغلاق</button>
+    </ul></div>
+    <button type="button" class="btn ghost modal-close" id="termsClose" data-close>إغلاق</button>
   </div>
 </dialog>
 
@@ -243,13 +257,13 @@ document.head.appendChild(gaScript);
   <div class="modal-in">
     <h2 id="contentModalTitle"></h2>
     <div class="content-body" id="contentModalBody"></div>
-    <button type="button" class="btn ghost modal-close" data-close>إغلاق</button>
+    <button type="button" class="btn ghost modal-close" id="contentClose" data-close>إغلاق</button>
   </div>
 </dialog>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/core-e6f11aab63.js"></script>
+<script src="assets/core-bf113bc1cc.js"></script>
 <script defer src="assets/beacon-e278f18f9d.js"></script>
 </body>
 </html>
