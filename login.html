@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://islamalqaisar-auth.es349711.workers.dev https://challenges.cloudflare.com; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="robots" content="noindex" />
 <meta name="color-scheme" content="light dark" />
@@ -54,6 +55,8 @@
   .otp-input{ text-align:center; letter-spacing:.45em; font-size:1.35rem !important;
     direction:ltr; font-variant-numeric:tabular-nums; }
   .back{ display:block; text-align:center; margin-top:18px; }
+  .captcha-box{ margin-top:16px; display:flex; justify-content:center; min-height:65px; }
+  .captcha-note{ color:var(--muted); font-size:.88rem; text-align:center; margin:8px 0 0; }
 </style>
 </head>
 <body>
@@ -94,7 +97,9 @@
       <form id="forgotForm">
         <label for="forgotEmail">البريد الإلكتروني</label>
         <input type="email" id="forgotEmail" autocomplete="email" required dir="ltr" style="text-align:left" />
-        <button type="submit" id="forgotBtn">إرسال الرمز</button>
+        <div class="captcha-box"><div id="forgotTurnstile"></div></div>
+        <p class="captcha-note" id="forgotCaptchaNote">أكمل التحقق من أنك إنسان عشان يفعّل زر إرسال الرمز.</p>
+        <button type="submit" id="forgotBtn" disabled>إرسال الرمز</button>
         <p class="error" id="forgotError" role="alert"></p>
       </form>
       <p class="note">إن تأخر الرمز، راجع مجلد الرسائل غير المرغوبة (Spam).</p>
@@ -124,6 +129,7 @@
   <a class="back" href="index.html">← رجوع للرئيسية</a>
 </div>
 
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script src="auth.js"></script>
 <script>
 (function () {
@@ -164,15 +170,52 @@
     }).catch(function (err) {
       $("loginError").textContent = err && err.status === 401
         ? "البريد أو كلمة السر غير صحيحة."
-        : err && err.status === 403
-          ? "الحساب ده موقوف حاليًا، تواصل مع صاحب الموقع."
-          : A.errorText(err, "تعذر تسجيل الدخول، راجع البيانات وجرّب تاني.");
+        : err && err.data && err.data.needsVerification
+          ? "الحساب لسه ما اتفعّلش — بعتنا رمز تحقق لبريدك، أكّده من صفحة إنشاء الحساب."
+          : err && err.status === 403
+            ? "الحساب ده موقوف حاليًا، تواصل مع صاحب الموقع."
+            : A.errorText(err, "تعذر تسجيل الدخول، راجع البيانات وجرّب تاني.");
       btn.disabled = false;
     });
   });
 
-  /* نسيت كلمة السر */
+  /* نسيت كلمة السر + Turnstile (action=forgot، يتحقق منه الخادم) */
   var resetEmail = "";
+  var forgotCaptchaToken = "";
+  var forgotWidgetId = null;
+  var forgotBusy = false;
+  function forgotCaptchaReset(message) {
+    forgotCaptchaToken = "";
+    $("forgotBtn").disabled = true;
+    if (message) $("forgotCaptchaNote").textContent = message;
+    if (window.turnstile && forgotWidgetId !== null) {
+      try { window.turnstile.reset(forgotWidgetId); } catch (e) {}
+    }
+  }
+  function renderForgotCaptcha() {
+    if (!window.turnstile || forgotWidgetId !== null) return;
+    forgotWidgetId = window.turnstile.render("#forgotTurnstile", {
+      sitekey: "0x4AAAAAAHA_COewDy2izvlv",
+      action: "forgot", language: "ar", theme: "auto", size: "flexible",
+      callback: function (token) {
+        forgotCaptchaToken = token;
+        $("forgotCaptchaNote").textContent = "تم التحقق. تقدر تطلب الرمز دلوقتي.";
+        $("forgotBtn").disabled = false;
+      },
+      "expired-callback": function () { forgotCaptchaReset("انتهت صلاحية التحقق، أكمله من جديد."); },
+      "error-callback": function () { forgotCaptchaReset("حصلت مشكلة في التحقق، جرّب تاني."); return true; },
+      "timeout-callback": function () { forgotCaptchaReset("التحقق أخد وقت طويل، أكمله من جديد."); }
+    });
+  }
+  var forgotCaptchaWait = setInterval(function () {
+    if (window.turnstile) { clearInterval(forgotCaptchaWait); renderForgotCaptcha(); }
+  }, 200);
+  setTimeout(function () {
+    if (forgotWidgetId === null) {
+      clearInterval(forgotCaptchaWait);
+      $("forgotCaptchaNote").textContent = "تعذر تحميل التحقق، حدّث الصفحة وجرّب تاني.";
+    }
+  }, 15000);
   $("forgotLink").addEventListener("click", function () {
     $("forgotEmail").value = $("email").value.trim();
     $("forgotError").textContent = "";
@@ -184,18 +227,27 @@
 
   $("forgotForm").addEventListener("submit", function (event) {
     event.preventDefault();
+    if (forgotBusy) return;
+    if (!forgotCaptchaToken) {
+      $("forgotError").textContent = "أكمل التحقق من أنك إنسان أولًا.";
+      return;
+    }
+    forgotBusy = true;
     var btn = $("forgotBtn");
     btn.disabled = true;
+    btn.textContent = "جاري الإرسال…";
     $("forgotError").textContent = "";
     resetEmail = $("forgotEmail").value.trim();
     /* رسالة عامة دايمًا: لا نكشف هل البريد مسجل ولا لأ */
     A.api("/api/forgot-password", {
-      method: "POST", auth: false, body: { email: resetEmail }
+      method: "POST", auth: false, body: { email: resetEmail, turnstileToken: forgotCaptchaToken }
     }).then(function () {
       show("resetView");
       $("resetCode").focus();
     }).catch(function (err) {
-      if (err && err.status === 429) {
+      if (err && err.status === 403) {
+        $("forgotError").textContent = "فشل التحقق من أنك إنسان، أكمله من جديد وجرّب تاني.";
+      } else if (err && err.status === 429) {
         $("forgotError").textContent = "طلبات كتيرة في وقت قصير، استنى شوية وجرّب تاني.";
       } else if (err && err.status >= 400 && err.status < 500) {
         /* حتى الخطأ هنا عام — نكمل لشاشة الرمز من غير كشف */
@@ -204,7 +256,11 @@
       } else {
         $("forgotError").textContent = A.errorText(err);
       }
-    }).then(function () { btn.disabled = false; });
+    }).then(function () {
+      forgotBusy = false;
+      btn.textContent = "إرسال الرمز";
+      forgotCaptchaReset("أكمل التحقق من جديد لو هتطلب رمز تاني.");
+    });
   });
 
   $("resetForm").addEventListener("submit", function (event) {

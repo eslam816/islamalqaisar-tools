@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://islamalqaisar-stats.es349711.workers.dev; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="color-scheme" content="light dark" />
@@ -70,12 +71,11 @@
 
   <section id="login" class="card login">
     <h1>إحصائيات «أدوات القيصر»</h1>
-    <p class="sub">صفحة خاصة — أدخل كلمة السر لعرض زيارات الموقع</p>
-    <form id="loginForm">
-      <input type="password" id="password" placeholder="كلمة السر" autocomplete="current-password" required />
-      <button type="submit" id="loginBtn">دخول</button>
-      <p class="error" id="loginError"></p>
-    </form>
+    <p class="sub">صفحة خاصة بصاحب الموقع — الدخول بحساب المدير نفسه،
+      من غير كلمة سر منفصلة.</p>
+    <p class="error" id="loginError"></p>
+    <p><a href="login.html"><button type="button">تسجيل الدخول</button></a></p>
+    <p><a href="dashboard.html">لوحة تحكم صاحب الموقع</a></p>
   </section>
 
   <section id="dashboard" class="hidden">
@@ -86,7 +86,7 @@
       </div>
       <div>
         <button class="ghost" id="refreshBtn" type="button">تحديث</button>
-        <button class="ghost" id="logoutBtn" type="button">خروج</button>
+        <a href="dashboard.html"><button class="ghost" type="button">لوحة التحكم</button></a>
       </div>
     </header>
 
@@ -141,11 +141,13 @@
 
 </div>
 
+<script src="auth.js"></script>
 <script>
 (function () {
   "use strict";
   var API = "https://islamalqaisar-stats.es349711.workers.dev/api/stats";
-  var STORAGE_KEY = "iq-stats-pass";
+  /* إزالة كلمة السر القديمة المحفوظة من أي جلسة سابقة نهائيًا */
+  try { sessionStorage.removeItem("iq-stats-pass"); } catch (e) {}
 
   var COUNTRIES = {
     EG: "مصر", SA: "السعودية", AE: "الإمارات", KW: "الكويت", QA: "قطر",
@@ -159,7 +161,6 @@
   var loginSection = document.getElementById("login");
   var dashboard = document.getElementById("dashboard");
   var loginError = document.getElementById("loginError");
-  var loginBtn = document.getElementById("loginBtn");
 
   function esc(value) {
     return String(value == null ? "" : value)
@@ -307,52 +308,31 @@
     dashboard.classList.remove("hidden");
   }
 
-  function load(password) {
-    loginBtn.disabled = true;
-    loginError.textContent = "";
-    return fetch(API, { headers: { "x-admin-pass": password } })
+  function load() {
+    var token = window.IQAuth ? window.IQAuth.getToken() : null;
+    if (!token) {
+      loginError.textContent = "سجّل دخولك بحساب المدير أولًا.";
+      return Promise.resolve();
+    }
+    loginError.textContent = "جاري تحميل الإحصائيات…";
+    return fetch(API, { headers: { "Authorization": "Bearer " + token } })
       .then(function (res) {
-        if (res.status === 401) throw new Error("unauthorized");
+        if (res.status === 401 || res.status === 403) throw new Error("unauthorized");
         if (!res.ok) throw new Error("server");
         return res.json();
       })
-      .then(function (data) {
-        try { sessionStorage.setItem(STORAGE_KEY, password); } catch (e) {}
-        render(data);
-      })
+      .then(function (data) { render(data); })
       .catch(function (err) {
-        try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
         dashboard.classList.add("hidden");
         loginSection.classList.remove("hidden");
         loginError.textContent = err && err.message === "unauthorized"
-          ? "كلمة السر غلط، جرّب تاني."
+          ? "الصفحة دي لصاحب الموقع فقط — سجّل دخولك بحساب المدير."
           : "حصلت مشكلة في الاتصال، جرّب تاني بعد شوية.";
-      })
-      .then(function () { loginBtn.disabled = false; });
+      });
   }
 
-  document.getElementById("loginForm").addEventListener("submit", function (event) {
-    event.preventDefault();
-    var password = document.getElementById("password").value;
-    if (password) load(password);
-  });
-
-  document.getElementById("refreshBtn").addEventListener("click", function () {
-    var saved = null;
-    try { saved = sessionStorage.getItem(STORAGE_KEY); } catch (e) {}
-    if (saved) load(saved);
-  });
-
-  document.getElementById("logoutBtn").addEventListener("click", function () {
-    try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
-    document.getElementById("password").value = "";
-    dashboard.classList.add("hidden");
-    loginSection.classList.remove("hidden");
-  });
-
-  var savedPassword = null;
-  try { savedPassword = sessionStorage.getItem(STORAGE_KEY); } catch (e) {}
-  if (savedPassword) load(savedPassword);
+  document.getElementById("refreshBtn").addEventListener("click", load);
+  load();
 })();
 </script>
 </body>

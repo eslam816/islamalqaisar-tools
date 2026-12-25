@@ -4,8 +4,24 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-MVYRHE22TT"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MVYRHE22TT');</script>
+<script>
+/* تحكم التتبع: رفض المستخدم (iq_tracking=off) أو Do Not Track يوقف
+   Google Analytics وعدّاد الزيارات وعدّ استخدام الأدوات فعلًا. */
+window.iqTrackingOff=function(){try{
+  return localStorage.getItem("iq_tracking")==="off" ||
+    navigator.doNotTrack==="1" || window.doNotTrack==="1";
+}catch(e){return false;}};
+if(!window.iqTrackingOff()){
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments);};
+  gtag('js',new Date());
+  gtag('config','G-MVYRHE22TT',{anonymize_ip:true});
+  var gaScript=document.createElement('script');
+  gaScript.async=true;
+  gaScript.src="https://www.googletagmanager.com/gtag/js?id=G-MVYRHE22TT";
+  document.head.appendChild(gaScript);
+}
+</script>
 <title>أدوات القيصر | منصة الأدوات الرقمية العربية</title>
 <meta name="description" content="أدوات القيصر — منصة عربية متكاملة فيها 48 أداة مجانية منظمة بتبويبات داخلية تضم 163 وظيفة: أدوات ذكاء اصطناعي، أدوات PDF، تحويل وضغط الصور وإزالة خلفية بالذكاء الاصطناعي وضغط وتحويل الفيديو، سيرة ذاتية، حاسبة زكاة وميراث، QR وباركود، فيديو وصوت، Excel، نصوص وحاسبات — أغلبها يعمل على جهازك (عدا نصوص أدوات الذكاء الاصطناعي) وبدون تسجيل." />
 <meta name="keywords" content="أدوات القيصر, أدوات مجانية, ذكاء اصطناعي, مساعد ذكي, كاتب محتوى, أدوات PDF, ضغط صور, تحويل ملفات, حاسبة زكاة, حاسبة ميراث, سيرة ذاتية, QR, تفقيط, أدوات عربية" />
@@ -553,7 +569,9 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
     <p><b>الجلسات:</b> بعد الدخول بنخزّن على الخادم هاش توكن الجلسة فقط (مش التوكن نفسه)، وصلاحيتها 30 يومًا كحد أقصى، وتسجيل الخروج بينهي الجلسة على الخادم فعلًا. التوكن نفسه بيتحفظ في متصفحك عشان تفضل داخل حسابك.</p>
     <p><b>مدة الاحتفاظ:</b> بيانات حسابك بتفضل محفوظة طول ما الحساب موجود. رموز التحقق المنتهية بتتمسح خلال 7 أيام من انتهائها، والجلسات المنتهية بتتمسح، وسجلات الأخطاء التقنية بتتمسح بعد 180 يومًا.</p>
     <p><b>حذف حسابك:</b> وانت مسجل دخول، اضغط «حذف حسابي» في أعلى الصفحة وأكّد بكلمة سرك، فيتمسح حسابك وجلساتك ورموزك من الخادم فورًا ونهائيًا. أو ابعت طلب حذف من بريدك المسجل إلى <a href="mailto:islam@islamalqaisar.live">islam@islamalqaisar.live</a>.</p>
-    <p><b>الإحصائيات:</b> نستخدم إحصائيات زيارات مجهولة الهوية لتحسين الموقع، وبنعدّ مرات فتح كل أداة باسم الأداة واليوم فقط في صورة مجمّعة، من غير ربط العدّ بحسابك أو بياناتك الشخصية. وعند حدوث خطأ تقني قد تُرسَل رسالة الخطأ واسم الأداة ومسار الصفحة للمساعدة في إصلاحه، من غير ملفاتك أو بياناتك.</p>
+    <p><b>الإحصائيات:</b> نستخدم إحصائيات زيارات مجهولة الهوية لتحسين الموقع، وبنعدّ مرات فتح كل أداة باسم الأداة واليوم فقط في صورة مجمّعة، من غير ربط العدّ بحسابك أو بياناتك الشخصية. وعند حدوث خطأ تقني قد تُرسَل رسالة الخطأ واسم الأداة ومسار الصفحة للمساعدة في إصلاحه، من غير ملفاتك أو بياناتك. وبنستخدم كمان Google Analytics (من Google) لفهم عدد الزيارات والصفحات الأكثر استخدامًا بصورة إجمالية، وGoogle قد تضع ملفات تعريف ارتباط وتعالج بيانات تقنية مثل نوع الجهاز والمتصفح والبلد.</p>
+    <p><b>التحكم في التتبع:</b> تقدر ترفض التتبع في أي وقت من الزر اللي تحت — الرفض بيوقف Google Analytics وعدّاد الزيارات وعدّ استخدام الأدوات على جهازك فورًا، وبيفضل شغال لحد ما ترجع تفعّله. وبنحترم إعداد «عدم التتبع» (Do Not Track) في متصفحك تلقائيًا.</p>
+    <p><button type="button" class="btn ghost" id="trackingToggleBtn">رفض التتبع</button></p>
     <p><b>تفضيلات محلية:</b> الثيم (داكن/فاتح) واللغة والمفضلة وآخر أدوات استخدمتها تُحفظ محليًا في متصفحك (localStorage)، وتقدر تمسحها في أي وقت من إعدادات المتصفح.</p>
     <p><b>خدمات خارجية:</b> تُحمَّل خطوط ومكتبات برمجية مفتوحة المصدر من شبكات توصيل محتوى (CDN) عند الحاجة إليها لتشغيل أداة معينة، دون إرسال ملفاتك إليها.</p>
     <p>لأي استفسار عن الخصوصية: <a href="mailto:islam@islamalqaisar.live">islam@islamalqaisar.live</a></p>
@@ -1683,7 +1701,7 @@ TOOLS.push(
     var cur=subs[idx%subs.length];
     if(cur.left<=0.01){idx++;if(subs.every(function(s){return s.left<=0.01;}))break;continue;}
     var take=Math.min(cur.left,budget,2);
-    today.push(cur.name+" "+fmt(take,1)+"س");cur.left-=take;budget-=take;idx++;}
+    today.push(esc(cur.name)+" "+fmt(take,1)+"س");cur.left-=take;budget-=take;idx++;}
    if(today.length)plan.push(["اليوم "+fmt(d),today.join(" + ")]);}
   return big(capacity>=total?"الخطة تكفي: "+fmt(total)+" ساعة في "+fmt(days)+" يوم"
     :"الوقت مش كافي: محتاج "+fmt(total)+" ساعة ومتاح "+fmt(capacity)+" بس")
@@ -2305,6 +2323,7 @@ window.addEventListener("storage",function(e){
 var iqLastToolUse={};
 function iqReportToolUse(id){
   try{
+    if(window.iqTrackingOff&&window.iqTrackingOff())return;
     if(!id||iqSuppressToolUse||typeof fetch!=="function")return;
     var now=Date.now();
     if(iqLastToolUse[id]&&now-iqLastToolUse[id]<5000)return;
@@ -5382,7 +5401,11 @@ function runExcelCompare(v){
     added.forEach(function(row){out.push(["مضاف في الثاني",row.join(" | ")]);});
     removed.forEach(function(row){out.push(["محذوف من الأول",row.join(" | ")]);});
     var csv="\ufeff"+out.map(function(row){
-      return row.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");
+      return row.map(function(c){
+        var v=String(c);
+        if(/^[=+\-@\t\r]/.test(v.replace(/^\s+/,"")))v="'"+v;
+        return '"'+v.replace(/"/g,'""')+'"';
+      }).join(",");
     }).join("\n");
     showResult(big("نتيجة المقارنة")+rows([
       ["صفوف الملف الأول",fmt(r[0].length)],["صفوف الملف الثاني",fmt(r[1].length)],
@@ -5826,6 +5849,25 @@ iqLoadPublicConfig();
   if(m)openTool(m[1]);
 })();
 </script>
+<script>
+(function(){
+  var btn=document.getElementById("trackingToggleBtn");
+  if(!btn)return;
+  function render(){
+    var off=false;
+    try{off=localStorage.getItem("iq_tracking")==="off";}catch(e){}
+    btn.textContent=off?"التتبع مرفوض على جهازك — اضغط لإعادة التفعيل":"رفض التتبع";
+  }
+  btn.addEventListener("click",function(){
+    try{
+      if(localStorage.getItem("iq_tracking")==="off")localStorage.removeItem("iq_tracking");
+      else localStorage.setItem("iq_tracking","off");
+    }catch(e){}
+    render();
+  });
+  render();
+})();
+</script>
 <!-- Private visit counter beacon — paste before </body> in index.html -->
 <script>
 (function () {
@@ -5870,6 +5912,7 @@ iqLoadPublicConfig();
     // regardless of Content-Type.
     function sendLeave() {
       try {
+        if (window.iqTrackingOff && window.iqTrackingOff()) return;
         if (!currentId || !startedAt) return;
         var duration = Math.round((Date.now() - startedAt) / 1000);
         var payload = JSON.stringify({
@@ -5893,6 +5936,7 @@ iqLoadPublicConfig();
 
     function send() {
       try {
+        if (window.iqTrackingOff && window.iqTrackingOff()) return;
         var path = currentPath();
         if (path === lastPath) return;
         // Close out the previous page/tool before starting the new one

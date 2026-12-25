@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://islamalqaisar-auth.es349711.workers.dev https://challenges.cloudflare.com; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="robots" content="noindex" />
 <meta name="color-scheme" content="light dark" />
@@ -67,7 +68,8 @@
         <label for="email">البريد الإلكتروني</label>
         <input type="email" id="email" autocomplete="email" required dir="ltr" style="text-align:left" />
         <label for="password">كلمة السر</label>
-        <input type="password" id="password" autocomplete="new-password" required />
+        <input type="password" id="password" autocomplete="new-password" required minlength="10" maxlength="128" />
+        <p class="captcha-note">كلمة السر 10 أحرف على الأقل.</p>
         <label for="password2">تأكيد كلمة السر</label>
         <input type="password" id="password2" autocomplete="new-password" required />
         <div class="captcha-box"><div id="turnstileWidget"></div></div>
@@ -110,6 +112,22 @@
   function $(id) { return document.getElementById(id); }
   var email = "";
   var countdownTimer = null;
+  var busy = false; /* منع إرسال مكرر */
+  var STATE_KEY = "iq_register_state";
+  /* حفظ المرحلة والاسم والبريد فقط (لا كلمة سر أبدًا) حتى لا يضيع
+     التقدم عند تحديث الصفحة أو خطأ مؤقت */
+  function saveState(stage) {
+    try {
+      sessionStorage.setItem(STATE_KEY, JSON.stringify({
+        stage: stage, name: $("name").value.trim(),
+        email: email || $("email").value.trim(), ts: Date.now()
+      }));
+    } catch (e) {}
+  }
+  function clearState() { try { sessionStorage.removeItem(STATE_KEY); } catch (e) {} }
+  ["name", "email"].forEach(function (id) {
+    $(id).addEventListener("input", function () { saveState("form"); });
+  });
   var captchaToken = "";
   var captchaWidgetId = null;
 
@@ -175,6 +193,7 @@
   }
 
   function showOtp() {
+    saveState("otp");
     $("registerView").classList.add("hidden");
     $("otpView").classList.remove("hidden");
     $("otpEmail").textContent = email;
@@ -187,6 +206,7 @@
 
   $("registerForm").addEventListener("submit", function (event) {
     event.preventDefault();
+    if (busy) return;
     if (!captchaToken) {
       $("registerError").textContent = "أكمل التحقق من أنك إنسان أولًا.";
       return;
@@ -196,9 +216,12 @@
       return;
     }
     var btn = $("registerBtn");
+    busy = true;
     btn.disabled = true;
+    btn.textContent = "جاري إرسال رمز التحقق…";
     $("registerError").textContent = "";
     email = $("email").value.trim();
+    saveState("form");
     A.api("/api/register", {
       method: "POST", auth: false,
       body: { name: $("name").value.trim(), email: email, password: $("password").value,
@@ -210,6 +233,7 @@
       var needsOtp = !data || data.needsVerification || data.verificationRequired ||
                      data.otpRequired || !session;
       if (session && !needsOtp) {
+        clearState();
         A.saveSession(session.token, session.user, true);
         window.location.href = "index.html";
         return;
@@ -220,6 +244,8 @@
         ? "البريد ده مسجل أصلًا، جرّب تسجيل الدخول."
         : A.errorText(err, "تعذر إنشاء الحساب، راجع البيانات وجرّب تاني.");
     }).then(function () {
+      busy = false;
+      btn.textContent = "إنشاء الحساب";
       /* التوكن أحادي الاستخدام: إعادة التحقق بعد كل محاولة إرسال */
       captchaReset("أكمل التحقق من جديد لو هتحاول مرة تانية.");
     });
@@ -227,17 +253,21 @@
 
   $("otpForm").addEventListener("submit", function (event) {
     event.preventDefault();
+    if (busy) return;
     var code = $("otpCode").value.trim();
     if (!/^[0-9]{6}$/.test(code)) {
       $("otpError").textContent = "الرمز لازم يكون 6 أرقام.";
       return;
     }
     var btn = $("otpBtn");
+    busy = true;
     btn.disabled = true;
+    btn.textContent = "جاري التأكيد…";
     $("otpError").textContent = "";
     A.api("/api/verify-otp", {
       method: "POST", auth: false, body: { email: email, code: code }
     }).then(function (data) {
+      clearState();
       var session = A.sessionFrom(data);
       if (session) {
         A.saveSession(session.token, session.user, true);
@@ -250,11 +280,15 @@
       $("otpError").textContent = err && (err.status === 400 || err.status === 401)
         ? "الرمز غير صحيح أو انتهت صلاحيته، راجعه أو اطلب رمز جديد."
         : A.errorText(err, "تعذر التأكيد، جرّب تاني.");
+      busy = false;
       btn.disabled = false;
+      btn.textContent = "تأكيد ودخول";
     });
   });
 
   $("resendBtn").addEventListener("click", function () {
+    if (busy) return;
+    busy = true;
     var btn = $("resendBtn");
     btn.disabled = true;
     $("otpError").textContent = "";
@@ -266,16 +300,27 @@
       ok.classList.remove("hidden");
     }).catch(function (err) {
       $("otpError").textContent = A.errorText(err, "تعذر إعادة الإرسال، جرّب تاني بعد شوية.");
-    }).then(function () { startResendCountdown(); });
+    }).then(function () { busy = false; startResendCountdown(); });
   });
 
   $("otpBack").addEventListener("click", function (e) {
     e.preventDefault();
+    clearState();
     clearInterval(countdownTimer);
     $("otpView").classList.add("hidden");
     $("registerView").classList.remove("hidden");
     $("email").focus();
   });
+
+  /* استعادة المرحلة بعد تحديث الصفحة (صالحة 30 دقيقة) */
+  try {
+    var saved = JSON.parse(sessionStorage.getItem(STATE_KEY) || "null");
+    if (saved && Date.now() - (saved.ts || 0) < 30 * 60 * 1000) {
+      if (saved.name) $("name").value = saved.name;
+      if (saved.email) { $("email").value = saved.email; email = saved.email; }
+      if (saved.stage === "otp" && saved.email) showOtp();
+    } else if (saved) clearState();
+  } catch (e) {}
 })();
 </script>
 </body>
