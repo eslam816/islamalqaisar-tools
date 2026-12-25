@@ -121,6 +121,8 @@ svg{display:block}
 .brand-tx small{color:var(--muted);font-size:.78rem;font-weight:600}
 .topnav{display:flex;gap:4px;margin-inline-start:auto;align-items:center}
 .topnav button{min-height:42px;padding:6px 13px;border-radius:999px;border:1px solid transparent;background:transparent;font-weight:700;color:var(--ink);white-space:nowrap;transition:background .15s,color .15s}
+.topnav a.nav-link{display:inline-flex;align-items:center;min-height:42px;padding:6px 13px;border-radius:999px;border:1px solid transparent;font-weight:700;color:var(--ink);white-space:nowrap}
+.topnav a.nav-link:hover{background:var(--surface2);color:var(--brand)}
 .topnav button:hover{background:var(--surface2);color:var(--brand)}
 .topnav button.on{background:color-mix(in srgb,var(--brand) 13%,var(--surface));color:var(--brand)}
 .icon-btn{width:42px;height:42px;flex:0 0 42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink);font-weight:800;font-size:.88rem}
@@ -511,6 +513,8 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
     <nav class="topnav" aria-label="التنقل الرئيسي">
       <button type="button" class="nav-link" id="navHome">الرئيسية</button>
       <a class="nav-link" id="navAllTools" href="tools.html" style="text-decoration:none">جميع الأدوات</a>
+      <a class="nav-link" href="about.html" style="text-decoration:none">من نحن</a>
+      <a class="nav-link" href="contact.html" style="text-decoration:none">تواصل معنا</a>
       <span class="auth-area" id="authArea">
         <a class="auth-btn" id="loginBtn" href="login.html">تسجيل الدخول</a>
         <a class="auth-btn primary" id="registerBtn" href="register.html">إنشاء حساب</a>
@@ -604,10 +608,10 @@ dialog.modal::backdrop{background:rgba(5,30,24,.55);backdrop-filter:blur(2px)}
       <div>
         <h3 id="footLinksTitle">روابط مهمة</h3>
         <div class="foot-links">
-          <button type="button" data-modal="aboutModal" data-content="about" id="footAbout">من نحن</button>
-          <button type="button" data-modal="privacyModal" data-content="privacy" id="footPrivacy">سياسة الخصوصية</button>
-          <button type="button" data-modal="termsModal" data-content="terms" id="footTerms">شروط الاستخدام</button>
-          <button type="button" data-content="contact" id="footContact">تواصل معنا</button>
+          <a href="about.html" id="footAbout">من نحن</a>
+          <a href="privacy.html" id="footPrivacy">سياسة الخصوصية</a>
+          <a href="terms.html" id="footTerms">شروط الاستخدام</a>
+          <a href="contact.html" id="footContact">تواصل معنا</a>
           <button type="button" data-content="faq" id="footFaq">الأسئلة الشائعة</button>
           <a href="mailto:islam@islamalqaisar.live" id="footMail">تواصل: islam@islamalqaisar.live</a>
           <a href="mailto:islam@islamalqaisar.live?subject=%D8%A5%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D9%85%D8%B4%D9%83%D9%84%D8%A9%20%D9%81%D9%8A%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D9%82%D9%8A%D8%B5%D8%B1" id="footReport">إبلاغ عن مشكلة</a>
@@ -3438,7 +3442,7 @@ function renderHome(){
     +L("خصوصيتك: ","Your privacy: ")+"</b>"
     +L("بنستخدم إحصائيات استخدام عامة ومجهولة لتحسين المنصة، من غير ربطها بحسابك أو بملفاتك.",
         "We use general, anonymous usage statistics to improve the platform, without linking them to your account or files.")
-    +'</p><button type="button" data-modal="privacyModal" data-content="privacy">'+L("سياسة الخصوصية","Privacy policy")+"</button></section>";
+    +'</p><a class="btn ghost" href="privacy.html" style="text-decoration:none">'+L("سياسة الخصوصية","Privacy policy")+"</a></section>";
   var blockKeys=["categories","featured","benefits","privacy"];
   if(iqHomeSections){
     var defaultOrder={categories:0,featured:1,benefits:2,privacy:3};

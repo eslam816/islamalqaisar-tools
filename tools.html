@@ -80,5 +80,8 @@ function render(){
 document.getElementById("q").addEventListener("input",function(e){q=e.target.value;render();});
 render();
 </script>
+<script>
+try{var _q=new URLSearchParams(location.search).get("q");if(_q){var _i=document.getElementById("q");if(_i){_i.value=_q;_i.dispatchEvent(new Event("input",{bubbles:true}));}}}catch(e){}
+</script>
 </body>
 </html>

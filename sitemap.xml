@@ -118,4 +118,8 @@
 <url><loc>https://islamalqaisar.live/tools/zakatgold.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/zakathub.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://islamalqaisar.live/tools/zakattotal.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://islamalqaisar.live/about.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://islamalqaisar.live/contact.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://islamalqaisar.live/privacy.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+<url><loc>https://islamalqaisar.live/terms.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>
