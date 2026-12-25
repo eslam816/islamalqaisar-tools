@@ -4857,26 +4857,77 @@ function loadVideoMeta(file){
     video.src=url;
   });
 }
+function frameMean(canvas){
+  try{
+    var s=document.createElement("canvas");s.width=32;s.height=18;
+    var g=s.getContext("2d",{willReadFrequently:true});
+    g.drawImage(canvas,0,0,32,18);
+    var d=g.getImageData(0,0,32,18).data,sum=0;
+    for(var i=0;i<d.length;i+=4)sum+=d[i]+d[i+1]+d[i+2];
+    return sum/(d.length/4*3);
+  }catch(e){return 255;}
+}
 function runVideoFrame(v){
-  if(!v.file)throw kind==="audioconvert"?"اختار ملف صوتي الأول.":"اختار فيديو الأول.";
+  if(!v.file)throw "اختار فيديو الأول.";
   var at=Math.max(0,num(v.at)||1);
   showResult(big("جاري استخراج اللقطة…"));
   loadVideoMeta(v.file).then(function(o){
     var video=o.video;
-    if(at>=video.duration)at=Math.max(0,video.duration-0.1);
-    video.onseeked=function(){
+    /* بعض متصفحات الموبايل لا تفك ترميز إطار فيديو غير معروض في الصفحة،
+       وحدث seeked قد يسبق عرض الإطار فتخرج اللقطة سوداء. نعرضه مخفيًا،
+       وننتظر تقديم الإطار فعليًا، ونعيد المحاولة إن خرجت سوداء. */
+    video.preload="auto";
+    video.style.cssText="position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0;pointer-events:none";
+    document.body.appendChild(video);
+    if(at>=video.duration)at=Math.max(0,video.duration-0.25);
+    var offsets=[0,0.12,-0.12,0.35],attempt=0,done=false;
+    function cleanup(){try{video.pause();video.remove();}catch(e){}URL.revokeObjectURL(o.url);}
+    function capture(){
       var canvas=document.createElement("canvas");
       canvas.width=video.videoWidth;canvas.height=video.videoHeight;
       canvas.getContext("2d").drawImage(video,0,0);
-      URL.revokeObjectURL(o.url);
+      if(frameMean(canvas)<=8&&attempt<offsets.length-1){attempt++;tryAt();return;}
+      if(frameMean(canvas)<=8){
+        cleanup();
+        showError("اللقطة طلعت سوداء في كل المحاولات — ممكن المشهد نفسه أسود عند الثانية دي، أو صيغة الفيديو غير مدعومة في متصفحك. جرّب ثانية تانية أو حوّل الفيديو MP4 الأول.");
+        return;
+      }
+      done=true;cleanup();
       canvasBlob(canvas,"image/jpeg",0.92).then(function(blob){
         previewDownload(canvas,blob,"video-frame-islam-alqaisar.jpg",
           [["أبعاد الفيديو",fmt(video.videoWidth)+" × "+fmt(video.videoHeight)],
            ["مدة الفيديو",fmt(video.duration,1)+" ثانية"],
            ["اللقطة عند الثانية",fmt(at,1)]]);
       });
-    };
-    video.currentTime=at;
+    }
+    function waitFrame(){
+      var fired=false;
+      function go(){if(!fired){fired=true;capture();}}
+      if(video.requestVideoFrameCallback){
+        video.requestVideoFrameCallback(function(){requestAnimationFrame(go);});
+        setTimeout(go,900);
+      }else{
+        requestAnimationFrame(function(){requestAnimationFrame(go);});
+        setTimeout(go,900);
+      }
+    }
+    function tryAt(){
+      var t=Math.min(Math.max(0,at+offsets[attempt]),Math.max(0,video.duration-0.05));
+      var seeked=false;
+      video.onseeked=function(){
+        if(seeked)return;seeked=true;
+        /* تشغيل لحظي صامت يجبر المتصفح على تقديم الإطار قبل الرسم */
+        var p=video.play();
+        if(p&&p.then)p.then(function(){setTimeout(function(){video.pause();waitFrame();},90);})
+          .catch(function(){waitFrame();});
+        else setTimeout(function(){video.pause();waitFrame();},90);
+      };
+      if(Math.abs(video.currentTime-t)<0.01&&video.readyState>=2)video.onseeked();
+      else video.currentTime=t;
+      setTimeout(function(){if(!seeked&&!done){seeked=true;waitFrame();}},2500);
+    }
+    if(video.readyState>=2)tryAt();
+    else video.oncanplay=function(){video.oncanplay=null;tryAt();};
   }).catch(function(){showError("مش قادرين نقرأ الفيديو ده، جرّب MP4 أو WebM.");});
 }
 function runVideoTrim(v){
