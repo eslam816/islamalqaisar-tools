@@ -65,6 +65,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:26px 0
 .center{text-align:center}
 @media(max-width:640px){.card{padding:22px 18px}h1{font-size:1.55rem}}
 </style>
+<meta name="google-adsense-account" content="ca-pub-7286909344786575">
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
@@ -77,25 +78,60 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:26px 0
 <h2>البريد الإلكتروني</h2>
 <p>راسلنا مباشرة على: <a href="mailto:islam@islamalqaisar.live">islam@islamalqaisar.live</a></p>
 <h2>نموذج سريع</h2>
-<p>املأ النموذج واضغط «افتح البريد للإرسال»، وسيفتح تطبيق البريد عندك بالرسالة جاهزة لتراجعها وترسلها بنفسك. النموذج لا يرسل أي بيانات إلى خادمنا.</p>
+<p>املأ النموذج واضغط «أرسل الرسالة»، وستصلنا مباشرة مع بريدك للرد عليك. تُحفظ الرسالة على خادمنا وتُرسل إلى بريد الموقع، ويحمي النموذجَ تحققٌ من أنك إنسان لمنع الرسائل المزعجة. إن تعذر الإرسال المباشر لأي سبب، سنفتح لك تطبيق البريد بالرسالة جاهزة كبديل.</p>
 <form id="contactForm">
 <label for="cName">اسمك</label>
-<input type="text" id="cName" autocomplete="name" placeholder="الاسم">
+<input type="text" id="cName" autocomplete="name" placeholder="الاسم" required maxlength="80">
+<label for="cEmail">بريدك الإلكتروني (للرد عليك)</label>
+<input type="email" id="cEmail" autocomplete="email" placeholder="name@example.com" required>
 <label for="cSubject">الموضوع</label>
-<input type="text" id="cSubject" placeholder="مثال: اقتراح أداة / بلاغ عن عطل">
+<input type="text" id="cSubject" placeholder="مثال: اقتراح أداة / بلاغ عن عطل" maxlength="120">
 <label for="cMsg">رسالتك</label>
-<textarea id="cMsg" rows="6" placeholder="اكتب رسالتك هنا…"></textarea>
-<p style="margin-top:18px"><button class="btn" type="submit">افتح البريد للإرسال</button></p>
+<textarea id="cMsg" rows="6" placeholder="اكتب رسالتك هنا…" required minlength="10" maxlength="4000"></textarea>
+<input type="text" id="cWebsite" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<div id="contactTurnstile" style="margin-top:14px"></div>
+<p id="contactStatus" role="status" aria-live="polite"></p>
+<p style="margin-top:18px"><button class="btn" type="submit" id="contactBtn">أرسل الرسالة</button></p>
 </form>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script>
+(function(){
+var token="",widgetId=null;
+function renderTurnstile(){
+  if(!window.turnstile||widgetId!==null)return;
+  widgetId=window.turnstile.render("#contactTurnstile",{sitekey:"0x4AAAAAAHA_COewDy2izvlv",action:"contact",
+    callback:function(tk){token=tk;},
+    "expired-callback":function(){token="";},
+    "error-callback":function(){token="";}});
+}
+var iv=setInterval(function(){renderTurnstile();if(widgetId!==null)clearInterval(iv);},300);
+setTimeout(function(){clearInterval(iv);},15000);
 document.getElementById("contactForm").addEventListener("submit",function(e){
 e.preventDefault();
 var name=document.getElementById("cName").value.trim();
+var email=document.getElementById("cEmail").value.trim();
 var subject=document.getElementById("cSubject").value.trim()||"رسالة من موقع أدوات القيصر";
 var msg=document.getElementById("cMsg").value.trim();
-var body=(name?("الاسم: "+name+"\n\n"):"")+msg;
-location.href="mailto:islam@islamalqaisar.live?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+var status=document.getElementById("contactStatus");
+var btn=document.getElementById("contactBtn");
+function mailtoFallback(){
+  var body="الاسم: "+name+"\nالبريد: "+email+"\n\n"+msg;
+  location.href="mailto:islam@islamalqaisar.live?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+}
+if(!token){status.textContent="أكمل التحقق من أنك إنسان أولاً، أو راسلنا مباشرة على البريد أعلاه.";return;}
+btn.disabled=true;status.textContent="جارٍ الإرسال…";
+fetch("https://islamalqaisar-auth.es349711.workers.dev/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({name:name,email:email,subject:subject,message:msg,website:document.getElementById("cWebsite").value,turnstileToken:token})})
+.then(function(r){return r.json().catch(function(){return{};}).then(function(d){return{ok:r.ok,d:d};});})
+.then(function(res){
+  btn.disabled=false;
+  if(res.ok&&res.d.ok){status.textContent="وصلت رسالتك، شكراً لك. سنرد على بريدك قريباً إن شاء الله.";document.getElementById("contactForm").reset();token="";if(window.turnstile&&widgetId!==null)window.turnstile.reset(widgetId);}
+  else if(res.d&&res.d.error){status.textContent=res.d.error;token="";if(window.turnstile&&widgetId!==null)window.turnstile.reset(widgetId);}
+  else{status.textContent="تعذر الإرسال المباشر، سنفتح تطبيق البريد كبديل.";mailtoFallback();}
+})
+.catch(function(){btn.disabled=false;status.textContent="تعذر الإرسال المباشر، سنفتح تطبيق البريد كبديل.";mailtoFallback();});
 });
+})();
 </script>
 <h2>عشان نقدر نساعدك بسرعة</h2>
 <p>لو بتبلّغ عن عطل في أداة، اذكر اسم الأداة، والمتصفح والجهاز اللي بتستخدمه، والخطوات اللي عملتها قبل ما تظهر المشكلة، ونص رسالة الخطأ لو ظهرت. ولو ملاحظتك على نتيجة حساب، ابعت الأرقام اللي دخلتها والنتيجة اللي طلعت والنتيجة اللي كنت متوقعها، عشان نقدر نعيد التجربة ونراجع الحساب نفسه.</p>
