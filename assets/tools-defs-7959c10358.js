@@ -1,13 +1,16 @@
 registerTools([
 /* ===== money ===== */
-{id:"zakat",cat:"money",hot:1,title:"حاسبة زكاة المال",desc:"احسب زكاة مالك (2.5%) واعرف هل بلغ النصاب، بناءً على سعر جرام الذهب عيار 21.",kw:"زكاة المال نصاب ذهب صدقة",
+{id:"zakat",cat:"money",hot:1,title:"حاسبة زكاة المال",desc:"احسب زكاة مالك (2.5%) واعرف هل بلغ النصاب الشرعي (85 جرام ذهب خالص)، بتحويل سعر جرام عيار 21 لما يعادله خالصاً.",kw:"زكاة المال نصاب ذهب صدقة",
  fields:[F.n("amount","إجمالي المال اللي معاك (جنيه)"),F.n("gold","سعر جرام الذهب عيار 21 اليوم (اختياري)")],
  run:function(v){var a=pos(num(v.amount),"إجمالي المال");var g=num(v.gold);var z=a*0.025;
-  var nisab=(g&&g>0)?85*g:null,below=nisab!==null&&a<nisab;
-  var out=big(below?"لا زكاة عليك — لم تبلغ النصاب بعد":"زكاتك: "+fmt(z)+" جنيه");
+  /* النصاب 85 جرام ذهب خالص (عيار 24)؛ سعر عيار 21 يُحوَّل بقسمته على 0.875 */
+  var nisab=(g&&g>0)?85*(g/0.875):null,below=nisab!==null&&a<nisab;
+  var out=big(below?"لا زكاة عليك — لم تبلغ النصاب بعد"
+    :(nisab===null?"زكاتك لو بلغت النصاب: "+fmt(z)+" جنيه":"زكاتك: "+fmt(z)+" جنيه"));
   var r=[["المال الخاضع للزكاة",fmt(a)+" جنيه"],["نسبة الزكاة","2.5%"]];
-  if(nisab!==null){r.push(["النصاب (85 جرام ذهب)",fmt(nisab)+" جنيه"]);
+  if(nisab!==null){r.push(["النصاب (85 جرام ذهب خالص ≈ 97.14 جرام عيار 21)",fmt(nisab)+" جنيه"]);
    r.push(["هل بلغت النصاب؟",a>=nisab?"أيوه، الزكاة واجبة لو عدى عليه حول كامل":"لسه ما بلغتش النصاب"]);}
+  else r.push(["النصاب","دخّل سعر جرام الذهب عيار 21 عشان نتحقق هل بلغت النصاب (85 جرام خالص) ولا لأ"]);
   return out+rows(r)+note("الزكاة تجب إذا بلغ المال النصاب ومرّ عليه حول قمري كامل. دي حاسبة إرشادية، وللحالات الخاصة اسأل أهل العلم.");}},
 {id:"discount",cat:"money",hot:1,title:"حاسبة الخصم والعروض",desc:"اعرف السعر النهائي بعد الخصم وقيمة اللي وفّرته في أي عرض.",kw:"خصم تخفيض عرض سعر بعد الخصم سيل",
  fields:[F.n("price","السعر الأصلي (جنيه)"),F.n("pct","نسبة الخصم %")],
@@ -101,17 +104,20 @@ registerTools([
  fields:[F.n("minutes","مدة التركيز (دقيقة)","","25")],custom:"pomodoro",runLabel:"ابدأ المؤقّت"},
 
 /* ===== text ===== */
-{id:"wordcount",cat:"text",hot:1,title:"عدّاد الكلمات والحروف",desc:"الصق أي نص واعرف عدد الكلمات والحروف والجمل ووقت القراءة التقريبي.",kw:"عد كلمات حروف نص مقال",
- fields:[F.ta("text","النص","الصق النص هنا…")],
+{id:"wordcount",cat:"text",hot:1,title:"عدّاد الكلمات والحروف",desc:"الصق أي نص واعرف عدد الكلمات والحروف والجمل ووقت القراءة والإلقاء بسرعة تختارها.",kw:"عد كلمات حروف نص مقال وقت قراءة القاء فيديو سكريبت كلمات دقيقة",
+ fields:[F.ta("text","النص","الصق النص هنا…"),F.n("wpm","سرعة الإلقاء (كلمة في الدقيقة)","140","140")],
  run:function(v){var t=(v.text||"").trim();if(!t)throw "من فضلك الصق النص الأول.";
   var words=t.split(/\s+/).filter(Boolean).length;
   var chars=t.length, noSpace=t.replace(/\s/g,"").length;
   var sentences=(t.match(/[.!؟?。…]+/g)||[]).length;
   var lines=t.split(/\n/).filter(function(l){return l.trim();}).length;
+  var wpm=num(v.wpm);if(!wpm||wpm<40||wpm>400)wpm=140;
   return big(fmt(words)+" كلمة")+rows([
    ["الحروف (بالمسافات)",fmt(chars)],["الحروف (من غير مسافات)",fmt(noSpace)],
    ["الجمل",fmt(sentences)],["السطور",fmt(lines)],
-   ["وقت القراءة التقريبي",fmt(Math.max(1,Math.round(words/180)))+" دقيقة"]]);}},
+   ["وقت القراءة الصامتة التقريبي",fmt(words/220,1)+" دقيقة"],
+   ["وقت الإلقاء بسرعة "+fmt(wpm)+" كلمة/دقيقة",fmt(words/wpm,1)+" دقيقة"],
+   ["لو فيديو قصير 45 ثانية محتاج",fmt(wpm*0.75)+" كلمة تقريباً"]]);}},
 {id:"cleantext",cat:"text",title:"تنظيف وتنسيق النص",desc:"شيل المسافات الزيادة والسطور المكررة والفاضية من أي نص بضغطة واحدة.",kw:"تنظيف نص مسافات زائدة سطور مكررة تنسيق",
  fields:[F.ta("text","النص","الصق النص هنا…"),
          F.s("mode","نوع التنظيف",[["spaces","إزالة المسافات الزيادة"],["lines","إزالة السطور الفاضية"],["dup","إزالة السطور المكررة"],["all","الكل مع بعض"]])],
@@ -177,11 +183,17 @@ registerTools(
  fields:[F.n("w","العرض"),F.n("h","الارتفاع"),F.n("tw","عرض جديد عايز تحسب ارتفاعه (اختياري)")],
  run:function(v){var w=pos(num(v.w),"العرض"),h=pos(num(v.h),"الارتفاع"),tw=num(v.tw);
   if(!w||!h)throw "العرض والارتفاع لازم يكونوا أكبر من صفر.";
-  var g=gcd(Math.round(w),Math.round(h));
-  var r=[["النسبة المبسطة",fmt(w/g)+":"+fmt(h/g)],["النسبة العشرية",fmt(w/h,3)],
+  var scale=1;while((Math.round(w*scale)!==w*scale||Math.round(h*scale)!==h*scale)&&scale<10000)scale*=10;
+  var wi=Math.round(w*scale),hi=Math.round(h*scale),g=gcd(wi,hi)||1;
+  var rw=wi/g,rh=hi/g;
+  var r=[["النسبة المبسطة",fmt(rw)+":"+fmt(rh)],["النسبة العشرية",fmt(w/h,3)],
          ["الاتجاه",w>h?"أفقي (Landscape)":w<h?"رأسي (Portrait)":"مربع"]];
+  var common=[[16,9],[4,3],[21,9],[3,2],[1,1],[9,16],[3,4],[2,3]];
+  for(var i=0;i<common.length;i++){
+    if(Math.abs(w/h-common[i][0]/common[i][1])/(common[i][0]/common[i][1])<0.01&&(rw!==common[i][0]||rh!==common[i][1])){
+      r.push(["أقرب نسبة شائعة","≈ "+common[i][0]+":"+common[i][1]]);break;}}
   if(tw&&tw>0)r.push(["الارتفاع المناسب لعرض "+fmt(tw),fmt(tw*h/w)]);
-  return big(fmt(w)+" × "+fmt(h)+" — نسبة "+fmt(w/g)+":"+fmt(h/g))+rows(r);}},
+  return big(fmt(w)+" × "+fmt(h)+" — نسبة "+fmt(rw)+":"+fmt(rh))+rows(r);}},
 
 /* ===== units ===== */
 {id:"length",cat:"units",hot:1,title:"تحويل الطول",desc:"حوّل بين المتر والسنتيمتر والكيلومتر والبوصة والقدم والميل.",kw:"تحويل طول متر قدم بوصة كيلومتر ميل",
@@ -217,25 +229,34 @@ registerTools(
 /* ===== health ===== */
 {id:"bmi",cat:"health",hot:1,title:"حاسبة مؤشر كتلة الجسم BMI",desc:"اعرف تصنيف وزنك: نحافة، طبيعي، زيادة وزن أو سمنة، ونطاق الوزن الصحي لطولك.",kw:"كتلة الجسم bmi وزن طول سمنة نحافة",
  fields:[F.n("weight","وزنك (كيلو)"),F.n("height","طولك (سم)")],
- run:function(v){var w=pos(num(v.weight),"الوزن"),h=pos(num(v.height),"الطول")/100;
-  if(!h)throw "الطول لازم يكون أكبر من صفر.";
-  var bmi=w/(h*h);
+ run:function(v){var w=pos(num(v.weight),"الوزن"),hc=pos(num(v.height),"الطول"),converted=false;
+  if(hc>0&&hc<3){hc=hc*100;converted=true;} /* 1.75 متر بدل 175 سم */
+  if(w<10||w>500)throw "الوزن لازم يكون بين 10 و500 كيلو — راجع الرقم.";
+  if(hc<80||hc>272)throw "الطول لازم يكون بالسنتيمتر بين 80 و272 (مثال: 175) أو بالمتر (مثال: 1.75).";
+  var h=hc/100,bmi=w/(h*h);
   var cat=bmi<18.5?"نحافة":bmi<25?"وزن طبيعي":bmi<30?"زيادة وزن":"سمنة";
   return big("مؤشر كتلة جسمك: "+fmt(bmi,1)+" — "+cat)+rows([
    ["نطاق الوزن الصحي لطولك",fmt(18.5*h*h)+" – "+fmt(24.9*h*h)+" كيلو"]])
-   +note("المؤشر إرشادي عام ومش بيفرّق بين العضلات والدهون.");}},
+   +(converted?note("لاحظنا إنك كتبت الطول بالمتر فحوّلناه لـ"+fmt(hc)+" سم."):"")
+   +note("المؤشر إرشادي عام للبالغين ومش بيفرّق بين العضلات والدهون، ولا ينطبق على الأطفال والحوامل — دول ليهم جداول ومتابعة خاصة عند مختص.");}},
 {id:"calories",cat:"health",title:"حاسبة السعرات اليومية",desc:"اعرف جسمك بيحرق كام سعرة في اليوم، وهدفك للتخسيس أو التثبيت أو الزيادة.",kw:"سعرات حرارية دايت تخسيس حرق bmr",
  fields:[F.s("gender","النوع",[["m","ذكر"],["f","أنثى"]]),F.n("age","العمر (سنة)"),
          F.n("weight","الوزن (كيلو)"),F.n("height","الطول (سم)"),
          F.s("activity","نشاطك اليومي",[["1.2","قليل جداً (مكتب)"],["1.375","خفيف (1-3 أيام رياضة)"],["1.55","متوسط (3-5 أيام)"],["1.725","عالي (6-7 أيام)"],["1.9","رياضي محترف"]])],
  run:function(v){var age=pos(num(v.age),"العمر"),w=pos(num(v.weight),"الوزن"),h=pos(num(v.height),"الطول");
+  if(age<10||age>100)throw "العمر لازم يكون بين 10 و100 سنة — الحاسبة دي للبالغين أساساً، والأطفال والحوامل ليهم حسابات مختلفة عند مختص.";
+  if(w<30||w>300)throw "الوزن لازم يكون بين 30 و300 كيلو — راجع الرقم.";
+  if(h>0&&h<3)h=h*100; /* طول بالمتر اتكتب بدل سم */
+  if(h<100||h>250)throw "الطول لازم يكون بالسنتيمتر بين 100 و250 (مثال: 175).";
   var bmr=10*w+6.25*h-5*age+(v.gender==="m"?5:-161);
   var tdee=bmr*parseFloat(v.activity);
+  var loss=Math.max(1200,tdee-500),floored=tdee-500<1200;
   return big("احتياجك اليومي: "+fmt(tdee)+" سعرة")+rows([
    ["الحرق الأساسي BMR",fmt(bmr)+" سعرة"],
-   ["للتخسيس (نقص 500)",fmt(tdee-500)+" سعرة"],
+   [floored?"للتخسيس (بحد أدنى آمن 1200)":"للتخسيس (نقص 500)",fmt(loss)+" سعرة"],
    ["لزيادة الوزن (زائد 500)",fmt(tdee+500)+" سعرة"]])
-   +note("بمعادلة Mifflin-St Jeor. الأرقام تقديرية، وما تنزلش عن 1200 سعرة من غير إشراف طبي.");}},
+   +(floored?note("احتياجك أصلاً قريب من الحد الأدنى، فهدف التخسيس اتثبّت عند 1200 سعرة وما نزلش عنها — النزول أسرع من كده أو أقل من 1200 محتاج إشراف طبي أو أخصائي تغذية."):"")
+   +note("بمعادلة Mifflin-St Jeor للبالغين. الأرقام تقديرية، وما تنزلش عن 1200 سعرة من غير إشراف طبي.");}},
 {id:"water",cat:"health",title:"حاسبة احتياج الماء",desc:"اعرف جسمك محتاج كام لتر ماء في اليوم حسب وزنك ونشاطك.",kw:"ماء شرب لتر احتياج يومي ترطيب",
  fields:[F.n("weight","وزنك (كيلو)"),F.n("exercise","دقائق رياضة في اليوم (اختياري)","","0")],
  run:function(v){var w=pos(num(v.weight),"الوزن"),ex=num(v.exercise)||0;
@@ -318,10 +339,23 @@ registerTools(
   if(spouse==="none"&&!sons&&!daughters&&!father&&!mother&&!siblingsApply)throw "اختار وارث واحد على الأقل.";
   if((brothers+sisters>0)&&!siblingsApply&&daughters&&!sons&&!father)
     throw "حالة الأخوات مع البنات (عصبة مع الغير) حالة خاصة، راجع فيها دار الإفتاء أو مختص مواريث.";
-  var children=sons+daughters>0,shares={};
+  var children=sons+daughters>0,shares={},extraNotes=[];
+  var siblingsTotal=brothers+sisters;
   if(spouse==="husband")shares["الزوج"]=children?1/4:1/2;
   if(spouse==="wife")shares["الزوجة"]=children?1/8:1/4;
-  if(mother)shares["الأم"]=children?1/6:1/3;
+  if(mother){
+    if(!children&&father&&spouse!=="none"&&siblingsTotal<2){
+      /* العُمريّتان: الأم ثلث الباقي بعد نصيب الزوج/الزوجة لا ثلث الكل */
+      shares["الأم"]=(1-shares[spouse==="husband"?"الزوج":"الزوجة"])/3;
+      extraNotes.push("دي إحدى العُمريّتين: الأم أخذت ثلث الباقي بعد نصيب "+(spouse==="husband"?"الزوج":"الزوجة")+"، والأب أخذ الباقي تعصيباً.");
+    }else if(children||siblingsTotal>=2){
+      /* حجب نقصان: جمع الإخوة (2+) ينزل بالأم من الثلث للسدس ولو كانوا محجوبين بالأب */
+      shares["الأم"]=1/6;
+      if(!children&&siblingsTotal>=2)extraNotes.push("الأم أخذت السدس لا الثلث لوجود جمع من الإخوة (اثنين فأكثر) — حجب نقصان، ولو كان الإخوة محجوبين بالأب.");
+    }else shares["الأم"]=1/3;
+  }
+  if(siblingsTotal>0&&!siblingsApply&&(father||sons))
+    extraNotes.push("الإخوة والأخوات محجوبون هنا بـ"+(sons?"الابن":"الأب")+" فلا نصيب لهم، لكن جمعهم يؤثر في نصيب الأم كما هو موضح.");
   if(father&&children)shares["الأب"]=1/6;
   if(!sons&&daughters)shares["البنات ("+fmt(daughters)+")"]=daughters===1?1/2:2/3;
   if(siblingsApply&&!brothers&&sisters)shares["الأخوات ("+fmt(sisters)+")"]=sisters===1?1/2:2/3;
@@ -342,11 +376,15 @@ registerTools(
       shares["الإخوة ("+fmt(brothers)+")"]=residue*(brothers*2)/sp2;
       if(sisters)shares["الأخوات ("+fmt(sisters)+")"]=residue*sisters/sp2;
     }else{
-      /* radd: return to non-spouse heirs, else spouse */
+      /* الرد: يُرد على أصحاب الفروض غير الزوج/الزوجة؛ لا رد على الزوجين */
       var keys=Object.keys(shares).filter(function(k){return k!=="الزوج"&&k!=="الزوجة";});
       var base=keys.reduce(function(s,k){return s+shares[k];},0);
       if(keys.length&&base>0)keys.forEach(function(k){shares[k]+=residue*shares[k]/base;});
-      else Object.keys(shares).forEach(function(k){shares[k]+=residue;});
+      else{
+        /* زوج/زوجة وحده: يأخذ فرضه فقط، والباقي لا يُرد عليه */
+        shares["الباقي (لا يُرد على "+(spouse==="husband"?"الزوج":"الزوجة")+")"]=residue;
+        extraNotes.push("تنبيه صريح: لا يُرد على الزوج أو الزوجة، فالنصيب المعروض هو الفرض الشرعي فقط، والباقي يذهب لبيت المال أو لذوي الأرحام حسب الحال والنظام المعمول به — راجع دار الإفتاء أو مختص مواريث قبل التنفيذ.");
+      }
     }
   }
   var r=Object.keys(shares).map(function(k){
@@ -354,14 +392,18 @@ registerTools(
   if(sons>1)r.push(["نصيب الابن الواحد",fmt(estate*shares["الأبناء ("+fmt(sons)+")"]/sons)+" جنيه"]);
   if(daughters>1&&shares["البنات ("+fmt(daughters)+")"])r.push(["نصيب البنت الواحدة",fmt(estate*shares["البنات ("+fmt(daughters)+")"]/daughters)+" جنيه"]);
   return big("تقسيم تركة "+fmt(estate)+" جنيه")+rows(r)
-   +note("حساب للحالات الشائعة (زوج/زوجة، أب، أم، أبناء وبنات) شامل العول والرد. الحالات المركبة (إخوة، أجداد، وصية، التزامات على التركة) لازم ترجع فيها لدار الإفتاء أو مختص مواريث قبل التنفيذ.");}},
+   +extraNotes.map(note).join("")
+   +note("حساب للحالات الشائعة (زوج/زوجة، أب، أم، أبناء وبنات، إخوة أشقاء عند عدم وجود أبناء وأب) شامل العُمريّتين وحجب نقصان الأم بالجمع من الإخوة والعول والرد على غير الزوجين. الحالات المركبة (أجداد، إخوة لأب/لأم، ذوو أرحام، وصية، التزامات على التركة) لازم ترجع فيها لدار الإفتاء أو مختص مواريث قبل التنفيذ.");}},
 {id:"zakatgold",cat:"advanced",title:"حاسبة زكاة الذهب والفضة بدقة",desc:"احسب زكاة ذهبك بكل عياراته وفضتك، واعرف هل بلغت النصاب الشرعي.",kw:"زكاة ذهب فضة عيار 21 24 نصاب جرام",
  fields:[F.n("g24","ذهب عيار 24 (جرام)","","0"),F.n("g21","ذهب عيار 21 (جرام)","","0"),
   F.n("g18","ذهب عيار 18 (جرام)","","0"),F.n("silver","فضة (جرام)","","0"),
   F.n("goldprice","سعر جرام الذهب عيار 21 اليوم (جنيه)"),F.n("silverprice","سعر جرام الفضة اليوم (جنيه)","","0")],
  run:function(v){var pure=(num(v.g24)||0)+(num(v.g21)||0)*21/24+(num(v.g18)||0)*18/24;
-  var silver=num(v.silver)||0,gp=need(num(v.goldprice),"سعر جرام الذهب"),sp=num(v.silverprice)||0;
-  var goldValue=pure*(gp*24/21),silverValue=silver*sp,total=goldValue+silverValue;
+  var silver=num(v.silver)||0,gp=num(v.goldprice),sp=num(v.silverprice)||0;
+  if(pure<=0&&silver<=0)throw "دخّل جرامات الذهب أو الفضة الأول.";
+  if(pure>0&&(!gp||gp<=0))throw "دخّل سعر جرام الذهب عيار 21 اليوم عشان نحسب قيمة الذهب والزكاة.";
+  if(silver>0&&sp<=0)throw "دخّل سعر جرام الفضة اليوم عشان نحسب قيمة الفضة والزكاة — من غيره النتيجة هتطلع صفر غلط.";
+  var goldValue=pure>0?pure*(gp*24/21):0,silverValue=silver*sp,total=goldValue+silverValue;
   var reached=pure>=85||silver>=595;
   return big(reached?"زكاتك: "+fmt(total*0.025)+" جنيه":"لا زكاة عليك — لم تبلغ النصاب بعد")+rows([
    ["ذهبك بما يعادل عيار 24",fmt(pure,1)+" جرام"],["نصاب الذهب","85 جرام"],
@@ -484,12 +526,14 @@ registerTools(
   F.n("goldprice","سعر جرام الذهب عيار 21 (لحساب النصاب)")],
  run:function(v){var total=(num(v.cash)||0)+(num(v.goldval)||0)+(num(v.silverval)||0)
    +(num(v.goods)||0)+(num(v.owed)||0)-(num(v.debts)||0);
-  var gp=num(v.goldprice),nisab=gp&&gp>0?85*gp:null;
-  var reached=nisab===null?total>0:total>=nisab;
+  var gp=num(v.goldprice);
+  if(!gp||gp<=0)throw "دخّل سعر جرام الذهب عيار 21 الأول عشان نتحقق من النصاب (85 جرام ذهب خالص) — من غيره ما نقدرش نقول الزكاة واجبة ولا لأ.";
+  var nisab=85*(gp/0.875);
+  var reached=total>=nisab;
   var r=[["صافي المال الخاضع للزكاة",fmt(total)+" جنيه"]];
-  if(nisab!==null)r.push(["النصاب (85 جرام ذهب عيار 21)",fmt(nisab)+" جنيه"]);
+  r.push(["النصاب (85 جرام ذهب خالص ≈ 97.14 جرام عيار 21)",fmt(nisab)+" جنيه"]);
   r.push(["بلغ النصاب؟",reached?"أيوه":"لا"]);
-  return big(reached?"زكاتك الشاملة: "+fmt(Math.max(0,total)*0.025)+" جنيه":(nisab===null&&total<=0?"لا زكاة عليك":"لا زكاة عليك — لم تبلغ النصاب بعد"))
+  return big(reached?"زكاتك الشاملة: "+fmt(Math.max(0,total)*0.025)+" جنيه":"لا زكاة عليك — لم تبلغ النصاب بعد")
    +rows(r)+note("بشرط مرور حول قمري كامل على المال. الحالات الخاصة راجع فيها أهل العلم.");}},
 {id:"hijritogreg",cat:"time",title:"تحويل هجري إلى ميلادي",desc:"حوّل أي تاريخ هجري لما يقابله بالميلادي بدقة تقويم أم القرى.",kw:"هجري الى ميلادي تحويل تاريخ",
  fields:[F.n("y","السنة الهجرية"),F.n("m","الشهر الهجري (1-12)"),F.n("d","اليوم")],
@@ -566,7 +610,8 @@ registerTools(
   var mean=arr.reduce(function(s,x){return s+x;},0)/arr.length;
   var mid=Math.floor(sorted.length/2);
   var median=sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2;
-  var variance=arr.reduce(function(s,x){return s+Math.pow(x-mean,2);},0)/arr.length;
+  var ss=arr.reduce(function(s,x){return s+Math.pow(x-mean,2);},0);
+  var variance=ss/arr.length,sampleVariance=ss/(arr.length-1);
   var freq={},mode=arr[0],best=0;
   arr.forEach(function(x){freq[x]=(freq[x]||0)+1;if(freq[x]>best){best=freq[x];mode=x;}});
   return big("المتوسط: "+fmt(mean,2))+rows([
@@ -574,17 +619,23 @@ registerTools(
    ["المنوال",best>1?fmt(mode)+" (اتكرر "+fmt(best)+" مرة)":"لا يوجد تكرار"],
    ["أصغر قيمة",fmt(sorted[0])],["أكبر قيمة",fmt(sorted[sorted.length-1])],
    ["المدى",fmt(sorted[sorted.length-1]-sorted[0])],
-   ["الانحراف المعياري",fmt(Math.sqrt(variance),2)]]);}},
+   ["الانحراف المعياري للمجتمع (كل القيم)",fmt(Math.sqrt(variance),2)],
+   ["الانحراف المعياري للعينة (n-1)",fmt(Math.sqrt(sampleVariance),2)]])
+   +note("لو الأرقام دي كل المجتمع استخدم الأول، ولو عينة منه استخدم التاني.");}},
 {id:"quadratic",cat:"advanced",title:"حل المعادلة التربيعية",desc:"حل أي معادلة من الدرجة الثانية ax² + bx + c = 0 بخطوات واضحة.",kw:"معادلة تربيعية حل جذور رياضيات",
  fields:[F.n("a","معامل x² (a)"),F.n("b","معامل x (b)"),F.n("c","الحد الثابت (c)")],
  run:function(v){var a=need(num(v.a),"a"),b=need(num(v.b),"b"),c=need(num(v.c),"c");
   if(a===0)throw "معامل x² ما ينفعش يكون صفر في معادلة تربيعية.";
   var disc=b*b-4*a*c;
-  if(disc<0)return big("لا توجد حلول حقيقية")+rows([["المميز Δ",fmt(disc)]])
-    +note("المميز سالب، فالجذور مركبة.");
-  var r1=(-b+Math.sqrt(disc))/(2*a),r2=(-b-Math.sqrt(disc))/(2*a);
+  var steps=[["المعادلة",fmt(a)+"x² + "+fmt(b)+"x + "+fmt(c)+" = 0"],
+   ["المميز Δ = b² - 4ac","("+fmt(b)+")² - 4×("+fmt(a)+")×("+fmt(c)+") = "+fmt(disc)]];
+  if(disc<0)return big("لا توجد حلول حقيقية")+rows(steps)
+    +note("المميز سالب، فالجذور مركبة (فيها جزء تخيلي √"+fmt(-disc)+"i).");
+  var sq=Math.sqrt(disc),r1=(-b+sq)/(2*a),r2=(-b-sq)/(2*a);
+  steps.push(["√Δ",fmt(sq,4)]);
+  steps.push(["x = (-b ± √Δ) ÷ 2a","("+fmt(-b)+" ± "+fmt(sq,4)+") ÷ "+fmt(2*a)]);
   return big(disc===0?"حل وحيد: x = "+fmt(r1,4):"x₁ = "+fmt(r1,4)+" ، x₂ = "+fmt(r2,4))
-   +rows([["المميز Δ = b² - 4ac",fmt(disc)]]);}},
+   +rows(steps);}},
 {id:"baseconv",cat:"advanced",title:"تحويل أنظمة العد",desc:"حوّل بين العشري والثنائي والثماني والست عشري.",kw:"ثنائي ست عشري binary hex تحويل ارقام",
  fields:[F.t("value","الرقم","255"),F.s("from","من نظام",[["10","عشري"],["2","ثنائي"],["8","ثماني"],["16","ست عشري"]])],
  run:function(v){var raw=(v.value||"").trim();
@@ -594,10 +645,13 @@ registerTools(
   var body=raw.replace(/^-/,"").toLowerCase();
   if(!body||body.split("").some(function(ch){return digits.indexOf(ch)<0;}))
     throw "الرقم مش صحيح في النظام المختار — راجع الأرقام المسموحة فيه.";
-  var n=parseInt(raw,base);
-  if(isNaN(n))throw "الرقم مش صحيح في النظام المختار.";
-  return big("العشري: "+fmt(n))+rows([
-   ["ثنائي",n.toString(2)],["ثماني",n.toString(8)],["ست عشري",n.toString(16).toUpperCase()]]);}},
+  var neg=raw.charAt(0)==="-",n=0n,B=BigInt(base);
+  body.split("").forEach(function(ch){n=n*B+BigInt(digits.indexOf(ch));});
+  if(neg)n=-n;
+  var dec=n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");
+  return big("العشري: "+dec)+rows([
+   ["ثنائي",n.toString(2)],["ثماني",n.toString(8)],["ست عشري",n.toString(16).toUpperCase()]])
+   +note("الحساب بدقة كاملة مهما كبر الرقم (من غير فقد دقة فوق 2^53).");}},
 {id:"extract",cat:"text",hot:1,title:"استخراج إيميلات وأرقام وروابط من نص",desc:"الصق أي نص طويل واستخرج منه الإيميلات وأرقام الموبايل والروابط من غير تكرار.",kw:"استخراج ايميلات ارقام موبايل روابط نص بيانات",
  fields:[F.ta("text","النص","الصق النص هنا…")],
  run:function(v){var t=v.text||"";if(!t.trim())throw "الصق النص الأول.";
@@ -868,12 +922,7 @@ registerTools(
   var level=bits<40?"ضعيفة":bits<60?"متوسطة":bits<80?"قوية":"قوية جداً";
   return big("قوتها: "+level+" ("+fmt(bits)+" بت)")+rows([["الطول",fmt(p.length)+" حرف"],["أنواع الحروف المستخدمة",fmt(pool)+" رمز ممكن"]])
    +(tips.length?note("عشان تقوّيها: "+tips.join("، ")+"."):note("ممتازة، حافظ عليها وما تكررهاش في حسابات تانية."));}},
-{id:"readingtime",cat:"text",fresh:1,title:"وقت القراءة والإلقاء",desc:"اعرف أي نص هيتقرأ أو هيتقال في فيديو في قد إيه بالدقائق.",kw:"وقت قراءة القاء فيديو سكريبت كلمات دقيقة",
- fields:[F.ta("text","النص",""),F.n("wpm","سرعة الكلمات في الدقيقة","","140")],
- run:function(v){var t=(v.text||"").trim();if(!t)throw "دخّل النص الأول.";
-  var words=t.split(/\s+/).filter(Boolean).length,wpm=num(v.wpm)||140;
-  var mins=words/wpm;
-  return big("حوالي "+fmt(mins,1)+" دقيقة إلقاء")+rows([["عدد الكلمات",fmt(words)],["قراءة صامتة تقريباً",fmt(words/220,1)+" دقيقة"],["لو فيديو قصير 45 ثانية محتاج",fmt(wpm*0.75)+" كلمة تقريباً"]]);}}
+
 );
 
 registerTools(
@@ -905,14 +954,13 @@ registerTools(
   var dis=(v.disallow||"").split("\n").map(function(s){return s.trim();}).filter(Boolean);
   var robots="User-agent: *\n"+(dis.length?dis.map(function(d){return "Disallow: "+d;}).join("\n"):"Allow: /")
    +"\n\nSitemap: "+domain+"/sitemap.xml";
-  var today=new Date().toISOString().slice(0,10);
   var sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-   +urls.map(function(u){return "  <url><loc>"+esc(u)+"</loc><lastmod>"+today+"</lastmod></url>";}).join("\n")+"\n</urlset>";
+   +urls.map(function(u){return "  <url><loc>"+esc(u)+"</loc></url>";}).join("\n")+"\n</urlset>";
   return big("ملفين جاهزين")+"<h3 style='margin:12px 0 6px'>robots.txt</h3>"
    +'<div class="out-text" dir="ltr" style="text-align:left">'+esc(robots)+"</div>"
    +"<h3 style='margin:14px 0 6px'>sitemap.xml</h3>"
    +'<div class="out-text" dir="ltr" style="text-align:left">'+esc(sitemap)+"</div>"
-   +note("انسخ كل ملف في ملف بنفس الاسم في جذر موقعك.");}},
+   +note("انسخ كل ملف في ملف بنفس الاسم في جذر موقعك. ما حطيناش lastmod لأن تاريخ تعديل كل صفحة الحقيقي عندك أنت — تاريخ وهمي بيضر ثقة محركات البحث في الملف.");}},
 {id:"schemagen",cat:"web",fresh:1,title:"مولّد Schema Markup",desc:"اعمل بيانات منظمة JSON-LD لنشاطك أو أسئلة شائعة تساعد جوجل يفهم صفحتك.",kw:"schema json-ld بيانات منظمة جوجل seo",
  fields:[F.s("type","النوع",[["business","نشاط تجاري محلي"],["faq","أسئلة شائعة FAQ"],["article","مقال"]]),
   F.t("name","اسم النشاط / عنوان المقال",""),Object.assign(F.t("phone","التليفون (للنشاط)",""),{adv:1}),Object.assign(F.t("city","المدينة (للنشاط)",""),{adv:1}),
@@ -941,12 +989,15 @@ registerTools(
   if(v.source)params.push("utm_source="+encodeURIComponent(v.source.trim()));
   if(v.medium)params.push("utm_medium="+encodeURIComponent(v.medium.trim()));
   if(v.campaign)params.push("utm_campaign="+encodeURIComponent(v.campaign.trim()));
-  var full=url+(url.indexOf("?")>-1?"&":"?")+params.join("&");
+  var hashAt=url.indexOf("#"),base=hashAt>-1?url.slice(0,hashAt):url,frag=hashAt>-1?url.slice(hashAt):"";
+  var full=params.length?base+(base.indexOf("?")>-1?"&":"?")+params.join("&")+frag:url;
   return big("رابط الحملة جاهز")+'<div class="out-text" dir="ltr" style="text-align:left">'+esc(full)+"</div>";}},
 {id:"walink",cat:"web",fresh:1,hot:1,title:"منشئ رابط واتساب مباشر",desc:"اعمل رابط wa.me برقمك ورسالة جاهزة تحطه في صفحتك أو إعلانك.",kw:"واتساب رابط مباشر wa.me رسالة جاهزة",
  fields:[F.t("phone","رقم الموبايل بكود الدولة","2010xxxxxxxx"),F.ta("msg","رسالة جاهزة (اختياري)","أهلاً، عايز أستفسر عن…")],
- run:function(v){var digits=(v.phone||"").replace(/[^\d]/g,"");
-  if(digits.length<10)throw "دخّل رقم صحيح بكود الدولة، مثال مصر: 2010xxxxxxxx";
+ run:function(v){var digits=(v.phone||"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}).replace(/[^\d]/g,"");
+  if(digits.indexOf("00")===0)digits=digits.slice(2);
+  if(digits.charAt(0)==="0")throw "الرقم ده شكله محلي بيبدأ بصفر، ورابط wa.me لازم يكون بكود الدولة من غير الصفر الأول — مثال مصر: 2010xxxxxxxx بدل 010xxxxxxxx.";
+  if(digits.length<10||digits.length>15)throw "دخّل رقم صحيح بكود الدولة (10 لـ15 رقم)، مثال مصر: 2010xxxxxxxx";
   var link="https://wa.me/"+digits+((v.msg||"").trim()?"?text="+encodeURIComponent(v.msg.trim()):"");
   return big("رابط الواتساب جاهز")+'<div class="out-text" dir="ltr" style="text-align:left">'+esc(link)+"</div>"
    +note("انسخه وحطه في أي مكان، واللي يدوس عليه هيفتح محادثة معاك على طول.");}},
@@ -955,19 +1006,32 @@ registerTools(
  run:function(v){var raw=(v.url||"").trim();if(!raw)throw "دخّل الرابط الأول.";
   var u;try{u=new URL(raw.indexOf("://")>-1?raw:"https://"+raw);}catch(e){throw "الرابط ده مش مفهوم الصياغة.";}
   var flags=[],score=0,host=u.hostname.toLowerCase();
+  /* نطاقات رسمية معروفة: وجود كلمات زي accounts/login فيها طبيعي مش علامة تصيّد */
+  var official=["google.com","youtube.com","microsoft.com","live.com","apple.com","facebook.com","instagram.com","meta.com","whatsapp.com","amazon.com","paypal.com","netflix.com","gov.eg","edu.eg"];
+  var isOfficial=official.some(function(d){return host===d||host.endsWith("."+d);});
+  /* كشف انتحال علامات: اسم علامة داخل النطاق لكن النطاق نفسه مش الرسمي */
+  var brands={google:"google.com",youtube:"youtube.com",facebook:"facebook.com",instagram:"instagram.com",whatsapp:"whatsapp.com",paypal:"paypal.com",amazon:"amazon.com",microsoft:"microsoft.com",apple:"apple.com",netflix:"netflix.com",vodafone:null,orange:null,etisalat:null};
+  var norm=host.replace(/0/g,"o").replace(/1/g,"l").replace(/3/g,"e").replace(/4/g,"a").replace(/5/g,"s");
+  Object.keys(brands).forEach(function(b){
+    var dom=brands[b];
+    if(norm.indexOf(b)>-1&&!(dom&&(host===dom||host.endsWith("."+dom)))){
+      flags.push("اسم «"+b+"» ظاهر في النطاق لكنه مش النطاق الرسمي — انتحال محتمل");score+=4;
+    }});
   if(u.protocol!=="https:"){flags.push("مش بيستخدم HTTPS");score+=2;}
   if(/^\d+\.\d+\.\d+\.\d+$/.test(host)){flags.push("بيستخدم رقم IP بدل اسم موقع");score+=3;}
   if(host.indexOf("xn--")>-1){flags.push("نطاق مشفر Punycode ممكن يقلد اسم موقع معروف");score+=3;}
-  if(raw.indexOf("@")>-1){flags.push("فيه علامة @ ممكن تخفي الوجهة الحقيقية");score+=3;}
+  if(u.username||raw.split("/")[2]&&raw.split("/")[2].indexOf("@")>-1){flags.push("فيه علامة @ قبل النطاق ممكن تخفي الوجهة الحقيقية");score+=3;}
   var shorteners=["bit.ly","tinyurl.com","t.co","goo.gl","rb.gy","cutt.ly","shorturl.at"];
   if(shorteners.indexOf(host)>-1){flags.push("رابط مختصر، الوجهة الحقيقية مش باينة");score+=2;}
-  if(host.split(".").length>4){flags.push("نطاقات فرعية كتير بشكل مريب");score+=1;}
-  if(/(login|verify|secure|account|update|confirm|free|prize|winner)/.test(host)){flags.push("كلمات استعجال/تحقق في اسم النطاق");score+=2;}
-  if(host.length>35){flags.push("اسم نطاق طويل بشكل غير معتاد");score+=1;}
-  var level=score===0?"شكله طبيعي":score<=2?"خد بالك":score<=4?"مشبوه":"خطر، ما تدوسش";
-  return big("النتيجة: "+level)+rows([["النطاق الحقيقي",host],["البروتوكول",u.protocol.replace(":","")]])
-   +(flags.length?note("علامات لقيناها: "+flags.join("؛ ")+"."):note("ما لقيناش علامات تصيّد شكلية."))
-   +note("ده فحص شكلي على جهازك، مش ضمان أمان. ما تدخلش بياناتك أو كلمات سرك إلا في الموقع الرسمي اللي كاتبه بنفسك.");}},
+  if(!isOfficial&&host.split(".").length>4){flags.push("نطاقات فرعية كتير بشكل مريب");score+=1;}
+  if(!isOfficial&&/(login|verify|secure|account|update|confirm|free|prize|winner)/.test(host)){flags.push("كلمات استعجال/تحقق في اسم النطاق");score+=2;}
+  if(!isOfficial&&host.length>35){flags.push("اسم نطاق طويل بشكل غير معتاد");score+=1;}
+  if(!isOfficial&&/(login|verify|password|otp|bank)/i.test(u.pathname)&&score>0){flags.push("صفحة حساسة (دخول/تحقق) على نطاق فيه مؤشرات تانية");score+=1;}
+  var level=isOfficial&&score===0?"نطاق رسمي معروف — لا مؤشرات شكلية"
+    :score===0?"لا مؤشرات تصيّد شكلية":score<=2?"مؤشرات بسيطة — خد بالك":score<=4?"مؤشرات مشبوهة":"مؤشرات قوية — ما تدوسش";
+  return big("التقييم الإرشادي: "+level)+rows([["النطاق الحقيقي",host],["البروتوكول",u.protocol.replace(":","")]])
+   +(flags.length?note("المؤشرات اللي لقيناها: "+flags.join("؛ ")+"."):note("ما لقيناش مؤشرات تصيّد شكلية في شكل الرابط."))
+   +note("ده فحص شكلي إرشادي على جهازك، مش حكم قاطع ولا ضمان أمان: رابط شكله سليم ممكن يكون ضار، والعكس. ما تدخلش بياناتك أو كلمات سرك إلا في الموقع الرسمي اللي كاتبه بنفسك أو من تطبيقه الرسمي.");}},
 {id:"colorconv",cat:"web",fresh:1,title:"محول الألوان HEX وRGB وHSL",desc:"حوّل أي لون بين الصيغ واعمل درجات فاتحة وغامقة منه للتصميم.",kw:"الوان hex rgb hsl تصميم كود لون",
  fields:[F.t("color","اللون بصيغة HEX","#0b6e5d")],
  run:function(v){var c=(v.color||"").trim().replace("#","");
@@ -990,9 +1054,13 @@ registerTools(
 {id:"jsonfmt",cat:"web",fresh:1,title:"تنسيق وفحص JSON",desc:"نسّق أي JSON واكتشف أخطاء صياغته، أو ضغطه في سطر واحد.",kw:"json تنسيق فحص برمجة api",
  fields:[F.ta("data","بيانات JSON",""),F.s("mode","العملية",[["pretty","تنسيق مقروء"],["min","ضغط في سطر"]])],
  run:function(v){var t=(v.data||"").trim();if(!t)throw "الصق الـJSON الأول.";
-  var parsed;try{parsed=JSON.parse(t);}catch(e){throw "الـJSON فيه خطأ صياغة: "+e.message;}
+  var parsed;try{parsed=JSON.parse(t);}catch(e){
+    var posM=/position (\d+)/.exec(e.message||"");
+    throw "الـJSON فيه خطأ صياغة"+(posM?" حوالين الحرف رقم "+fmt(Number(posM[1])+1):"")+" — راجع الفواصل والأقواس وعلامات التنصيص المزدوجة حوالين المفاتيح والقيم النصية.";}
   var out=v.mode==="min"?JSON.stringify(parsed):JSON.stringify(parsed,null,2);
-  var kind=Array.isArray(parsed)?"قائمة فيها "+fmt(parsed.length)+" عنصر":"كائن فيه "+fmt(Object.keys(parsed).length)+" مفتاح";
+  var kind=parsed===null?"قيمة فارغة (null)":Array.isArray(parsed)?"قائمة فيها "+fmt(parsed.length)+" عنصر"
+    :typeof parsed==="object"?"كائن فيه "+fmt(Object.keys(parsed).length)+" مفتاح"
+    :"قيمة واحدة ("+(typeof parsed==="string"?"نص":typeof parsed==="number"?"رقم":"قيمة منطقية")+")";
   return big("JSON سليم: "+kind)+'<div class="out-text" dir="ltr" style="text-align:left">'+esc(out)+"</div>";}},
 {id:"base64tool",cat:"web",fresh:1,title:"تشفير وفك Base64 وURL",desc:"حوّل أي نص عربي أو إنجليزي لـBase64 أو ترميز روابط، والعكس.",kw:"base64 url encode decode ترميز تشفير نص",
  fields:[F.ta("text","النص",""),F.s("mode","العملية",[["b64e","نص ← Base64"],["b64d","Base64 ← نص"],["urle","نص ← ترميز رابط"],["urld","ترميز رابط ← نص"]])],
@@ -1010,28 +1078,41 @@ registerTools(
  fields:[F.t("pattern","النمط","\\d+"),F.ta("text","النص للاختبار","")],
  run:function(v){if(!v.pattern)throw "دخّل النمط الأول.";
   var re;try{re=new RegExp(v.pattern,"g");}catch(e){throw "النمط مش صحيح: "+e.message;}
-  var matches=(v.text||"").match(re)||[];
-  return big(fmt(matches.length)+" مطابقة")
-   +(matches.length?'<div class="out-text" dir="ltr" style="text-align:left">'+esc(matches.slice(0,100).join("\n"))+"</div>":note("النمط ما طابقش حاجة في النص."));}},
-{id:"mdhtml",cat:"web",fresh:1,title:"تحويل Markdown إلى HTML",desc:"حوّل نص ماركداون بعناوين وقوائم وروابط لكود HTML جاهز للنشر.",kw:"markdown html تحويل نشر مدونة",
+  var text=v.text||"",lines=[],m,guard=0;
+  while((m=re.exec(text))!==null&&lines.length<100&&guard++<10000){
+    var line=m[0];
+    if(m.length>1)line+="  ←  "+m.slice(1).map(function(g,i){return "$"+(i+1)+"="+(g===undefined?"(فارغة)":g);}).join(" ، ");
+    if(m.groups)line+="  ←  "+Object.keys(m.groups).map(function(k){return k+"="+(m.groups[k]===undefined?"(فارغة)":m.groups[k]);}).join(" ، ");
+    lines.push(line);
+    if(m[0]==="")re.lastIndex++;
+  }
+  return big(fmt(lines.length)+" مطابقة"+(lines.length>=100?" (أول 100)":""))
+   +(lines.length?'<div class="out-text" dir="ltr" style="text-align:left">'+esc(lines.join("\n"))+"</div>":note("النمط ما طابقش حاجة في النص."));}},
+{id:"mdhtml",cat:"web",fresh:1,title:"تحويل Markdown إلى HTML",desc:"حوّل ماركداون أساسي (عناوين، قوائم مرقمة ونقطية، روابط وصور، اقتباس، عريض ومائل ومشطوب) لكود HTML — مش دعم كامل لجداول Markdown أو HTML المضمّن.",kw:"markdown html تحويل نشر مدونة",
  fields:[F.ta("text","نص Markdown","# عنوان\n\nفقرة فيها **كلام مهم** و[رابط](https://example.com)\n\n- عنصر أول\n- عنصر تاني")],
  run:function(v){var t=v.text||"";if(!t.trim())throw "دخّل نص الماركداون.";
   function inline(s){return esc(s)
+    .replace(/!\[([^\]]*)\]\((https?:[^)\s]+)\)/g,'<img src="$2" alt="$1">')
     .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+    .replace(/~~([^~]+)~~/g,"<del>$1</del>")
     .replace(/\*([^*]+)\*/g,"<em>$1</em>")
     .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2">$1</a>')
     .replace(/`([^`]+)`/g,"<code>$1</code>");}
-  var out=[],inList=false;
+  var out=[],listType=null;
+  function closeList(){if(listType){out.push("</"+listType+">");listType=null;}}
   t.split("\n").forEach(function(line){
-   var l=line.trim();
-   if(/^- /.test(l)){if(!inList){out.push("<ul>");inList=true;}out.push("<li>"+inline(l.slice(2))+"</li>");return;}
-   if(inList){out.push("</ul>");inList=false;}
-   if(/^### /.test(l))out.push("<h3>"+inline(l.slice(4))+"</h3>");
-   else if(/^## /.test(l))out.push("<h2>"+inline(l.slice(3))+"</h2>");
-   else if(/^# /.test(l))out.push("<h1>"+inline(l.slice(2))+"</h1>");
+   var l=line.trim(),om=/^\d+[.)] /.test(l);
+   if(/^- /.test(l)||om){
+     var want=om?"ol":"ul";
+     if(listType!==want){closeList();out.push("<"+want+">");listType=want;}
+     out.push("<li>"+inline(l.replace(/^(- |\d+[.)] )/,""))+"</li>");return;}
+   closeList();
+   var hm=/^(#{1,6}) /.exec(l);
+   if(hm)out.push("<h"+hm[1].length+">"+inline(l.slice(hm[1].length+1))+"</h"+hm[1].length+">");
+   else if(/^(---+|\*\*\*+)$/.test(l))out.push("<hr>");
    else if(/^> /.test(l))out.push("<blockquote>"+inline(l.slice(2))+"</blockquote>");
    else if(l)out.push("<p>"+inline(l)+"</p>");});
-  if(inList)out.push("</ul>");
+  closeList();
   var html=out.join("\n");
   return big("كود HTML جاهز")+'<div class="out-text" dir="ltr" style="text-align:left">'+esc(html)+"</div>"
    +"<h3 style='margin:14px 0 6px'>المعاينة</h3>"+html;}},
@@ -1238,9 +1319,11 @@ registerTools(
   if(den<0){n=-n;den=-den;}
   var g=gcd(Math.abs(n),den)||1;
   var whole=Math.trunc(n/den),rem=Math.abs(n%den);
+  var mixed=rem===0?fmt(n/den)
+    :(n<0?"-("+fmt(Math.abs(whole))+" و"+fmt(rem/g)+"/"+fmt(den/g)+")"
+         :fmt(whole)+" و"+fmt(rem/g)+"/"+fmt(den/g));
   return big(fmt(a)+"/"+fmt(b)+" "+v.op+" "+fmt(c)+"/"+fmt(d)+" = "+fmt(n/g)+"/"+fmt(den/g))
-   +rows([["بالصورة العشرية",fmt(n/den,4)],
-    ["عدد كسري",rem===0?fmt(whole):fmt(whole)+" و"+fmt(rem/g)+"/"+fmt(den/g)]]);}},
+   +rows([["بالصورة العشرية",fmt(n/den,4)],["عدد كسري",mixed]]);}},
 );
 
 /* ===== custom (file/media) tools ===== */
@@ -1330,7 +1413,7 @@ registerTools(
   F.s("bg","لون الخلفية الجديدة",[["#ffffff","أبيض"],["#dbeafe","أزرق فاتح"],["#12211d","غامق"],["#0b6e5d","أخضر"]]),
   Object.assign(F.n("tolerance","حساسية الإزالة (أعلى = يشيل أكتر)","","40"),{adv:1})],
  custom:"imgbg",runLabel:"نفّذ ونزّل"},
-{id:"imgbgai",cat:"media",fresh:1,hot:1,title:"إزالة خلفية AI",desc:"شيل خلفية أي صورة بالذكاء الاصطناعي وخلّيها شفافة PNG — إزالة فورية على الخادم من غير أي تنزيل على جهازك.",kw:"ازالة خلفية ذكاء اصطناعي ai شيل خلفية صورة شفافة background remove منتج شخص",
+{id:"imgbgai",cat:"media",fresh:1,hot:1,title:"إزالة خلفية AI",desc:"شيل خلفية أي صورة بالذكاء الاصطناعي وخلّيها شفافة PNG — عادةً إزالة فورية على الخادم، ولو خلصت حصتها الشهرية بيتحول لنموذج محلي على جهازك بتنزيل حوالي 56 ميجا أول مرة بس.",kw:"ازالة خلفية ذكاء اصطناعي ai شيل خلفية صورة شفافة background remove منتج شخص",
  fields:[{k:"file",label:"اختار الصورة (حتى 15 ميجا)",type:"file",accept:"image/*"}],
  custom:"imgbgai",runLabel:"ابدأ"},
 {id:"barcode",cat:"media",fresh:1,title:"مولّد باركود المنتجات",desc:"اعمل باركود CODE128 أو EAN-13 لمنتجاتك ونزّله PNG أو SVG للطباعة.",kw:"باركود منتج ean code128 طباعة ملصق",

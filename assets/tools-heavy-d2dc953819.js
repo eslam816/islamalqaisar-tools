@@ -66,7 +66,7 @@ function runImgBgAi(v){
   function showServer(){
     showResult('<div style="border:2px solid var(--accent);border-radius:14px;padding:16px 18px;background:var(--surface)">'
       +'<div style="font-weight:800;font-size:1.08rem;margin-bottom:8px">إزالة الخلفية بالذكاء الاصطناعي</div>'
-      +'<div style="line-height:1.9">صورتك بتتبعت لخادم Cloudflare للمعالجة وترجع شفافة PNG في ثواني، من غير أي تنزيل على جهازك، والصورة <b>لا تُحفظ</b> على الخادم. الحد الأقصى للصورة 15 ميجا.</div>'
+      +'<div style="line-height:1.9">صورتك بتتبعت لخادم Cloudflare للمعالجة وترجع شفافة PNG في ثواني، من غير أي تنزيل على جهازك، والصورة <b>لا تُحفظ</b> على الخادم. ولو خلصت حصة المعالجة الخادمية الشهرية، هنعرض عليك البديل المحلي على جهازك (تنزيل نموذج حوالي 56 ميجا أول مرة بس). الحد الأقصى للصورة 15 ميجا.</div>'
       +'<button type="button" class="btn" id="bgServerGo" style="margin-top:14px">إزالة فورية على الخادم</button>'
       +'</div>');
     $("bgServerGo").addEventListener("click",function(){

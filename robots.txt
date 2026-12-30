@@ -6,4 +6,7 @@ Disallow: /register.html
 Disallow: /setup.html
 Disallow: /dashboard.html
 
+# ملحوظة 2026-12-31: صفحات الأدوات المحذوفة (stubs) غير محجوبة عمداً؛
+# الحجب يمنع جوجل من رؤية noindex والتوجيه فيبقيها مفهرسة. اتركها قابلة للزحف.
+
 Sitemap: https://islamalqaisar.live/sitemap.xml
