@@ -5,7 +5,7 @@
    - HTML: الشبكة أولًا ثم الكاش ثم صفحة الأوفلاين.
    - أصول بهاش /assets/ والأيقونات: الكاش أولًا (أسماؤها تتغير مع كل تحديث).
    - تحديث نظيف: نسخة جديدة تحذف كاشات النسخ القديمة وتتولى فورًا. */
-const VERSION = "v5-2026-12-30";
+const VERSION = "v6-2026-12-30";
 const STATIC_CACHE = "alqaisar-static-" + VERSION;
 const PAGES_CACHE = "alqaisar-pages-" + VERSION;
 const PRECACHE = [
@@ -55,6 +55,10 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  /* blob:/data: نتائج التحويل المحلية — لا تعترضها أبداً:
+     بعض المتصفحات (Samsung Internet) تمرّرها على الـSW،
+     واعتراضها يكسر تشغيل الصوت وتنزيل النتيجة. */
+  if (url.protocol !== "http:" && url.protocol !== "https:") return;
   if (url.origin !== self.location.origin) return; // APIs وCDN وGA: شبكة فقط
   if (isPrivate(url)) return; // حسابات/بيانات خاصة: شبكة فقط
 
