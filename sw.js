@@ -5,7 +5,7 @@
    - HTML: الشبكة أولًا ثم الكاش ثم صفحة الأوفلاين.
    - أصول بهاش /assets/ والأيقونات: الكاش أولًا (أسماؤها تتغير مع كل تحديث).
    - تحديث نظيف: نسخة جديدة تحذف كاشات النسخ القديمة وتتولى فورًا. */
-const VERSION = "v14-2026-12-30";
+const VERSION = "v15-2026-12-30";
 const STATIC_CACHE = "alqaisar-static-" + VERSION;
 const PAGES_CACHE = "alqaisar-pages-" + VERSION;
 const PRECACHE = [
@@ -18,6 +18,7 @@ const PRECACHE = [
   "/icons/icon-512.png",
   "/icons/icon-maskable-512.png",
   "/icons/apple-touch-icon.png",
+  "/assets/qibla-voice-male.mp3",
 ];
 const PRIVATE_PATHS = [
   "/login.html", "/register.html", "/dashboard.html",
