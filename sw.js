@@ -5,7 +5,7 @@
    - HTML: الشبكة أولًا ثم الكاش ثم صفحة الأوفلاين.
    - أصول بهاش /assets/ والأيقونات: الكاش أولًا (أسماؤها تتغير مع كل تحديث).
    - تحديث نظيف: نسخة جديدة تحذف كاشات النسخ القديمة وتتولى فورًا. */
-const VERSION = "v15-2026-12-30";
+const VERSION = "v16-2026-12-30";
 const STATIC_CACHE = "alqaisar-static-" + VERSION;
 const PAGES_CACHE = "alqaisar-pages-" + VERSION;
 const PRECACHE = [
@@ -41,6 +41,7 @@ self.addEventListener("activate", (event) => {
           .map((k) => caches.delete(k))
       ))
       .then(() => self.clients.claim())
+      .then(() => { if (self.registration.navigationPreload) return self.registration.navigationPreload.enable(); })
   );
 });
 
@@ -77,20 +78,26 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // صفحات HTML: الشبكة أولًا، ثم الكاش، ثم الأوفلاين
+  // صفحات HTML: الشبكة أولًا بمهلة 3 ثوانٍ (نت بطيء = كاش فوراً بدل انتظار
+  // طويل)، ثم الكاش، ثم صفحة الأوفلاين. التحديث يصل في الخلفية للزيارة التالية.
   if (req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname === "/") {
-    event.respondWith(
-      fetch(req).then((res) => {
+    event.respondWith((async () => {
+      const cached = await caches.match(req, { ignoreSearch: true });
+      const network = fetch(req).then((res) => {
         if (res.ok) {
           const copy = res.clone();
           caches.open(PAGES_CACHE).then((c) => c.put(req, copy));
         }
         return res;
-      }).catch(async () => {
-        const hit = await caches.match(req, { ignoreSearch: true });
-        return hit || caches.match("/offline.html");
-      })
-    );
+      });
+      if (!cached) {
+        try { return await network; }
+        catch (e) { return caches.match("/offline.html"); }
+      }
+      const timeout = new Promise((resolve) => setTimeout(() => resolve(cached), 3000));
+      try { return await Promise.race([network, timeout]); }
+      catch (e) { return cached; }
+    })());
     return;
   }
 

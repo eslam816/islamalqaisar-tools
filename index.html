@@ -11,10 +11,7 @@ window.dataLayer=window.dataLayer||[];
 window.gtag=function(){dataLayer.push(arguments);};
 gtag('js',new Date());
 gtag('config','G-MVYRHE22TT');
-var gaScript=document.createElement('script');
-gaScript.async=true;
-gaScript.src="https://www.googletagmanager.com/gtag/js?id=G-MVYRHE22TT";
-document.head.appendChild(gaScript);
+function iqLoadGA(){var gaScript=document.createElement('script');gaScript.async=true;gaScript.src="https://www.googletagmanager.com/gtag/js?id=G-MVYRHE22TT";document.head.appendChild(gaScript);}if(window.requestIdleCallback)requestIdleCallback(iqLoadGA,{timeout:3500});else window.addEventListener('load',function(){setTimeout(iqLoadGA,800);});
 </script>
 <title>أدوات القيصر | منصة الأدوات الرقمية العربية</title>
 <meta name="description" content="أدوات القيصر — منصة عربية متكاملة فيها 51 أداة مجانية منظمة بتبويبات داخلية تضم 166 وظيفة: أدوات ذكاء اصطناعي، أدوات PDF، تحويل وضغط الصور وإزالة خلفية بالذكاء الاصطناعي وضغط وتحويل الفيديو، سيرة ذاتية، حاسبة زكاة وميراث، QR وباركود، فيديو وصوت، Excel، نصوص وحاسبات — أغلبها يعمل على جهازك (عدا نصوص أدوات الذكاء الاصطناعي) وبدون تسجيل." />
@@ -48,11 +45,11 @@ document.head.appendChild(gaScript);
 <meta name="apple-mobile-web-app-title" content="أدوات القيصر" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"أدوات القيصر","alternateName":"Al Qaisar Tools","url":"https://islamalqaisar.live/","inLanguage":"ar","description":"أدوات القيصر — منصة أدوات رقمية عربية مجانية فيها 51 أداة تضم 166 وظيفة: PDF وصور وسيرة ذاتية وحاسبات وأدوات ملفات، أغلبها يعمل على جهاز المستخدم عدا نصوص أدوات الذكاء الاصطناعي.","publisher":{"@type":"Person","name":"إسلام القيصر","email":"islam@islamalqaisar.live"}}
 </script>
-<link rel="stylesheet" href="assets/app-e80722b839.css">
+<link rel="preload" as="style" href="assets/app-e80722b839.css"><link rel="preload" as="script" href="assets/core-c48dc73f5d.js"><link rel="stylesheet" href="assets/app-e80722b839.css">
 </head>
 <body>
 
@@ -270,7 +267,7 @@ document.head.appendChild(gaScript);
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/core-5ef6fa8553.js"></script>
+<script src="assets/core-c48dc73f5d.js"></script>
 <script defer src="assets/beacon-e278f18f9d.js"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
 </body>
