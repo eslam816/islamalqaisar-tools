@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="google-adsense-account" content="ca-pub-7286909344786575" />
+<script>
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};
+gtag('js',new Date());gtag('config','G-MVYRHE22TT');
+var s=document.createElement('script');s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-MVYRHE22TT";document.head.appendChild(s);
+</script>
+<title>تنظيف بيانات Excel وCSV قبل التحليل | أدوات القيصر</title>
+<meta name="description" content="خطوات آمنة لتنظيف جداول Excel وCSV: النسخة الخام، إزالة التكرار دون حذف الطبيعي، توحيد التواريخ والأسماء، أخطاء Pivot، وبروتوكول تحقق." />
+<meta name="author" content="إسلام القيصر" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://islamalqaisar.live/guides/excel-data-cleaning-guide.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="أدوات القيصر" />
+<meta property="og:title" content="تنظيف بيانات Excel وCSV قبل التحليل | أدوات القيصر" />
+<meta property="og:description" content="خطوات آمنة لتنظيف جداول Excel وCSV: النسخة الخام، إزالة التكرار دون حذف الطبيعي، توحيد التواريخ والأسماء، أخطاء Pivot، وبروتوكول تحقق." />
+<meta property="og:image" content="https://islamalqaisar.live/og.png" />
+<meta property="og:url" content="https://islamalqaisar.live/guides/excel-data-cleaning-guide.html" />
+<meta property="og:locale" content="ar_EG" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="تنظيف بيانات Excel وCSV قبل التحليل | أدوات القيصر" />
+<meta name="twitter:description" content="خطوات آمنة لتنظيف جداول Excel وCSV: النسخة الخام، إزالة التكرار دون حذف الطبيعي، توحيد التواريخ والأسماء، أخطاء Pivot، وبروتوكول تحقق." />
+<meta name="twitter:image" content="https://islamalqaisar.live/og.png" />
+<meta name="theme-color" content="#07493d" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e5d'/%3E%3Cpath d='M12 44h40M15 44l-3-20 11 9 9-16 9 16 11-9-3 20z' fill='none' stroke='%23f0b254' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "تنظيف بيانات Excel وCSV قبل التحليل: التكرار والتواريخ والأرقام النصية",
+   "description": "خطوات آمنة لتنظيف جداول Excel وCSV: النسخة الخام، إزالة التكرار دون حذف الطبيعي، توحيد التواريخ والأسماء، أخطاء Pivot، وبروتوكول تحقق.",
+   "inLanguage": "ar",
+   "datePublished": "2026-12-31",
+   "dateModified": "2026-12-31",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://islamalqaisar.live/guides/excel-data-cleaning-guide.html"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "إسلام القيصر"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "أدوات القيصر",
+    "url": "https://islamalqaisar.live/"
+   },
+   "image": "https://islamalqaisar.live/og.png"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "أدوات القيصر",
+     "item": "https://islamalqaisar.live/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "الأدلة",
+     "item": "https://islamalqaisar.live/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "تنظيف بيانات Excel وCSV قبل التحليل: التكرار والتواريخ والأرقام النصية",
+     "item": "https://islamalqaisar.live/guides/excel-data-cleaning-guide.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&amp;family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7f5;--surface:#fff;--surface2:#e8f0ec;--ink:#0e201b;--muted:#4f6a62;--line:#d9e4de;--brand:#0b6e5d;--brand-dark:#07493d;--accent:#e8a13a;--radius:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1512;--surface:#111f1a;--surface2:#182a21;--ink:#e9f3ef;--muted:#9db8ae;--line:#234034;--brand:#14a98a;--brand-dark:#0b6e5d;--accent:#f0b254}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.9;display:flex;flex-direction:column;min-height:100vh;font-size:1.05rem}
+h1,h2,h3{font-family:"Cairo",sans-serif;line-height:1.45}a{color:var(--brand);font-weight:700}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px;width:100%}
+.topbar{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line);z-index:10}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(140deg,var(--brand),var(--brand-dark));display:grid;place-items:center;color:var(--accent)}
+.mark svg{width:27px;height:27px}.brand b{font-family:"Cairo",sans-serif;font-weight:900;display:block;line-height:1.25}
+.brand small{color:var(--muted);display:block;line-height:1.25}
+.topnav{margin-inline-start:auto;display:flex;gap:4px;flex-wrap:wrap}
+.topnav a{padding:8px 13px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700}
+.topnav a:hover{background:var(--surface2);color:var(--brand)}
+main{flex:1;padding:36px 0 54px}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:30px 34px;box-shadow:0 2px 10px rgba(7,60,48,.07)}
+h1{margin:6px 0;font-size:1.9rem}h2{margin:30px 0 6px;font-size:1.3rem;color:var(--brand-dark)}h3{margin:20px 0 4px;font-size:1.12rem}
+@media (prefers-color-scheme:dark){h2{color:var(--brand)}}
+p{margin:10px 0}ul,ol{margin:8px 0;padding-inline-start:24px}li{margin:6px 0}
+.crumbs{font-size:.92rem;color:var(--muted)}.crumbs a{color:var(--brand)}
+.updated{color:var(--muted);font-size:.92rem}
+.note{background:var(--surface2);border:1.5px solid var(--line);border-inline-start:5px solid var(--accent);border-radius:12px;padding:14px 18px;margin:18px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.98rem}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:right}
+th{background:var(--surface2);font-family:"Cairo",sans-serif}
+.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;border:0;border-radius:999px;padding:11px 26px;cursor:pointer;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:16px}
+.grid a{background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink);font-weight:800;text-align:center}
+.grid a:hover{border-color:var(--brand);color:var(--brand)}
+footer{background:var(--surface);border-top:1px solid var(--line);padding:26px 0;margin-top:auto}
+.foot-links{display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:center}
+.foot-links a{text-decoration:none;color:var(--muted)}.foot-links a:hover{color:var(--brand)}
+.foot-copy{text-align:center;color:var(--muted);margin-top:14px;font-size:.92rem}
+@media(max-width:640px){.card{padding:22px 18px}h1{font-size:1.55rem}table{font-size:.9rem}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18h18M4 18l-1-9 5 4 4-7 4 7 5-4-1 9z"/></svg></span><span><b>أدوات القيصر</b><small>50 أداة فيها 164 وظيفة — مجانية وبدون تسجيل</small></span></a>
+<nav class="topnav" aria-label="التنقل الرئيسي"><a href="/">الرئيسية</a><a href="/tools.html">جميع الأدوات</a><a href="/about.html">من نحن</a><a href="/contact.html">تواصل معنا</a></nav>
+</div></header>
+<main><div class="wrap"><article class="card">
+<nav class="crumbs" aria-label="مسار التنقل"><a href="/">أدوات القيصر</a> / الأدلة / تنظيف بيانات Excel وCSV قبل التحليل: التكرار والتواريخ والأرقام النصية</nav>
+<h1>تنظيف بيانات Excel وCSV قبل التحليل: التكرار والتواريخ والأرقام النصية</h1>
+<p class="updated">آخر تحديث: 31 ديسمبر 2026 · دليل تحريري من فريق «أدوات القيصر»</p>
+<p>يتناول هذا الدليل مرحلة تنظيف البيانات والتحقق منها قبل أي تحليل، ويكمله <a href="/guides/excel-guide.html">دليل التعامل مع ملفات Excel</a> في التحويل والمقارنة والدمج.</p>
+<p class="lead">القاعدة الذهبية في تحليل البيانات هي: <strong>بيانات ملوثة = تقارير مضلّلة</strong>. وجود مسافة واحدة زائدة في نهاية اسم عميل قد يجعله يظهر مرتين في جدول Pivot، وتنسيق تاريخ مختلف بين <code>03/05/2026</code> و<code>05/03/2026</code> قد يخلط شهر مارس بشهر مايو في كامل التقرير.</p>
+
+<h2>الترتيب الآمن لتنظيف أي ملف Excel أو CSV</h2>
+<ol>
+<li><strong>احتفظ بنسخة خام لا تُمس:</strong> قبل أي تعديل، انسخ الملف الأصلي باسم ينتهي بـ <code>_raw</code> حتى تستطيع الرجوع إليه لو اكتشفت حذفًا خاطئًا.</li>
+<li><strong>إزالة الصفوف الفارغة والمسافات الخفية:</strong> المسافات قبل الكلمة أو بعدها والأحرف غير المرئية تمنع المطابقة الصحيحة بين الجداول.</li>
+<li><strong>معالجة التكرار بحذر:</strong> فرّق بين <em>صف مكرر بالكامل</em> (يمكن حذفه غالبًا) و<em>تكرار عمود واحد فقط</em> مثل تكرار اسم العميل في طلبيتين مختلفتين (وهذا طبيعي ولا يُحذف!).</li>
+<li><strong>توحيد الأرقام والتواريخ والأسماء:</strong> تأكد أن الأرقام مخزنة كأرقام لا كنصوص، وأن أسماء المدن أو الحالات موحدة (مثلًا عدم وجود «القاهرة» و«القاهره» و«cairo» معًا).</li>
+<li><strong>مراجعة القيم المفقودة والشاذة:</strong> راجع الخلايا الفارغة والأرقام غير المنطقية (مثل عمر سالب أو سعر صفر) قبل حساب المتوسط أو الإجمالي.</li>
+</ol>
+
+<h2>متى تستخدم JSON بدل CSV؟</h2>
+<table>
+<thead><tr><th>المعيار</th><th>CSV</th><th>JSON</th></tr></thead>
+<tbody>
+<tr><td>شكل البيانات</td><td>صفوف وأعمدة مسطحة (مناسب لـ Excel)</td><td>هيكلة شجرية تدعم التداخل والقوائم الفرعية</td></tr>
+<tr><td>الاستخدام الشائع</td><td>التقارير، قوائم العملاء، استيراد المتاجر</td><td>واجهات البرمجة (APIs)، إعدادات التطبيقات والويب</td></tr>
+<tr><td>انتبه عند الفتح بالعربية</td><td>اختر ترميز <strong>UTF-8</strong> حتى لا تظهر الحروف رموزًا غريبة</td><td>يدعم UTF-8 افتراضيًا بشكل موثوق</td></tr>
+</tbody>
+</table>
+
+<h2>مقارنة نسختين من ملف Excel قبل الاعتماد</h2>
+<p>عندما يصلك تحديث أسبوعي لقائمة أسعار أو رواتب، لا تعتمد على النظر البصري لاكتشاف ما تغيّر. استخدم أداة مقارنة ملفات Excel أو CSV لإخراج الصفوف <strong>المضافة</strong> و<strong>المحذوفة</strong> و<strong>المعدّلة</strong> بدقة، ثم راجع التغييرات الكبيرة وحدها خلال دقائق.</p>
+<h2>أكثر 5 أخطاء تُربك المعادلات وجداول Pivot في Excel</h2>
+<ol>
+<li><strong>أرقام مخزّنة كنصوص:</strong> عند لصق بيانات من موقع ويب أو نظام محاسبي قد تظهر الأرقام مصفوفة لليسار مع تحذير أخضر صغير؛ عندها يتجاهلها <code>SUM</code> أو يعطي نتيجة ناقصة.</li>
+<li><strong>فواصل الآلاف والعلامة العشرية المختلطة:</strong> اختلاط <code>1,250.50</code> مع <code>1.250,50</code> بسبب اختلاف إعدادات اللغة بين أجهزة المستخدمين يحوّل رقمًا صحيحًا إلى نص أو يضاعفه ألف مرة.</li>
+<li><strong>خلايا مدمجة (Merged Cells) وسط الجدول:</strong> مناسبة فقط لعناوين الطباعة، لكنها تعطل الفرز والتصفية والتحويل إلى CSV أو JSON. فُك دمجها واملأ القيمة في كل صف.</li>
+<li><strong>أسماء وأرقام هواتف مفقود فيها الصفر الأول:</strong> عند فتح ملف CSV مباشرة في Excel قد يُحذف الصفر البادئ من أرقام الهواتف أو الأكواد (مثل <code>010...</code>). حل ذلك هو استيراد الملف وتحديد نوع العمود «نص (Text)».</li>
+<li><strong>تعدد الصيغ لنفس القيمة:</strong> مثل كتابة «مدفوع» و«تم الدفع» و«paid» في عمود الحالة نفسه، ما يقسّم الإجمالي في التحليل إلى ثلاث فئات منفصلة.</li>
+</ol>
+
+<h2>بروتوكول تحقق سريع بعد تنظيف أي جدول</h2>
+<div class="example">
+<ul>
+<li>قارن <strong>عدد الصفوف قبل التنظيف وبعده</strong> وتأكد أن الفرق يساوي فقط الصفوف الفارغة أو المكررة المقصود حذفها.</li>
+<li>قارن <strong>مجموع عمود رقمي مهم</strong> (مثل إجمالي الفواتير) قبل التعديل وبعده؛ أي فرق غير متوقع يكشف خطأً مبكرًا.</li>
+<li>تأكد من وجود <strong>صف عناوين واحد واضح</strong> في أعلى الجدول دون أسطر عنوان مزخرفة فوقه عند التصدير إلى CSV أو JSON.</li>
+<li>احفظ نسخة نهائية بتاريخ واضح مثل <code>sales_clean_2026-12-31.xlsx</code> بدل الكتابة فوق النسخة الخام.</li>
+</ul>
+</div>
+
+<h2>متى تستخدم أدوات استخراج وتنظيف النصوص مع Excel؟</h2>
+<p>إذا استلمت قائمة غير منظمة داخل رسالة بريد أو مستند نصي تحتوي إيميلات وأرقام هواتف وروابط مختلطة مع كلام عادي، فاستعمل أولًا أداة استخراج الإيميلات والأرقام وترتيب السطور وإزالة التكرار، ثم انسخ القائمة النظيفة مباشرة إلى عمود جديد في Excel بدل التفريغ اليدوي الذي يستهلك ساعات ويزيد احتمالية الخطأ.</p>
+
+<section class="cta-box">
+<h2>أدوات مرتبطة بهذا الدليل</h2>
+<p>كل الأدوات التالية مجانية وتعمل من متصفحك مباشرة، وأغلبها يعالج بياناتك على جهازك دون رفعها إلى خادم:</p>
+<div class="grid">
+<a href="/tools/datahub.html">مركز البيانات وExcel</a>
+<a href="/tools/texthub.html">مركز النصوص</a>
+</div>
+<p style="margin-top:22px"><a class="btn" href="/tools.html">تصفح جميع الأدوات</a></p>
+</article></div></main>
+<footer><div class="wrap">
+<nav class="foot-links" aria-label="روابط مهمة"><a href="/about.html">من نحن</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">شروط الاستخدام</a><a href="/contact.html">تواصل معنا</a><a href="/tools.html">جميع الأدوات</a><a href="mailto:islam@islamalqaisar.live">islam@islamalqaisar.live</a></nav>
+<div class="foot-copy">© إسلام القيصر — جميع الحقوق محفوظة<br>أدوات القيصر: 50 أداة فيها 164 وظيفة، مجانية وبالعربي وبدون تسجيل.<br>النتائج والأدلة إرشادية — راجعها قبل الاعتماد عليها في قرارات مالية أو شرعية أو صحية مهمة.</div>
+</div></footer>
+</body>
+</html>
