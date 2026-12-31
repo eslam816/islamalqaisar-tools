@@ -11,7 +11,7 @@
    fix21: precache يشمل CSS/JS الأساسي (كان الأوفلاين بعد التثبيت فقط
    يفتح صفحة بلا تنسيق ولا وظائف)، حماية cache.put من ردود 206/الحصة،
    واستخدام navigation preload فعلياً بدل تفعيله بلا استعمال. */
-const VERSION = "v63-2026-12-31"; /* fix37: audit-fix36 fixes, GA consent restored, counters 8/21 */
+const VERSION = "v64-2026-12-31"; /* fix38: stale tool hash no longer reopens centre from home */
 const STATIC_CACHE = "alqaisar-static-" + VERSION;
 const PAGES_CACHE = "alqaisar-pages-" + VERSION;
 const PRECACHE = [
@@ -25,7 +25,7 @@ const PRECACHE = [
   "/icons/icon-maskable-512.png",
   "/icons/apple-touch-icon.png",
   "/assets/app-b5021556bc.css",
-  "/assets/core-dd33b9a8c0.js",
+  "/assets/core-b778b3adec.js",
   "/assets/consent-82843c6953.js",
   "/assets/tools-defs-77104e1b9b.js",
   "/assets/beacon-e278f18f9d.js",
@@ -35,7 +35,7 @@ const PRIVATE_PATHS = [
   "/login.html", "/register.html", "/dashboard.html",
   "/setup.html", "/stats.html", "/auth.js",
 ];
-/* اسم ملف بهاش محتوى مثل core-dd33b9a8c0.js — آمن للكاش الدائم */
+/* اسم ملف بهاش محتوى مثل core-b778b3adec.js — آمن للكاش الدائم */
 const HASHED_ASSET = /-[0-9a-f]{8,}\.[a-z0-9]+$/i;
 
 self.addEventListener("install", (event) => {
