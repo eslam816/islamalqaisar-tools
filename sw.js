@@ -11,7 +11,7 @@
    fix21: precache يشمل CSS/JS الأساسي (كان الأوفلاين بعد التثبيت فقط
    يفتح صفحة بلا تنسيق ولا وظائف)، حماية cache.put من ردود 206/الحصة،
    واستخدام navigation preload فعلياً بدل تفعيله بلا استعمال. */
-const VERSION = "v66-2026-12-31"; /* fix40: mobile header wrap */
+const VERSION = "v67-2026-12-31"; /* fix41: tools.html inline mobile header wrap */
 const STATIC_CACHE = "alqaisar-static-" + VERSION;
 const PAGES_CACHE = "alqaisar-pages-" + VERSION;
 const PRECACHE = [
