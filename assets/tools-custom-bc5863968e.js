@@ -68,83 +68,6 @@ function runQr(v){
   },120);
 }
 function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
-function runPomodoro(v){
-  /* Phase 4 instant-ready: the face + controls show the moment the tool
-     opens (auto-open passes __iqAutoRun and does NOT start counting);
-     pressing the main button or «ابدأ» starts, pause/resume/reset are
-     in-result, and editing minutes updates the face live while idle. */
-  var raw=num(v.minutes);
-  if(raw===null||raw<=0||raw>180)
-    throw "مدة التركيز لازم تكون بين دقيقة و180 دقيقة.";
-  var mins=Math.round(raw);
-  var autostart=!window.__iqAutoRun;
-  stopTimer();
-  var remain=mins*60,running=false,finished=false;
-  function face(s){var m=String(Math.floor(s/60)).padStart(2,"0"),ss=String(s%60).padStart(2,"0");return m+":"+ss;}
-  showResult('<div class="timer-face" id="timerFace">'+face(remain)+'</div>'
-    +'<div class="actions"><button type="button" class="btn" id="pomoToggle">ابدأ التركيز</button>'
-    +'<button type="button" class="btn ghost" id="pomoReset">إعادة</button></div>'
-    +note("ركّز لحد ما المؤقّت يخلص، وبعدها خد بريك 5 دقائق. تقدر توقّف مؤقتاً وتكمّل من نفس المكان."));
-  var toggle=$("pomoToggle"),reset=$("pomoReset"),faceEl=$("timerFace");
-  function paint(){
-    if(faceEl)faceEl.textContent=face(remain);
-    if(toggle)toggle.textContent=running?"إيقاف مؤقت":(finished?"ابدأ من جديد":(remain<mins*60?"استئناف":"ابدأ التركيز"));
-    $("runBtn").textContent=running?"أعد المؤقّت":"ابدأ المؤقّت";
-  }
-  function finish(){
-    running=false;finished=true;stopTimer();remain=0;paint();
-    try{
-      var AC=window.AudioContext||window.webkitAudioContext;
-      if(AC){var ctx=new AC(),o=ctx.createOscillator(),g=ctx.createGain();
-        o.connect(g);g.connect(ctx.destination);o.frequency.value=880;
-        g.gain.setValueAtTime(.25,ctx.currentTime);
-        g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+1.2);
-        o.start();o.stop(ctx.currentTime+1.2);}
-    }catch(e){}
-    if(navigator.vibrate)navigator.vibrate([200,100,200]);
-    if(faceEl&&!$("pomoDone"))
-      faceEl.insertAdjacentHTML("afterend",'<div id="pomoDone">'+big("خلصت الجلسة، أحسنت! خد بريك.")+"</div>");
-  }
-  function start(){
-    if(finished||remain<=0){remain=mins*60;finished=false;
-      var d=$("pomoDone");if(d)d.remove();}
-    running=true;paint();
-    stopTimer();
-    timerId=setInterval(function(){
-      if(!running)return;
-      if(!$("timerFace")){stopTimer();return;}
-      remain--;
-      if(remain<=0){finish();return;}
-      paint();
-    },1000);
-  }
-  function pause(){running=false;paint();}
-  if(toggle)toggle.addEventListener("click",function(){running?pause():start();});
-  if(reset)reset.addEventListener("click",function(){
-    stopTimer();running=false;finished=false;remain=mins*60;
-    var d=$("pomoDone");if(d)d.remove();paint();
-  });
-  /* live face while typing minutes (only when not counting) */
-  var minEl=$("f_minutes");
-  if(minEl){
-    minEl._iqPomoSync=function(){
-      if(running)return;
-      var m=num(minEl.value);
-      if(m===null||m<=0||m>180)return; /* silent while typing */
-      mins=Math.round(m);remain=mins*60;finished=false;paint();
-    };
-    if(!minEl.dataset.iqPomoBound){
-      minEl.dataset.iqPomoBound="1";
-      minEl.addEventListener("input",function(){
-        if(minEl._iqPomoSync)minEl._iqPomoSync();
-      });
-    }
-  }
-  paint();
-  if(autostart)start();
-}
-
-/* ---------- heavy custom handlers ---------- */
 function downloadBlob(blob,name){
   /* core's Samsung-safe delivery (data:/Web Share, never blob: navigation);
      this bundle loads after core, so delegating keeps every tool fixed */
@@ -453,7 +376,6 @@ function runQrAdv(v){
 }
 CUSTOM_RUN.image=runImage;
 CUSTOM_RUN.qr=runQr;
-CUSTOM_RUN.pomodoro=runPomodoro;
 CUSTOM_RUN.editor=runEditor;
 CUSTOM_RUN.batch=runBatch;
 CUSTOM_RUN.ocr=runOcr;
