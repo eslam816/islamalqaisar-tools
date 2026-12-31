@@ -217,8 +217,9 @@ h2{color:#2fd3ae}.crumbs,footer{color:#9db8ae}.badge{background:#182a21;border-c
 
 <section id="goldLive" aria-label="شاشة أسعار الذهب الاسترشادية">
 <h2>متوسط أسعار الذهب الاسترشادية في مصر</h2>
-<p class="gl-sub">محسوبة لحظياً من سعر الشاشة العالمية ومتوسط دولار البنوك، بدون مصنعية</p>
+<p class="gl-sub">محسوبة لحظياً من سعر الشاشة العالمية ومتوسط دولار البنوك، بدون مصنعية — تتحدث تلقائياً كل 15 ثانية</p>
 <p class="gl-time" id="glTime">جارٍ جلب أحدث الأسعار…</p>
+<p class="gl-time" id="glCount">التحديث التلقائي بعد 15 ثانية</p>
 <table aria-label="أسعار جرام الذهب شراء وبيع">
 <thead><tr><th>العيار</th><th>شراء (جنيه)</th><th>بيع (جنيه)</th></tr></thead>
 <tbody>
@@ -307,7 +308,7 @@ h2{color:#2fd3ae}.crumbs,footer{color:#9db8ae}.badge{background:#182a21;border-c
 <script>
 (function(){
 var WORKER="https://islamalqaisar-auth.es349711.workers.dev/api/gold";
-var last=null,timer=null;
+var last=null,timer=null,nextIn=15;
 function fmt(n,d){return n.toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
 function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
 function render(d,stale){
@@ -346,13 +347,15 @@ function load(){
  .then(function(d){if(!d.xauUsd)throw 0;render(d,false);})
  .catch(function(){direct().then(function(d){render(d,false);}).catch(fail);});
 }
-document.getElementById("glRefresh").addEventListener("click",load);
+document.getElementById("glRefresh").addEventListener("click",function(){nextIn=15;load();});
 document.getElementById("glSpread").addEventListener("input",function(){if(last)render(last,false);});
 document.addEventListener("input",function(e){
  if(e.target&&e.target.name==="price21")e.target.dataset.userEdited="1";
 });
 load();
-timer=setInterval(function(){if(!document.hidden)load();},5*60*1000);
+function tick(){ if(document.hidden)return; nextIn--; var e=document.getElementById("glCount"); if(e)e.textContent="التحديث التلقائي بعد "+Math.max(nextIn,0)+" ثانية"; if(nextIn<=0){nextIn=15;load();} }
+timer=setInterval(tick,1000);
+document.addEventListener("visibilitychange",function(){ if(!document.hidden){nextIn=15;load();} });
 })();
 </script>
 
