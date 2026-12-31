@@ -49,14 +49,7 @@ registerTools([
   p=Math.round(p);if(p<1)throw "عدد الأفراد لازم يكون واحد على الأقل.";
   var grand=t*(1+tip/100);return big("كل واحد يدفع: "+fmt(grand/p)+" جنيه")+rows([
    ["الإجمالي مع البقشيش",fmt(grand)+" جنيه"],["قيمة البقشيش",fmt(grand-t)+" جنيه"]]);}},
-{id:"currency",cat:"money",title:"تحويل عملات بسعر يدوي",desc:"حوّل بين أي عملتين بسعر الصرف اللي تدخّله بنفسك من البنك أو الصرافة.",kw:"تحويل عملات دولار يورو ريال سعر صرف",
- fields:[F.n("amount","المبلغ"),F.n("rate","سعر الصرف (العملة الثانية مقابل 1 من الأولى)"),Object.assign(F.t("from","اسم العملة الأولى","مثال: دولار"),{adv:1}),Object.assign(F.t("to","اسم العملة الثانية","مثال: جنيه"),{adv:1})],
- run:function(v){var a=pos(num(v.amount),"المبلغ"),r=need(num(v.rate),"سعر الصرف");
-  if(r<=0)throw "سعر الصرف لازم يكون أكبر من صفر.";
-  var from=v.from||"العملة الأولى",to=v.to||"العملة الثانية";
-  return big(fmt(a)+" "+esc(from)+" = "+fmt(a*r)+" "+esc(to))+rows([
-   ["العكس: "+fmt(a)+" "+esc(to),fmt(a/r)+" "+esc(from)],["سعر الصرف المستخدم","1 "+esc(from)+" = "+fmt(r,4)+" "+esc(to)]])
-   +note("السعر من إدخالك إنت، فاتأكد منه من مصدر رسمي قبل أي تعامل.");}},
+
 
 /* ===== time ===== */
 {id:"age",cat:"time",hot:1,title:"حاسبة العمر بالظبط",desc:"احسب عمرك بالسنين والشهور والأيام، واعرف عيد ميلادك الجاي فاضل عليه قد إيه.",kw:"حساب العمر سنك كام سنة عيد ميلاد",
@@ -147,20 +140,7 @@ registerTools([
   return '<div class="out-text" dir="ltr" style="text-align:center;font-size:1.25rem;font-weight:700;letter-spacing:1px">'+esc(pw)+"</div>"
    +rows([["الطول",fmt(len)+" حرف"],["القوة التقديرية",strength]])
    +note("كلمة السر اتولدت على جهازك ومش بتتخزن في أي مكان. احفظها في مدير كلمات سر.");}},
-{id:"random",cat:"text",title:"قرعة واختيار عشوائي",desc:"اختار فايز من قائمة أسماء، أو اسحب رقم عشوائي بين حدين.",kw:"قرعة عشوائي اختيار فائز رقم عشوائي سحب",
- fields:[F.s("mode","نوع القرعة",[["names","اختيار من أسماء"],["number","رقم عشوائي"]]),
-         F.ta("names","الأسماء (كل اسم في سطر)","أحمد\nمحمد\nسارة\nمنى"),
-         F.n("min","من رقم (للأرقام)","","1"),F.n("max","إلى رقم (للأرقام)","","100")],
- run:function(v){
-  if(v.mode==="number"){var a=Math.round(need(num(v.min),"من رقم")),b=Math.round(need(num(v.max),"إلى رقم"));
-   if(b<a){var t=a;a=b;b=t;}
-   var r=a+Math.floor(Math.random()*(b-a+1));
-   return big("الرقم الفايز: "+fmt(r))+note("بين "+fmt(a)+" و"+fmt(b)+". اضغط «احسب» تاني لسحب جديد.");}
-  var names=(v.names||"").split("\n").map(function(s){return s.trim();}).filter(Boolean);
-  if(names.length<2)throw "دخّل اسمين على الأقل، كل اسم في سطر.";
-  var w=names[Math.floor(Math.random()*names.length)];
-  return big("الفايز: "+esc(w))+rows([["عدد المشاركين",fmt(names.length)]])
-   +note("اضغط «احسب» تاني لقرعة جديدة.");}}
+
 ]);
 
 /* ===== media ===== */
@@ -492,13 +472,7 @@ registerTools(
  fields:[{k:"file",label:"اختار ملف Excel أو CSV",type:"file",accept:".xlsx,.xls,.csv"},
   F.s("clean","تنظيف البيانات",[["none","بدون تنظيف"],["empty","إزالة الصفوف الفاضية"],["dup","إزالة الصفوف المكررة"],["both","الاتنين معاً"]])],
  custom:"excel",runLabel:"عالج الملف"},
-{id:"qradvanced",cat:"media",title:"مولد QR متقدم",desc:"اعمل QR لرابط أو واتساب أو شبكة واي فاي أو إيميل، بلون ومقاس تختاره.",kw:"qr متقدم واتساب واي فاي كود ملون",
- fields:[F.s("type","نوع الكود",[["text","رابط / نص"],["whatsapp","واتساب"],["wifi","شبكة واي فاي"],["email","إيميل"],["phone","رقم تليفون"],["vcard","بطاقة اتصال"],["geo","موقع جغرافي"],["sms","رسالة SMS"]]),
-  F.t("main","الرابط أو الرقم أو اسم الشبكة",""),
-  F.t("extra","رسالة / باسورد واي فاي / رقم موبايل بطاقة الاتصال (اختياري)",""),
-  F.s("color","لون الكود",[["#000000","أسود"],["#0b6e5d","أخضر القيصر"],["#1d4ed8","أزرق"],["#7c2d12","بني"]]),
-  F.n("size","مقاس الصورة (بكسل)","","512")],
- custom:"qradv",runLabel:"اعمل الكود"},
+
 {id:"cvbuilder",cat:"business",hot:1,title:"مولد سيرة ذاتية CV احترافي",desc:"اكتب كل معلوماتك والذكاء يقسمها ويعبّي سيرتك تلقائيًا — 30 تصميمًا مقبولًا للشركات 2027، عربي وإنجليزي، PDF وDOCX.",kw:"سيرة ذاتية cv وظيفة تقديم عمل ats قوالب",
  fields:[{k:"cvapp",type:"html",html:'<div id="cvAppMount"></div>'}],
  custom:"cv",runLabel:"المعاينة والتحميل"},
@@ -828,13 +802,7 @@ registerTools(
   return big("تكلفة المشوار: "+fmt(cost)+" جنيه")+rows([["المسافة المحسوبة",fmt(dist)+" كم"],["البنزين المطلوب",fmt(liters,1)+" لتر"],
    ["تكلفة الكيلومتر",fmt(cost/dist,2)+" جنيه"],["نصيب كل راكب ("+fmt(people)+")",fmt(cost/people)+" جنيه"]])
    +note("الاستهلاك الفعلي بيختلف حسب الزحمة والتكييف وحالة العربية؛ دخّل متوسط استهلاك عربيتك.");}},
-{id:"travel",cat:"money",fresh:1,title:"حاسبة ميزانية السفر",desc:"احسب تكلفة رحلة كاملة: مواصلات وإقامة وأكل وأنشطة، للفرد وللمجموعة.",kw:"سفر رحلة ميزانية فندق طيران اجازة",
- fields:[F.n("transport","مواصلات وطيران للفرد","","0"),F.n("hotel","إقامة الليلة","","0"),F.n("nights","عدد الليالي","","1"),
-  F.n("daily","أكل ومصروف يومي للفرد","","0"),F.n("activities","أنشطة وتسوق للفرد","","0"),F.n("people","عدد المسافرين","","1")],
- run:function(v){var tr=num(v.transport)||0,hotel=(num(v.hotel)||0)*(num(v.nights)||1),daily=(num(v.daily)||0)*(num(v.nights)||1),
-  act=num(v.activities)||0,people=Math.max(1,num(v.people)||1);
-  var per=tr+daily+act,total=per*people+hotel;
-  return big("إجمالي الرحلة: "+fmt(total)+" جنيه")+rows([["الإقامة كلها",fmt(hotel)+" جنيه"],["تكلفة الفرد بدون إقامة",fmt(per)+" جنيه"],["متوسط الفرد شامل الإقامة",fmt(total/people)+" جنيه"]]);}},
+
 {id:"productcost",cat:"money",fresh:1,title:"حاسبة تكلفة المنتج",desc:"اجمع خامات وتغليف وشحن وعمولات، واعرف تكلفة الوحدة وسعر بيع بهامشك.",kw:"تكلفة منتج خامات تغليف عمولة سعر بيع مشروع",
  fields:[F.n("materials","خامات الوحدة (جنيه)"),Object.assign(F.n("pack","تغليف الوحدة (جنيه)","","0"),{adv:1}),Object.assign(F.n("ship","شحن وتوصيل للوحدة (جنيه)","","0"),{adv:1}),
   Object.assign(F.n("fees","عمولات ورسوم للوحدة (جنيه)","","0"),{adv:1}),F.n("margin","هامش ربح مستهدف % من سعر البيع","","30")],
@@ -843,26 +811,9 @@ registerTools(
   if(m<0||m>=100)throw "الهامش لازم يكون بين 0 وأقل من 100%.";
   var price=m===0?cost:cost/(1-m/100);
   return big("تكلفة الوحدة: "+fmt(cost)+" جنيه")+rows([["سعر بيع بهامش "+fmt(m)+"%",fmt(price)+" جنيه"],["ربح الوحدة",fmt(price-cost)+" جنيه"]]);}},
-{id:"unitprice",cat:"money",fresh:1,title:"مقارنة سعر الوحدة",desc:"قارن منتجين بأحجام مختلفة واعرف الأوفر في سعر الجرام أو اللتر أو القطعة.",kw:"مقارنة سعر وحدة اوفر حجم عبوة سوبر ماركت",
- fields:[F.n("p1","سعر المنتج الأول"),F.n("q1","كمية الأول (جرام/مل/قطعة)"),F.n("p2","سعر المنتج الثاني"),F.n("q2","كمية الثاني")],
- run:function(v){var p1=pos(num(v.p1),"سعر الأول"),q1=need(num(v.q1),"كمية الأول"),p2=pos(num(v.p2),"سعر الثاني"),q2=need(num(v.q2),"كمية الثاني");
-  if(q1<=0||q2<=0)throw "الكمية لازم تكون أكبر من صفر.";
-  var u1=p1/q1,u2=p2/q2,better=u1<u2?"الأول":u2<u1?"الثاني":"الاتنين زي بعض";
-  return big("الأوفر: المنتج "+better)+rows([["سعر وحدة الأول",fmt(u1,3)+" جنيه"],["سعر وحدة الثاني",fmt(u2,3)+" جنيه"],["نسبة الفرق",fmt(Math.abs(u1-u2)/Math.max(u1,u2)*100,1)+"%"]]);}},
+
 /* --- text --- */
-{id:"summarize",cat:"text",fresh:1,hot:1,title:"تلخيص النصوص الاستخراجي",desc:"لخّص أي مقال طويل باختيار أهم جمله تلقائياً على جهازك، من غير ما النص يطلع برّه.",kw:"تلخيص نص مقال ملخص دراسة",
- fields:[F.ta("text","النص الطويل","الصق النص هنا…"),F.n("count","عدد جمل الملخص","","5")],
- run:function(v){var t=(v.text||"").trim();if(t.length<200)throw "النص قصير، التلخيص بيشتغل أحسن على نصوص أطول من 200 حرف.";
-  var sentences=t.replace(/\s+/g," ").split(/(?<=[.!؟?。])\s+/).filter(function(s){return s.trim().length>15;});
-  if(sentences.length<3)throw "مش قادرين نقسّم النص لجمل كفاية، جرّب نص فيه علامات ترقيم.";
-  var freq={};t.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").split(/\s+/).forEach(function(w){if(w.length>3)freq[w]=(freq[w]||0)+1;});
-  var scored=sentences.map(function(s,i){var words=s.toLowerCase().split(/\s+/);
-    var score=words.reduce(function(sum,w){return sum+(freq[w.replace(/[^\p{L}\p{N}]/gu,"")]||0);},0)/Math.max(1,words.length);
-    return{s:s,i:i,score:score*(i<3?1.3:1)};});
-  var n=Math.min(sentences.length,Math.max(1,Math.round(num(v.count)||5)));
-  var picked=scored.slice().sort(function(a,b){return b.score-a.score;}).slice(0,n).sort(function(a,b){return a.i-b.i;});
-  return big("الملخص في "+fmt(n)+" جمل")+'<div class="out-text">'+esc(picked.map(function(p){return p.s.trim();}).join(" "))+"</div>"
-   +note("تلخيص استخراجي بيختار أهم جمل النص الأصلية زي ما هي، فهو أمين للمصدر لكنه مش إعادة صياغة.");}},
+
 {id:"comparetext",cat:"text",fresh:1,title:"مقارنة نصين وإظهار الفروق",desc:"قارن نسختين من أي نص أو عقد أو كود، وشوف السطور المضافة والمحذوفة.",kw:"مقارنة نصوص فروق نسختين عقد diff",
  fields:[F.ta("a","النص الأول",""),F.ta("b","النص الثاني","")],
  run:function(v){var a=(v.a||"").split("\n"),b=(v.b||"").split("\n");
@@ -886,20 +837,8 @@ registerTools(
   var count=(t.match(pattern)||[]).length;
   var out=t.replace(pattern,v.replace||"");
   return big("اتعمل "+fmt(count)+" استبدال")+'<div class="out-text">'+esc(out)+"</div>";}},
-{id:"arabicfix",cat:"text",fresh:1,title:"توحيد وتنظيف الكتابة العربية",desc:"وحّد الهمزات والتاء المربوطة والألف المقصورة، وشيل التشكيل والتطويل من أي نص أو قائمة أسماء.",kw:"توحيد عربي همزة تاء مربوطة تشكيل اسماء تنظيف",
- fields:[F.ta("text","النص أو قائمة الأسماء",""),F.s("level","درجة التوحيد",[["light","خفيف: تشكيل وتطويل ومسافات"],["full","كامل: همزات وتاء مربوطة وألف مقصورة كمان"]])],
- run:function(v){var t=v.text||"";if(!t.trim())throw "دخّل النص الأول.";
-  var out=t.replace(/[\u064B-\u0652\u0640]/g,"").replace(/[ \t]+/g," ");
-  if(v.level==="full")out=out.replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي");
-  return big("النص بعد التوحيد")+'<div class="out-text">'+esc(out.trim())+"</div>"
-   +note("التوحيد الكامل مفيد لمطابقة الأسماء والبحث، لكنه بيغيّر الإملاء الرسمي، فما تستخدموش في مستندات رسمية.");}},
-{id:"namesplit",cat:"text",fresh:1,title:"تقسيم الاسم الكامل",desc:"قسّم أي اسم كامل لاسم أول وأب وجد ولقب، أو قائمة أسماء كاملة مرة واحدة.",kw:"تقسيم اسم كامل اول لقب عائلة بيانات",
- fields:[F.ta("names","الأسماء (كل اسم في سطر)","محمد أحمد علي حسن\nسارة محمود إبراهيم")],
- run:function(v){var lines=(v.names||"").split("\n").map(function(s){return s.trim();}).filter(Boolean);
-  if(!lines.length)throw "دخّل اسم واحد على الأقل.";
-  var out=lines.map(function(name){var p=name.split(/\s+/);
-    return [esc(name),"الأول: "+esc(p[0]||"—")+" | الأب: "+esc(p[1]||"—")+" | الجد: "+esc(p[2]||"—")+" | اللقب: "+esc(p.slice(3).join(" ")||p[p.length-1]||"—")];});
-  return big(fmt(lines.length)+" اسم اتقسّم")+rows(out);}},
+
+
 {id:"numerals",cat:"text",fresh:1,title:"تحويل الأرقام العربية والإنجليزية",desc:"حوّل ٠١٢٣ إلى 0123 والعكس داخل أي نص، من غير ما باقي النص يتأثر.",kw:"ارقام عربية انجليزية تحويل ٠١٢٣",
  fields:[F.ta("text","النص",""),F.s("dir","الاتجاه",[["toEn","عربي ٠١٢٣ ← إنجليزي 0123"],["toAr","إنجليزي 0123 ← عربي ٠١٢٣"]])],
  run:function(v){var t=v.text||"";if(!t)throw "دخّل النص الأول.";
@@ -907,21 +846,7 @@ registerTools(
   if(v.dir==="toEn")out=t.replace(/[٠-٩]/g,function(d){return ar.indexOf(d);});
   else out=t.replace(/[0-9]/g,function(d){return ar[parseInt(d,10)];});
   return big("النص بعد التحويل")+'<div class="out-text">'+esc(out)+"</div>";}},
-{id:"passcheck",cat:"text",fresh:1,title:"فحص قوة كلمة السر",desc:"قيّم قوة كلمة سرك على جهازك من غير ما تتبعت لأي مكان، مع نصايح تقوية.",kw:"قوة كلمة سر باسورد امان فحص",
- fields:[{k:"pass",label:"كلمة السر (مش هتطلع من جهازك)",type:"password",ph:"اكتبها هنا والقوة هتظهر وانت بتكتب"}],
- run:function(v){var p=v.pass||"";if(!p)throw "دخّل كلمة السر الأول.";
-  var pool=0,tips=[];
-  if(/[a-z]/.test(p))pool+=26;else tips.push("ضيف حروف صغيرة");
-  if(/[A-Z]/.test(p))pool+=26;else tips.push("ضيف حروف كبيرة");
-  if(/\d/.test(p))pool+=10;else tips.push("ضيف أرقام");
-  if(/[^A-Za-z0-9]/.test(p))pool+=32;else tips.push("ضيف رموز زي !@#");
-  if(p.length<12)tips.push("طوّلها لـ12 حرف على الأقل");
-  if(/(.)\1\1/.test(p))tips.push("تجنب تكرار نفس الحرف 3 مرات");
-  if(/123|abc|password|qwerty/i.test(p))tips.push("تجنب التسلسلات والكلمات المشهورة");
-  var bits=Math.round(p.length*Math.log2(Math.max(pool,2)));
-  var level=bits<40?"ضعيفة":bits<60?"متوسطة":bits<80?"قوية":"قوية جداً";
-  return big("قوتها: "+level+" ("+fmt(bits)+" بت)")+rows([["الطول",fmt(p.length)+" حرف"],["أنواع الحروف المستخدمة",fmt(pool)+" رمز ممكن"]])
-   +(tips.length?note("عشان تقوّيها: "+tips.join("، ")+"."):note("ممتازة، حافظ عليها وما تكررهاش في حسابات تانية."));}},
+
 
 );
 
@@ -1278,17 +1203,7 @@ registerTools(
    ["إحماء 50-60%",zone(.5,.6)],["حرق دهون 60-70%",zone(.6,.7)],
    ["لياقة قلبية 70-80%",zone(.7,.8)],["أداء عالٍ 80-90%",zone(.8,.9)]])
    +note("تقدير عام بمعادلة كارفونن، ولو عندك حالة قلبية استشر طبيبك قبل التمرين الشديد.");}},
-{id:"workdays",cat:"time",fresh:1,title:"حاسبة أيام العمل بين تاريخين",desc:"احسب أيام العمل الفعلية بين تاريخين بعد استبعاد الإجازات الأسبوعية.",kw:"ايام عمل دوام بين تاريخين اجازة اسبوعية",
- fields:[F.d("from","من تاريخ"),F.d("to","إلى تاريخ"),F.s("weekend","الإجازة الأسبوعية",[["fri-sat","الجمعة والسبت"],["sat-sun","السبت والأحد"],["fri","الجمعة فقط"]])],
- run:function(v){if(!v.from||!v.to)throw "اختار التاريخين.";
-  var a=new Date(v.from+"T00:00:00"),b=new Date(v.to+"T00:00:00");
-  if(b<a){var t=a;a=b;b=t;}
-  var total=Math.round((b-a)/864e5)+1,work=0;
-  var off=v.weekend==="fri-sat"?[5,6]:v.weekend==="sat-sun"?[6,0]:[5];
-  for(var i=0;i<total;i++){var d=new Date(a.getTime()+i*864e5);
-   if(off.indexOf(d.getDay())===-1)work++;}
-  return big(fmt(work)+" يوم عمل")+rows([["إجمالي الأيام شاملة الطرفين",fmt(total)+" يوم"],["أيام الإجازة الأسبوعية",fmt(total-work)+" يوم"]])
-   +note("مش شامل الإجازات الرسمية والأعياد.");}},
+
 {id:"timezone",cat:"time",fresh:1,title:"محول فروق التوقيت بين المدن",desc:"اعرف الساعة دلوقتي في أهم المدن العربية والعالمية مقارنة بتوقيتك.",kw:"توقيت مدن فرق ساعة عالم القاهرة دبي",
  fields:[F.s("city","المدينة",[["Africa/Cairo","القاهرة"],["Asia/Riyadh","الرياض"],["Asia/Dubai","دبي"],["Asia/Kuwait","الكويت"],["Europe/London","لندن"],["Europe/Paris","باريس"],["America/New_York","نيويورك"],["Asia/Tokyo","طوكيو"]])],
  run:function(v){var now=new Date();
@@ -1296,16 +1211,7 @@ registerTools(
   return big("الساعة في المدينة المختارة: "+timeIn(v.city))
    +rows([["توقيت جهازك الحالي",timeIn(Intl.DateTimeFormat().resolvedOptions().timeZone)]])
    +note("بيتحدث تلقائياً وانت فاتح الأداة، وبياخد التوقيت الصيفي في الاعتبار.");}},
-{id:"cooking",cat:"units",fresh:1,title:"محول مقادير المطبخ",desc:"حوّل بين الأكواب والجرامات والملاعق لأشهر المكونات في الوصفات.",kw:"مقادير مطبخ اكواب جرام ملعقة وصفة دقيق سكر",
- fields:[F.s("item","المكون",[["flour","دقيق"],["sugar","سكر"],["rice","أرز"],["butter","زبدة"],["milk","لبن / ماء"],["cocoa","كاكاو"]]),
-  F.n("cups","عدد الأكواب")],
- run:function(v){var perCup={flour:125,sugar:200,rice:185,butter:227,milk:240,cocoa:100};
-  var cups=pos(num(v.cups),"الأكواب");
-   if(cups<=0)throw "عدد الأكواب لازم يكون أكبر من صفر.";
-   var grams=perCup[v.item]*cups;
-  return big(fmt(cups)+" كوب = "+fmt(grams)+" جرام تقريباً")+rows([
-   ["ملاعق كبيرة",fmt(cups*16)],["ملليلتر",fmt(cups*240)+" مل"]])
-   +note("أوزان تقريبية لكوب معياري 240 مل، وبتختلف حسب طريقة الملء.");}},
+
 {id:"fractions",cat:"advanced",fresh:1,title:"حاسبة الكسور",desc:"اجمع واطرح واضرب واقسم كسرين، مع التبسيط والصورة العشرية.",kw:"كسور جمع طرح ضرب قسمة تبسيط رياضيات",
  fields:[F.n("a","بسط الأول"),F.n("b","مقام الأول"),F.s("op","العملية",[["+","جمع +"],["-","طرح −"],["*","ضرب ×"],["/","قسمة ÷"]]),
   F.n("c","بسط الثاني"),F.n("d","مقام الثاني")],
@@ -1383,10 +1289,7 @@ registerTools(
 {id:"filehash",cat:"pdf",fresh:1,title:"بصمة ومعلومات أي ملف",desc:"احسب بصمة SHA-256 لأي ملف للتأكد إنه ما اتعدّلش، مع حجمه ونوعه.",kw:"بصمة ملف hash sha256 فحص سلامة",
  fields:[{k:"file",label:"اختار أي ملف",type:"file",accept:""}],
  custom:"filehash",runLabel:"افحص الملف"},
-{id:"signpad",cat:"business",fresh:1,title:"رسم توقيعك وتنزيله صورة",desc:"ارسم توقيعك بإصبعك أو الماوس ونزّله صورة شفافة تحطها على مستنداتك.",kw:"توقيع رسم امضاء صورة مستند",
- fields:[F.s("color","لون القلم",[["#12211d","أسود"],["#1d4ed8","أزرق"]]),
-  F.s("width","سمك القلم",[["3","رفيع"],["5","متوسط"],["8","سميك"]])],
- custom:"signpad",runLabel:"ابدأ توقيع جديد"},
+
 /* images */
 {id:"imgcrop",cat:"media",fresh:1,hot:1,title:"قص الصور بمقاسات جاهزة",desc:"قص أي صورة لمقاسات السوشيال ميديا والبروفايل والصورة الشخصية الرسمية.",kw:"قص صورة مقاس انستجرام تيك توك صورة شخصية باسبور",
  fields:[{k:"file",label:"اختار الصورة",type:"file",accept:"image/*"},
@@ -1394,25 +1297,15 @@ registerTools(
    ["story","ستوري/ريلز 9:16 (1080×1920)"],["wide","أفقي 16:9 (1920×1080)"],
    ["passport","صورة شخصية 35×45 مم"],["cover","غلاف فيسبوك 1640×924"]])],
  custom:"imgcrop",runLabel:"قص الصورة"},
-{id:"imgcolors",cat:"media",fresh:1,title:"استخراج ألوان الصورة",desc:"طلّع لوحة الألوان الأساسية من أي صورة بأكواد HEX جاهزة للتصميم.",kw:"الوان صورة palette hex استخراج تصميم",
- fields:[{k:"file",label:"اختار الصورة",type:"file",accept:"image/*"}],
- custom:"imgcolors",runLabel:"استخرج الألوان"},
-{id:"imgcollage",cat:"media",fresh:1,title:"منشئ كولاج صور",desc:"اجمع صورك في شبكة كولاج واحدة مرتبة بخلفية وفواصل تختارها.",kw:"كولاج صور تجميع شبكة collage",
- fields:[{k:"files",label:"اختار الصور",type:"file",accept:"image/*",multiple:true},
-  F.n("cols","عدد الأعمدة","","3"),F.s("bg","لون الخلفية",[["#ffffff","أبيض"],["#12211d","غامق"],["#0b6e5d","أخضر القيصر"]])],
- custom:"imgcollage",runLabel:"اعمل الكولاج ونزّله"},
+
+
 {id:"imgwm",cat:"media",fresh:1,title:"علامة مائية على الصور",desc:"حط اسمك أو اسم صفحتك على صورك قبل النشر عشان تحميها من السرقة.",kw:"علامة مائية صورة watermark حماية اسم",
  fields:[{k:"file",label:"اختار الصورة",type:"file",accept:"image/*"},
   Object.assign(F.t("text","نص العلامة","اكتب اسمك أو اسم صفحتك"),{def:"أدوات القيصر"}),
   F.s("pos","المكان",[["br","أسفل يمين"],["bl","أسفل شمال"],["center","في النص"],["tr","أعلى يمين"]]),
   Object.assign(F.n("opacity","الشفافية %","","70"),{adv:1})],
  custom:"imgwm",runLabel:"حط العلامة ونزّل"},
-{id:"imgbg",cat:"media",fresh:1,title:"تغيير وإزالة خلفية الصورة",desc:"شيل خلفية موحدة اللون وخلّيها شفافة، أو بدّل خلفية صورة شفافة بلون جديد.",kw:"ازالة خلفية صورة شفافة تغيير خلفية بيضاء",
- fields:[{k:"file",label:"اختار الصورة",type:"file",accept:"image/*"},
-  F.s("mode","العملية",[["remove","إزالة خلفية موحدة اللون (شفافة)"],["color","وضع خلفية بلون على صورة شفافة"]]),
-  F.s("bg","لون الخلفية الجديدة",[["#ffffff","أبيض"],["#dbeafe","أزرق فاتح"],["#12211d","غامق"],["#0b6e5d","أخضر"]]),
-  Object.assign(F.n("tolerance","حساسية الإزالة (أعلى = يشيل أكتر)","","40"),{adv:1})],
- custom:"imgbg",runLabel:"نفّذ ونزّل"},
+
 {id:"imgbgai",cat:"media",fresh:1,hot:1,title:"إزالة خلفية AI",desc:"شيل خلفية أي صورة بالذكاء الاصطناعي وخلّيها شفافة PNG — عادةً إزالة فورية على الخادم، ولو خلصت حصتها الشهرية بيتحول لنموذج محلي على جهازك بتنزيل حوالي 56 ميجا أول مرة بس.",kw:"ازالة خلفية ذكاء اصطناعي ai شيل خلفية صورة شفافة background remove منتج شخص",
  fields:[{k:"file",label:"اختار الصورة (حتى 15 ميجا)",type:"file",accept:"image/*"}],
  custom:"imgbgai",runLabel:"ابدأ"},
@@ -1446,11 +1339,7 @@ registerTools(
  fields:[{k:"file",label:"اختار الفيديو — التحويل بيبدأ على طول",type:"file",accept:"video/*,audio/*,.mkv,.avi,.mov,.webm,.mp4,.m4v,.wmv,.flv,.3gp,.3gpp,.mpg,.mpeg,.ts,.m2ts,.mts,.ogv,.vob,.asf,.rm,.rmvb,.m4a,.aac,.flac,.opus,.ogg,.wav,.mp3,.wma,.amr"},
   F.s("bitrate","جودة الصوت",[["128","128k — متوازنة"],["192","192k — جودة أعلى"],["64","64k — حجم أصغر"]])],
  custom:"videomp3",runLabel:"ابدأ"},
-{id:"videogif",cat:"video",fresh:1,title:"إنشاء GIF من فيديو",desc:"حوّل لقطة قصيرة من فيديو لصورة متحركة GIF حتى 10 ثواني — كل الصيغ مدعومة، على جهازك ومن غير رفع لأي خادم.",kw:"gif صورة متحركة من فيديو انشاء gif متحرك",
- fields:[{k:"file",label:"اختار الفيديو — التحويل بيبدأ على طول",type:"file",accept:"video/*,audio/*,.mkv,.avi,.mov,.webm,.mp4,.m4v,.wmv,.flv,.3gp,.3gpp,.mpg,.mpeg,.ts,.m2ts,.mts,.ogv,.vob,.asf,.rm,.rmvb,.m4a,.aac,.flac,.opus,.ogg,.wav,.mp3,.wma,.amr"},
-  F.n("start","يبدأ من الثانية رقم","","0"),F.n("dur","مدة الـGIF بالثواني (حتى 10)","","3"),
-  F.s("width","العرض",[["320","320 بكسل — خفيف"],["480","480 بكسل — أوضح"],["240","240 بكسل — أخف حاجة"]])],
- custom:"videogif",runLabel:"ابدأ"},
+
 {id:"audiotool",cat:"video",fresh:1,title:"قص وتعديل الصوت",desc:"قص أي تسجيل، علّي أو وطّي صوته، وشيل الصمت من أوله وآخره، ونزّله WAV.",kw:"قص صوت تعديل مستوى صوت تسجيل wav",
  fields:[{k:"file",label:"اختار الملف الصوتي",type:"file",accept:"video/*,audio/*,.mkv,.avi,.mov,.webm,.mp4,.m4v,.wmv,.flv,.3gp,.3gpp,.mpg,.mpeg,.ts,.m2ts,.mts,.ogv,.vob,.asf,.rm,.rmvb,.m4a,.aac,.flac,.opus,.ogg,.wav,.mp3,.wma,.amr"},
   F.n("start","من الثانية","","0"),F.n("end","إلى الثانية (فاضي = للنهاية)"),
@@ -1478,9 +1367,7 @@ registerTools(
 {id:"exceldash",cat:"data",fresh:1,hot:1,title:"تحليل بيانات Excel ولوحة ملخص",desc:"ارفع ملف بيانات واعرف النواقص وإحصاءات الأعمدة الرقمية وأكتر القيم تكراراً.",kw:"تحليل بيانات excel احصاء dashboard ملخص تقرير",
  fields:[{k:"file",label:"اختار ملف Excel أو CSV",type:"file",accept:".xlsx,.xls,.csv"}],
  custom:"exceldash",runLabel:"حلّل البيانات"},
-{id:"hashtext",cat:"web",fresh:1,title:"بصمة نص SHA-256",desc:"احسب بصمة أي نص للتحقق من سلامته أو مطابقة نسختين.",kw:"hash sha256 بصمة نص تشفير",
- fields:[F.ta("text","النص",""),F.s("algo","الخوارزمية",[["SHA-256","SHA-256"],["SHA-384","SHA-384"],["SHA-512","SHA-512"]])],
- custom:"hashtext",runLabel:"احسب البصمة"}
+
 );
 
 
@@ -1613,13 +1500,7 @@ registerTools(
   F.s("pos","المكان",[["br","أسفل يمين"],["bl","أسفل شمال"],["tr","أعلى يمين"],["tl","أعلى شمال"],["center","المنتصف"]]),
   Object.assign(F.n("width","عرض التوقيع بالسنتيمتر","","5"),{adv:1})],
  custom:"pdfsign",runLabel:"وقّع ونزّل"},
-{id:"imglogo",cat:"media",fresh:1,title:"إضافة شعار أو صورة فوق صورة",desc:"حط لوجو شركتك أو أي صورة فوق صورة تانية بالمكان والحجم والشفافية اللي تختارها.",kw:"شعار لوجو صورة فوق صورة logo overlay علامة",
- fields:[{k:"file",label:"الصورة الأساسية",type:"file",accept:"image/*"},
-  {k:"logo",label:"صورة الشعار (PNG شفاف أفضل)",type:"file",accept:"image/*"},
-  F.s("pos","مكان الشعار",[["br","أسفل يمين"],["bl","أسفل شمال"],["tr","أعلى يمين"],["tl","أعلى شمال"],["center","المنتصف"]]),
-  F.n("size","حجم الشعار % من عرض الصورة","","20"),
-  Object.assign(F.n("opacity","شفافية الشعار % (100 = واضح تماماً)","","100"),{adv:1})],
- custom:"imglogo",runLabel:"ركّب ونزّل"},
+
 {id:"excelcompare",cat:"data",fresh:1,title:"مقارنة ملفي Excel أو CSV",desc:"قارن ملفين واعرف الصفوف المضافة والمحذوفة والمشتركة، ونزّل تقرير الفروق CSV.",kw:"مقارنة excel csv فروق ملفين بيانات compare",
  fields:[{k:"file1",label:"الملف الأول (القديم)",type:"file",accept:".xlsx,.xls,.csv"},
   {k:"file2",label:"الملف الثاني (الجديد)",type:"file",accept:".xlsx,.xls,.csv"}],
