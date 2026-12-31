@@ -1,0 +1,22 @@
+name: unzip
+on:
+  push:
+    paths:
+      - "publish-adsensefix29-2026-12-31.zip"
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and commit
+        run: |
+          unzip -o publish-adsensefix29-2026-12-31.zip -d .
+          rm publish-adsensefix29-2026-12-31.zip
+          rm .github/workflows/unzip.yml
+          git config user.name "actions-user"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "adsensefix29: hijri calendar grid and arab gold prices"
+          git push
