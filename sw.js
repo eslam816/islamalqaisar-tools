@@ -11,7 +11,7 @@
    fix21: precache يشمل CSS/JS الأساسي (كان الأوفلاين بعد التثبيت فقط
    يفتح صفحة بلا تنسيق ولا وظائف)، حماية cache.put من ردود 206/الحصة،
    واستخدام navigation preload فعلياً بدل تفعيله بلا استعمال. */
-const VERSION = "v61-2026-12-31"; /* fix35: redesign mockup language, counters 8/21 */
+const VERSION = "v62-2026-12-31"; /* fix36: homepage exactly as approved mockup, counters 8/21 */
 const STATIC_CACHE = "alqaisar-static-" + VERSION;
 const PAGES_CACHE = "alqaisar-pages-" + VERSION;
 const PRECACHE = [
@@ -24,8 +24,8 @@ const PRECACHE = [
   "/icons/icon-512.png",
   "/icons/icon-maskable-512.png",
   "/icons/apple-touch-icon.png",
-  "/assets/app-319fb6be05.css",
-  "/assets/core-994193ad8d.js",
+  "/assets/app-42ef6dae22.css",
+  "/assets/core-a7528d4c4f.js",
   "/assets/tools-defs-d22c6e4715.js",
   "/assets/beacon-e278f18f9d.js",
   "/assets/qibla-voice-male.mp3",
@@ -34,7 +34,7 @@ const PRIVATE_PATHS = [
   "/login.html", "/register.html", "/dashboard.html",
   "/setup.html", "/stats.html", "/auth.js",
 ];
-/* اسم ملف بهاش محتوى مثل core-994193ad8d.js — آمن للكاش الدائم */
+/* اسم ملف بهاش محتوى مثل core-a7528d4c4f.js — آمن للكاش الدائم */
 const HASHED_ASSET = /-[0-9a-f]{8,}\.[a-z0-9]+$/i;
 
 self.addEventListener("install", (event) => {
