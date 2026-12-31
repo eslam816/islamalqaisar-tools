@@ -7,11 +7,11 @@
    - أصول بلا هاش (leaflet/ffmpeg/الصوت): كاش مع تحديث في الخلفية،
      عشان أي إصلاح فيها يوصل من غير انتظار نسخة SW جديدة.
    - تحديث نظيف: نسخة جديدة تحذف كاشات النسخ القديمة وتتولى فورًا.
-   fix23 merge v48: core/catalog/pages changed (8 tools), cache must roll.
+   fix24 v49: tab-click guard fix, core renamed, cache must roll.
    fix21: precache يشمل CSS/JS الأساسي (كان الأوفلاين بعد التثبيت فقط
    يفتح صفحة بلا تنسيق ولا وظائف)، حماية cache.put من ردود 206/الحصة،
    واستخدام navigation preload فعلياً بدل تفعيله بلا استعمال. */
-const VERSION = "v48-2026-12-31";
+const VERSION = "v49-2026-12-31";
 const STATIC_CACHE = "alqaisar-static-" + VERSION;
 const PAGES_CACHE = "alqaisar-pages-" + VERSION;
 const PRECACHE = [
@@ -25,7 +25,7 @@ const PRECACHE = [
   "/icons/icon-maskable-512.png",
   "/icons/apple-touch-icon.png",
   "/assets/app-e80722b839.css",
-  "/assets/core-eaf0aba481.js",
+  "/assets/core-ff6a58c76d.js",
   "/assets/tools-defs-7959c10358.js",
   "/assets/beacon-e278f18f9d.js",
   "/assets/qibla-voice-male.mp3",
@@ -34,7 +34,7 @@ const PRIVATE_PATHS = [
   "/login.html", "/register.html", "/dashboard.html",
   "/setup.html", "/stats.html", "/auth.js",
 ];
-/* اسم ملف بهاش محتوى مثل core-eaf0aba481.js — آمن للكاش الدائم */
+/* اسم ملف بهاش محتوى مثل core-ff6a58c76d.js — آمن للكاش الدائم */
 const HASHED_ASSET = /-[0-9a-f]{8,}\.[a-z0-9]+$/i;
 
 self.addEventListener("install", (event) => {
