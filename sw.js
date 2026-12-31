@@ -11,7 +11,7 @@
    fix21: precache يشمل CSS/JS الأساسي (كان الأوفلاين بعد التثبيت فقط
    يفتح صفحة بلا تنسيق ولا وظائف)، حماية cache.put من ردود 206/الحصة،
    واستخدام navigation preload فعلياً بدل تفعيله بلا استعمال. */
-const VERSION = "v58-2026-12-31"; /* fix33: sidebar/category counters 8/21 */
+const VERSION = "v60-2026-12-31"; /* fix34: modern SaaS UI polish (from fix33-ui), counters 8/21 */
 const STATIC_CACHE = "alqaisar-static-" + VERSION;
 const PAGES_CACHE = "alqaisar-pages-" + VERSION;
 const PRECACHE = [
@@ -24,7 +24,7 @@ const PRECACHE = [
   "/icons/icon-512.png",
   "/icons/icon-maskable-512.png",
   "/icons/apple-touch-icon.png",
-  "/assets/app-e80722b839.css",
+  "/assets/app-90a523b509.css",
   "/assets/core-994193ad8d.js",
   "/assets/tools-defs-d22c6e4715.js",
   "/assets/beacon-e278f18f9d.js",
