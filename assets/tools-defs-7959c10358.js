@@ -42,12 +42,7 @@ registerTools([
   return big("الفرق: "+fmt(days)+" يوم")+rows([
    ["بالأسابيع",fmt(days/7)+" أسبوع"],["بالشهور تقريباً",fmt(days/30.44)+" شهر"],
    ["بالسنين تقريباً",fmt(days/365.25)+" سنة"],["ساعات",fmt(days*24)+" ساعة"]]);}},
-{id:"dateadd",cat:"time",title:"إضافة أيام لتاريخ",desc:"اعرف تاريخ بعد أو قبل عدد معين من الأيام — مفيد للمواعيد والمهل.",kw:"اضافة ايام تاريخ بعد كام يوم مهلة",
- fields:[F.d("base","التاريخ الأساسي"),F.n("days","عدد الأيام (سالب للرجوع لورا)")],
- run:function(v){if(!v.base)throw "من فضلك اختار التاريخ الأساسي.";
-  var n=need(num(v.days),"عدد الأيام");var d=new Date(v.base+"T00:00:00");d.setDate(d.getDate()+Math.round(n));
-  var s=d.toLocaleDateString("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-  return big(s)+rows([["التاريخ بصيغة رقمية",d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")]]);}},
+
 {id:"hijri",cat:"time",hot:1,title:"تحويل ميلادي إلى هجري",desc:"حوّل أي تاريخ ميلادي لما يقابله في التقويم الهجري (أم القرى).",kw:"هجري ميلادي تحويل تاريخ اسلامي رمضان",
  fields:[F.d("date","التاريخ الميلادي")],
  run:function(v){if(!v.date)throw "من فضلك اختار التاريخ.";
@@ -532,18 +527,7 @@ registerTools(
 
 /* --- text --- */
 
-{id:"comparetext",cat:"text",fresh:1,title:"مقارنة نصين وإظهار الفروق",desc:"قارن نسختين من أي نص أو عقد أو كود، وشوف السطور المضافة والمحذوفة.",kw:"مقارنة نصوص فروق نسختين عقد diff",
- fields:[F.ta("a","النص الأول",""),F.ta("b","النص الثاني","")],
- run:function(v){var a=(v.a||"").split("\n"),b=(v.b||"").split("\n");
-  if(!v.a&&!v.b)throw "دخّل النصين الأول.";
-  var setA={},setB={};a.forEach(function(l){setA[l.trim()]=1;});b.forEach(function(l){setB[l.trim()]=1;});
-  var added=b.filter(function(l){return l.trim()&&!setA[l.trim()];});
-  var removed=a.filter(function(l){return l.trim()&&!setB[l.trim()];});
-  var same=a.filter(function(l){return l.trim()&&setB[l.trim()];}).length;
-  function block(title,arr,color){return "<h3 style='margin:14px 0 6px;color:"+color+"'>"+title+" ("+fmt(arr.length)+")</h3>"
-    +(arr.length?'<div class="out-text">'+esc(arr.slice(0,100).join("\n"))+"</div>":note("لا يوجد"));}
-  return big(fmt(same)+" سطر مشترك، "+fmt(added.length)+" مضاف، "+fmt(removed.length)+" محذوف")
-   +block("سطور جديدة في النص الثاني",added,"var(--ok)")+block("سطور اتشالت من النص الأول",removed,"var(--danger)");}},
+
 {id:"findreplace",cat:"text",fresh:1,title:"بحث واستبدال متقدم",desc:"استبدل أي كلمة أو نمط Regex في نص طويل، مع عدّ مرات الاستبدال.",kw:"بحث استبدال regex نص تعديل",
  fields:[F.ta("text","النص",""),F.t("find","ابحث عن",""),F.t("replace","استبدل بـ",""),
   F.s("mode","نوع البحث",[["plain","نص عادي"],["regex","نمط Regex"]])],
@@ -557,13 +541,7 @@ registerTools(
   return big("اتعمل "+fmt(count)+" استبدال")+'<div class="out-text">'+esc(out)+"</div>";}},
 
 
-{id:"numerals",cat:"text",fresh:1,title:"تحويل الأرقام العربية والإنجليزية",desc:"حوّل ٠١٢٣ إلى 0123 والعكس داخل أي نص، من غير ما باقي النص يتأثر.",kw:"ارقام عربية انجليزية تحويل ٠١٢٣",
- fields:[F.ta("text","النص",""),F.s("dir","الاتجاه",[["toEn","عربي ٠١٢٣ ← إنجليزي 0123"],["toAr","إنجليزي 0123 ← عربي ٠١٢٣"]])],
- run:function(v){var t=v.text||"";if(!t)throw "دخّل النص الأول.";
-  var ar="٠١٢٣٤٥٦٧٨٩",out;
-  if(v.dir==="toEn")out=t.replace(/[٠-٩]/g,function(d){return ar.indexOf(d);});
-  else out=t.replace(/[0-9]/g,function(d){return ar[parseInt(d,10)];});
-  return big("النص بعد التحويل")+'<div class="out-text">'+esc(out)+"</div>";}},
+
 
 
 );
@@ -760,56 +738,9 @@ registerTools(
   return big("كود HTML جاهز")+'<div class="out-text" dir="ltr" style="text-align:left">'+esc(html)+"</div>"
    +"<h3 style='margin:14px 0 6px'>المعاينة</h3>"+html;}},
 /* --- study --- */
-{id:"flashcards",cat:"study",fresh:1,title:"منشئ بطاقات مراجعة Flashcards",desc:"حوّل أسئلة وإجاباتك لبطاقات مراجعة مرتبة للنسخ أو الطباعة من ملف.",kw:"فلاش كارد بطاقات مراجعة مذاكرة حفظ",
- fields:[F.ta("lines","كل بطاقة في سطر: السؤال | الإجابة","عاصمة مصر | القاهرة\nأكبر كوكب | المشتري")],
- run:function(v){var cards=(v.lines||"").split("\n").map(function(s){return s.trim();}).filter(Boolean)
-   .map(function(l){var p=l.split("|");return{q:(p[0]||"").trim(),a:(p[1]||"").trim()};})
-   .filter(function(c){return c.q&&c.a;});
-  if(!cards.length)throw "دخّل بطاقة واحدة على الأقل بصيغة: السؤال | الإجابة";
-  var html=cards.map(function(c,i){
-   return '<div style="border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;background:var(--surface)">'
-    +"<b>"+fmt(i+1)+". "+esc(c.q)+"</b><div style='color:var(--brand);font-weight:700;margin-top:6px'>"+esc(c.a)+"</div></div>";}).join("");
-  return big(fmt(cards.length)+" بطاقة مراجعة")+html
-   +note("انسخ النتيجة من زرار النسخ، أو صوّر الشاشة. راجع البطاقات على فترات متباعدة عشان تثبت.");}},
-{id:"examgen",cat:"study",fresh:1,title:"منشئ امتحان اختيار من متعدد",desc:"حوّل أسئلتك وإجاباتها لامتحان اختيارات مخلوطة مع مفتاح إجابة منفصل.",kw:"امتحان اسئلة اختيار متعدد اختبار مدرس",
- fields:[F.ta("lines","كل سؤال في سطر: السؤال | الإجابة الصحيحة","عاصمة فرنسا | باريس\n2+2 | 4\nأكبر محيط | الهادئ\nرمز الماء | H2O")],
- run:function(v){var items=(v.lines||"").split("\n").map(function(s){return s.trim();}).filter(Boolean)
-   .map(function(l){var p=l.split("|");return{q:(p[0]||"").trim(),a:(p[1]||"").trim()};})
-   .filter(function(c){return c.q&&c.a;});
-  if(items.length<4)throw "محتاج 4 أسئلة على الأقل عشان نعمل اختيارات من إجاباتهم.";
-  function shuffle(arr){arr=arr.slice();for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t;}return arr;}
-  var letters=["أ","ب","ج","د"],key=[];
-  var body=shuffle(items).map(function(item,i){
-   var wrong=shuffle(items.filter(function(x){return x.a!==item.a;})).slice(0,3).map(function(x){return x.a;});
-   var opts=shuffle(wrong.concat([item.a]));
-   key.push(fmt(i+1)+": "+letters[opts.indexOf(item.a)]);
-   return "<p><b>"+fmt(i+1)+". "+esc(item.q)+"</b><br>"
-    +opts.map(function(o,j){return letters[j]+") "+esc(o);}).join(" &nbsp;&nbsp; ")+"</p>";}).join("");
-  return big("امتحان من "+fmt(items.length)+" سؤال")+'<div class="out-text">'+body.replace(/<[^>]+>/g,function(t){return t==="<br>"?"\n":"";})+"</div>"
-   +note("مفتاح الإجابة: "+key.join("، "));}},
-{id:"studyplan",cat:"study",fresh:1,title:"منشئ جدول مذاكرة",desc:"وزّع موادك على أيامك المتاحة حسب صعوبتها، بجدول يومي واضح.",kw:"جدول مذاكرة خطة دراسة امتحانات تنظيم وقت",
- fields:[F.ta("subjects","المواد: كل سطر «المادة ثم ساعاتها الكلية»","رياضيات 20\nفيزياء 15\nإنجليزي 10"),
-  F.n("days","عدد الأيام المتاحة"),Object.assign(F.n("hoursPerDay","ساعات مذاكرة في اليوم","","4"),{adv:1})],
- run:function(v){var subs=(v.subjects||"").split("\n").map(function(s){return s.trim();}).filter(Boolean)
-   .map(function(l,i){var p=l.split(/\s+/);var h=num(p[p.length-1]);
-     if(h===null)throw "السطر رقم "+(i+1)+" لازم ينتهي بعدد ساعات المادة.";
-     return{name:p.slice(0,-1).join(" ")||("مادة "+(i+1)),hours:h,left:h};});
-  if(!subs.length)throw "دخّل مادة واحدة على الأقل.";
-  var days=Math.round(need(num(v.days),"عدد الأيام")),perDay=num(v.hoursPerDay)||4;
-  if(days<1||perDay<=0)throw "الأيام والساعات لازم يكونوا أكبر من صفر.";
-  var total=subs.reduce(function(s,x){return s+x.hours;},0),capacity=days*perDay;
-  var plan=[],idx=0;
-  for(var d=1;d<=days;d++){var today=[],budget=perDay,guard=0;
-   while(budget>0.01&&guard<20){guard++;
-    var cur=subs[idx%subs.length];
-    if(cur.left<=0.01){idx++;if(subs.every(function(s){return s.left<=0.01;}))break;continue;}
-    var take=Math.min(cur.left,budget,2);
-    today.push(esc(cur.name)+" "+fmt(take,1)+"س");cur.left-=take;budget-=take;idx++;}
-   if(today.length)plan.push(["اليوم "+fmt(d),today.join(" + ")]);}
-  return big(capacity>=total?"الخطة تكفي: "+fmt(total)+" ساعة في "+fmt(days)+" يوم"
-    :"الوقت مش كافي: محتاج "+fmt(total)+" ساعة ومتاح "+fmt(capacity)+" بس")
-   +rows(plan.slice(0,31))
-   +note("الجلسة الواحدة ساعتين بالكتير مع بريك بينها. لو الوقت ناقص زوّد ساعات اليوم أو قلّل ساعات المواد الأقل أهمية.");}},
+
+
+
 /* --- business --- */
 {id:"cvanalyze",cat:"business",fresh:1,hot:1,title:"تحليل السيرة الذاتية وATS",desc:"الصق سيرتك ووصف الوظيفة، واعرف نسبة تطابق الكلمات المفتاحية ونواقص سيرتك.",kw:"تحليل سيرة ذاتية ats وظيفة كلمات مفتاحية cv",
  fields:[F.ta("cv","نص سيرتك الذاتية","الصق نص السيرة هنا…"),Object.assign(F.ta("job","وصف الوظيفة (اختياري)","الصق إعلان الوظيفة هنا…"),{adv:1})],

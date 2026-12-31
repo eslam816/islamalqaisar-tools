@@ -8,6 +8,8 @@
   var API_BASE = "https://islamalqaisar-auth.es349711.workers.dev";
   var TOKEN_KEY = "iq_token";
   var USER_KEY = "iq_user";
+  var EXP_KEY = "iq_token_exp";
+  var SESSION_MAX_MS = 30 * 24 * 60 * 60 * 1000; /* يطابق عمر جلسة الخادم */
 
   function storage(name) {
     try { return window[name]; } catch (e) { return null; }
@@ -26,7 +28,18 @@
     if (session) session.removeItem(key);
   }
 
-  function getToken() { return getItem(TOKEN_KEY); }
+  function getToken() {
+    var token = getItem(TOKEN_KEY);
+    if (!token) return null;
+    var exp = Number(getItem(EXP_KEY) || 0);
+    if (!exp) { /* جلسة قديمة قبل إضافة الانتهاء: مهلة واحدة أخيرة */
+      var store = storage("localStorage");
+      if (store && store.getItem(TOKEN_KEY)) store.setItem(EXP_KEY, String(Date.now() + SESSION_MAX_MS));
+      return token;
+    }
+    if (Date.now() > exp) { clearSession(); return null; }
+    return token;
+  }
 
   function getUser() {
     var raw = getItem(USER_KEY);
@@ -39,13 +52,14 @@
     clearSession();
     var store = storage(remember === false ? "sessionStorage" : "localStorage");
     if (!store) return;
-    if (token) store.setItem(TOKEN_KEY, token);
+    if (token) { store.setItem(TOKEN_KEY, token); store.setItem(EXP_KEY, String(Date.now() + SESSION_MAX_MS)); }
     if (user) store.setItem(USER_KEY, JSON.stringify(user));
   }
 
   function clearSession() {
     removeEverywhere(TOKEN_KEY);
     removeEverywhere(USER_KEY);
+    removeEverywhere(EXP_KEY);
   }
 
   function esc(value) {
