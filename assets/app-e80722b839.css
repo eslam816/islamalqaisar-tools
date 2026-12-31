@@ -529,3 +529,6 @@ bdi,.ltr{direction:ltr;unicode-bidi:isolate}
 
 .cat-card{color:var(--ink);text-decoration:none}
 @media (max-width:899.5px){.side-nav [data-side-cat="all"]{display:none}}
+
+/* fix32 visual: wider desktop container, compact hero/tool head above fold */
+@media(min-width:1024px){.wrap,.topbar-in{max-width:1100px}.hero{margin-top:18px}.hero-in{padding:28px 36px 26px}.hero p{margin-bottom:14px}#toolView{padding-top:14px}.tool-head{padding:16px 20px}.tool-head .desc{margin-bottom:4px}}

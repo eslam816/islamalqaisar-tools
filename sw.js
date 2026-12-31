@@ -11,7 +11,7 @@
    fix21: precache يشمل CSS/JS الأساسي (كان الأوفلاين بعد التثبيت فقط
    يفتح صفحة بلا تنسيق ولا وظائف)، حماية cache.put من ردود 206/الحصة،
    واستخدام navigation preload فعلياً بدل تفعيله بلا استعمال. */
-const VERSION = "v56-2026-12-31"; /* fix31: Hijri calendar modal picker */
+const VERSION = "v57-2026-12-31"; /* fix32: consolidate to 21 functions */
 const STATIC_CACHE = "alqaisar-static-" + VERSION;
 const PAGES_CACHE = "alqaisar-pages-" + VERSION;
 const PRECACHE = [
@@ -25,7 +25,7 @@ const PRECACHE = [
   "/icons/icon-maskable-512.png",
   "/icons/apple-touch-icon.png",
   "/assets/app-e80722b839.css",
-  "/assets/core-d2f44815e2.js",
+  "/assets/core-459fe79b76.js",
   "/assets/tools-defs-d22c6e4715.js",
   "/assets/beacon-e278f18f9d.js",
   "/assets/qibla-voice-male.mp3",
@@ -34,7 +34,7 @@ const PRIVATE_PATHS = [
   "/login.html", "/register.html", "/dashboard.html",
   "/setup.html", "/stats.html", "/auth.js",
 ];
-/* اسم ملف بهاش محتوى مثل core-d2f44815e2.js — آمن للكاش الدائم */
+/* اسم ملف بهاش محتوى مثل core-459fe79b76.js — آمن للكاش الدائم */
 const HASHED_ASSET = /-[0-9a-f]{8,}\.[a-z0-9]+$/i;
 
 self.addEventListener("install", (event) => {
