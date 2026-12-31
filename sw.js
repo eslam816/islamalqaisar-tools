@@ -11,7 +11,7 @@
    fix21: precache يشمل CSS/JS الأساسي (كان الأوفلاين بعد التثبيت فقط
    يفتح صفحة بلا تنسيق ولا وظائف)، حماية cache.put من ردود 206/الحصة،
    واستخدام navigation preload فعلياً بدل تفعيله بلا استعمال. */
-const VERSION = "v64-2026-12-31"; /* fix38: stale tool hash no longer reopens centre from home */
+const VERSION = "v65-2026-12-31"; /* fix39: cosmetic polish */
 const STATIC_CACHE = "alqaisar-static-" + VERSION;
 const PAGES_CACHE = "alqaisar-pages-" + VERSION;
 const PRECACHE = [
@@ -26,7 +26,7 @@ const PRECACHE = [
   "/icons/apple-touch-icon.png",
   "/assets/app-b5021556bc.css",
   "/assets/core-b778b3adec.js",
-  "/assets/consent-82843c6953.js",
+  "/assets/consent-18108b107a.js",
   "/assets/tools-defs-77104e1b9b.js",
   "/assets/beacon-e278f18f9d.js",
   "/assets/qibla-voice-male.mp3",
