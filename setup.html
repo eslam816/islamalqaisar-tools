@@ -136,7 +136,7 @@
       $("setupToken").value = "";
       var session = A.sessionFrom(data);
       if (session) {
-        A.saveSession(session.token, session.user, true);
+        A.saveSession(session.token, session.user, false); /* بلا «تذكرني»: جلسة تبويب فقط */
         window.location.href = "dashboard.html";
       } else {
         var ok = $("setupOk");

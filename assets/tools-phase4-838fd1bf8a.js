@@ -652,7 +652,7 @@ function runPrayer(v){
   L("🕌 مواقيت الصلاة — ","🕌 Prayer times — ")+placeLabel+"\n"+
   order.map(function(k){return names[k]+": "+fmtTime(times[k]);}).join("\n")+"\n"+
   L("اتجاه القبلة: ","Qibla: ")+fmt(qibla,1)+"° "+L("من الشمال","from North")+"\n"+
-  "https://islamalqaisar.live/tools/prayer.html";
+  "https://islamalqaisar.live/tools/zakathub.html#tool=prayer";
  showResult(
   '<div style="background:linear-gradient(135deg,var(--brand-deep),var(--brand));color:#fff;'+
   'border-radius:20px;padding:20px 16px;text-align:center;box-shadow:var(--shadow)">'+

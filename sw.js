@@ -4,8 +4,14 @@
      أو أي رابط فيه token.
    - HTML: الشبكة أولًا ثم الكاش ثم صفحة الأوفلاين.
    - أصول بهاش /assets/ والأيقونات: الكاش أولًا (أسماؤها تتغير مع كل تحديث).
-   - تحديث نظيف: نسخة جديدة تحذف كاشات النسخ القديمة وتتولى فورًا. */
-const VERSION = "v44-2026-12-31";
+   - أصول بلا هاش (leaflet/ffmpeg/الصوت): كاش مع تحديث في الخلفية،
+     عشان أي إصلاح فيها يوصل من غير انتظار نسخة SW جديدة.
+   - تحديث نظيف: نسخة جديدة تحذف كاشات النسخ القديمة وتتولى فورًا.
+   fix21 merge v46: core/catalog/pages changed (12 tools), cache must roll.
+   fix21: precache يشمل CSS/JS الأساسي (كان الأوفلاين بعد التثبيت فقط
+   يفتح صفحة بلا تنسيق ولا وظائف)، حماية cache.put من ردود 206/الحصة،
+   واستخدام navigation preload فعلياً بدل تفعيله بلا استعمال. */
+const VERSION = "v46-2026-12-31";
 const STATIC_CACHE = "alqaisar-static-" + VERSION;
 const PAGES_CACHE = "alqaisar-pages-" + VERSION;
 const PRECACHE = [
@@ -18,12 +24,18 @@ const PRECACHE = [
   "/icons/icon-512.png",
   "/icons/icon-maskable-512.png",
   "/icons/apple-touch-icon.png",
+  "/assets/app-e80722b839.css",
+  "/assets/core-d4eab10cd6.js",
+  "/assets/tools-defs-7959c10358.js",
+  "/assets/beacon-e278f18f9d.js",
   "/assets/qibla-voice-male.mp3",
 ];
 const PRIVATE_PATHS = [
   "/login.html", "/register.html", "/dashboard.html",
   "/setup.html", "/stats.html", "/auth.js",
 ];
+/* اسم ملف بهاش محتوى مثل core-d4eab10cd6.js — آمن للكاش الدائم */
+const HASHED_ASSET = /-[0-9a-f]{8,}\.[a-z0-9]+$/i;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -53,6 +65,17 @@ function isPrivate(url) {
   return PRIVATE_PATHS.includes(url.pathname) || /token/i.test(url.search);
 }
 
+/* خزّن فقط الردود الكاملة 200؛ رد 206 (نطاق صوت/فيديو) يرفضه Cache.put،
+   وملف ضخم (ffmpeg wasm ~12MB) قد يفشل لحصة التخزين — الفشل هنا
+   لا يجب أن يكسر الطلب نفسه أو يظهر خطأ في الكونسول. */
+function cachePut(cacheName, req, res) {
+  if (!res || res.status !== 200) return;
+  const copy = res.clone();
+  caches.open(cacheName)
+    .then((c) => c.put(req, copy))
+    .catch(() => {});
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -65,13 +88,11 @@ self.addEventListener("fetch", (event) => {
   if (isPrivate(url)) return; // حسابات/بيانات خاصة: شبكة فقط
 
   // أصول بهاش وأيقونات: الكاش أولًا
-  if (url.pathname.startsWith("/assets/") || url.pathname.startsWith("/icons/")) {
+  if ((url.pathname.startsWith("/assets/") && HASHED_ASSET.test(url.pathname)) ||
+      url.pathname.startsWith("/icons/")) {
     event.respondWith(
       caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-        if (res.ok) {
-          const copy = res.clone();
-          caches.open(STATIC_CACHE).then((c) => c.put(req, copy));
-        }
+        cachePut(STATIC_CACHE, req, res);
         return res;
       }))
     );
@@ -83,16 +104,22 @@ self.addEventListener("fetch", (event) => {
   if (req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname === "/") {
     event.respondWith((async () => {
       const cached = await caches.match(req, { ignoreSearch: true });
-      const network = fetch(req).then((res) => {
-        if (res.ok) {
-          const copy = res.clone();
-          caches.open(PAGES_CACHE).then((c) => c.put(req, copy));
-        }
+      const network = (async () => {
+        let preload = null;
+        try { preload = event.preloadResponse ? await event.preloadResponse : null; } catch (e) { preload = null; }
+        const res = preload || await fetch(req);
+        cachePut(PAGES_CACHE, req, res);
         return res;
-      });
+      })();
       if (!cached) {
         try { return await network; }
-        catch (e) { return caches.match("/offline.html"); }
+        catch (e) {
+          return (await caches.match("/offline.html")) || new Response(
+            "<!doctype html><html lang=\"ar\" dir=\"rtl\"><meta charset=\"utf-8\">" +
+            "<title>غير متصل | أدوات القيصر</title>" +
+            "<p style=\"font-family:system-ui;text-align:center;padding:40px\">مفيش اتصال بالإنترنت. تأكد من الاتصال وحاول تاني.</p>",
+            { headers: { "Content-Type": "text/html; charset=utf-8" } });
+        }
       }
       const timeout = new Promise((resolve) => setTimeout(() => resolve(cached), 3000));
       try { return await Promise.race([network, timeout]); }
@@ -101,14 +128,11 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // باقي الملفات العامة (manifest وغيره): كاش مع تحديث في الخلفية
+  // باقي الملفات العامة (أصول بلا هاش، manifest وغيره): كاش مع تحديث في الخلفية
   event.respondWith(
     caches.match(req).then((hit) => {
       const network = fetch(req).then((res) => {
-        if (res.ok) {
-          const copy = res.clone();
-          caches.open(STATIC_CACHE).then((c) => c.put(req, copy));
-        }
+        cachePut(STATIC_CACHE, req, res);
         return res;
       }).catch(() => hit);
       return hit || network;

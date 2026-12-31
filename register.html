@@ -189,7 +189,7 @@
       return;
     }
     clearState();
-    A.saveSession(session.token, session.user, true);
+    A.saveSession(session.token, session.user, false); /* بلا «تذكرني»: جلسة تبويب فقط */
     window.location.href = A.isAdminRole(session.user.role) ? "dashboard.html" : "index.html";
   }
   A.renderGoogleButton($("googleBtn"), {
@@ -271,7 +271,7 @@
                      data.otpRequired || !session;
       if (session && !needsOtp) {
         clearState();
-        A.saveSession(session.token, session.user, true);
+        A.saveSession(session.token, session.user, false); /* بلا «تذكرني»: جلسة تبويب فقط */
         window.location.href = "index.html";
         return;
       }
@@ -307,7 +307,7 @@
       clearState();
       var session = A.sessionFrom(data);
       if (session) {
-        A.saveSession(session.token, session.user, true);
+        A.saveSession(session.token, session.user, false); /* بلا «تذكرني»: جلسة تبويب فقط */
         window.location.href = "index.html";
       } else {
         /* اتحقق بس مفيش جلسة في الرد — يروح يسجل دخول */

@@ -10,20 +10,21 @@ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(argu
 gtag('js',new Date());gtag('config','G-MVYRHE22TT');
 var s=document.createElement('script');s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-MVYRHE22TT";document.head.appendChild(s);
 </script>
-<title>دليل التعامل مع ملفات Excel والبيانات: تنظيف ودمج ومقارنة وتحويل | أدوات القيصر</title>
+<title>ملفات Excel والبيانات: دمج ومقارنة وتحويل | أدوات القيصر</title>
 <meta name="description" content="شرح عملي لتنظيف جداول Excel وإزالة التكرارات وتوحيد التواريخ والأرقام، ودمج الملفات ومقارنتها، والتحويل بين CSV وJSON دون فقدان البيانات أو تشويه العربية." />
 <meta name="author" content="إسلام القيصر" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://islamalqaisar.live/guides/excel-guide.html" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="أدوات القيصر" />
-<meta property="og:title" content="دليل التعامل مع ملفات Excel والبيانات: تنظيف ودمج ومقارنة وتحويل | أدوات القيصر" />
+<meta property="og:title" content="ملفات Excel والبيانات: دمج ومقارنة وتحويل | أدوات القيصر" />
 <meta property="og:description" content="شرح عملي لتنظيف جداول Excel وإزالة التكرارات وتوحيد التواريخ والأرقام، ودمج الملفات ومقارنتها، والتحويل بين CSV وJSON دون فقدان البيانات أو تشويه العربية." />
 <meta property="og:image" content="https://islamalqaisar.live/og.png" />
+<meta property="og:image:alt" content="أدوات القيصر — ملفات Excel والبيانات: دمج ومقارنة وتحويل" />
 <meta property="og:url" content="https://islamalqaisar.live/guides/excel-guide.html" />
 <meta property="og:locale" content="ar_EG" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="دليل التعامل مع ملفات Excel والبيانات: تنظيف ودمج ومقارنة وتحويل | أدوات القيصر" />
+<meta name="twitter:title" content="ملفات Excel والبيانات: دمج ومقارنة وتحويل | أدوات القيصر" />
 <meta name="twitter:description" content="شرح عملي لتنظيف جداول Excel وإزالة التكرارات وتوحيد التواريخ والأرقام، ودمج الملفات ومقارنتها، والتحويل بين CSV وJSON دون فقدان البيانات أو تشويه العربية." />
 <meta name="twitter:image" content="https://islamalqaisar.live/og.png" />
 <meta name="theme-color" content="#07493d" />
@@ -49,11 +50,7 @@ var s=document.createElement('script');s.async=true;s.src="https://www.googletag
     "@type": "Person",
     "name": "إسلام القيصر"
    },
-   "publisher": {
-    "@type": "Organization",
-    "name": "أدوات القيصر",
-    "url": "https://islamalqaisar.live/"
-   },
+   "publisher": {"@type": "Person", "name": "إسلام القيصر", "url": "https://islamalqaisar.live/"},
    "image": "https://islamalqaisar.live/og.png"
   },
   {
@@ -69,7 +66,7 @@ var s=document.createElement('script');s.async=true;s.src="https://www.googletag
      "@type": "ListItem",
      "position": 2,
      "name": "الأدلة",
-     "item": "https://islamalqaisar.live/guides/"
+     "item": "https://islamalqaisar.live/guides/index.html"
     },
     {
      "@type": "ListItem",
@@ -84,7 +81,8 @@ var s=document.createElement('script');s.async=true;s.src="https://www.googletag
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&amp;family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--bg:#f3f7f5;--surface:#fff;--surface2:#e8f0ec;--ink:#0e201b;--muted:#4f6a62;--line:#d9e4de;--brand:#0b6e5d;--brand-dark:#07493d;--accent:#e8a13a;--radius:16px}
 @media (prefers-color-scheme:dark){:root{--bg:#0a1512;--surface:#111f1a;--surface2:#182a21;--ink:#e9f3ef;--muted:#9db8ae;--line:#234034;--brand:#14a98a;--brand-dark:#0b6e5d;--accent:#f0b254}}
@@ -124,13 +122,13 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:26px 0
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
-<a class="brand" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18h18M4 18l-1-9 5 4 4-7 4 7 5-4-1 9z"/></svg></span><span><b>أدوات القيصر</b><small>17 أداة فيها 99 وظيفة — مجانية وبدون تسجيل</small></span></a>
+<a class="brand" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18h18M4 18l-1-9 5 4 4-7 4 7 5-4-1 9z"/></svg></span><span><b>أدوات القيصر</b><small>12 أداة فيها 99 وظيفة — مجانية وبدون تسجيل</small></span></a>
 <nav class="topnav" aria-label="التنقل الرئيسي"><a href="/">الرئيسية</a><a href="/tools.html">جميع الأدوات</a><a href="/about.html">من نحن</a><a href="/contact.html">تواصل معنا</a></nav>
 </div></header>
 <main><div class="wrap"><article class="card">
 <nav class="crumbs" aria-label="مسار التنقل"><a href="/">أدوات القيصر</a> / الأدلة / دليل التعامل مع ملفات Excel والبيانات</nav>
 <h1>دليل التعامل مع ملفات Excel والبيانات</h1>
-<p class="updated">إعداد: فريق «أدوات القيصر» · مراجعة وإشراف: إسلام القيصر · آخر مراجعة: 31 ديسمبر 2026 · <a href="/about.html">عن الموقع ومنهجية المراجعة</a></p>
+<p class="updated">المسؤول عن الموقع والمحتوى: إسلام القيصر · آخر مراجعة للمحتوى: 31 ديسمبر 2026 · <a href="/about.html">عن الموقع ومنهجية المراجعة</a></p>
 <p class="scope"><strong>حدود هذا الدليل:</strong> التحويل والمقارنة والدمج بين الملفات بعد نظافة البيانات، ولا يعالج إصلاح التكرار والتواريخ والأرقام النصية؛ ذلك في دليل تنظيف البيانات.</p>
 <p>يتناول هذا الدليل عمليات التحويل والمقارنة والدمج بين ملفات Excel وCSV، وتسبقه مرحلة التنظيف في <a href="/guides/excel-data-cleaning-guide.html">دليل تنظيف بيانات Excel قبل التحليل</a>.</p>
 
@@ -149,11 +147,11 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:26px 0
 <p>عند دمج جداول شهرية أو فروع متعددة في جدول واحد، تأكد أولًا أن الأعمدة نفسها موجودة بالترتيب والمعنى نفسه في كل ملف؛ فعمود «الإجمالي» في ملف قد يشمل الضريبة وفي آخر لا يشملها. أضف عمودًا يوضح مصدر كل صف — اسم الفرع أو الشهر — قبل الدمج، لأنك بعد الدمج لن تستطيع التمييز. ثم وحّد أنواع البيانات: لا تدمج عمود أرقام مع عمود نصوص يحمل الأرقام نفسها بشكل مختلف. بعد الدمج، تحقق من عدد الصفوف: مجموع صفوف المصادر يجب أن يساوي صفوف الناتج قبل إزالة أي تكرار، وأي فرق يعني أن شيئًا سقط في الطريق.</p>
 
 <h2>مقارنة ملفين واكتشاف الفروق</h2>
-<p>المقارنة الجيدة تبدأ بمفتاح مشترك ثابت بين الملفين، ككود المنتج أو رقم العميل، لا برقم الصف الذي يتغير مع أي فرز. قارن على مستويين: صفوف موجودة في ملف وغائبة عن الآخر، وصفوف موجودة في الاثنين لكن قيمها مختلفة كالسعر أو الكمية. ورتّب النتيجة بحيث ترى الفروق فقط، مع إظهار القيمة القديمة والجديدة جنبًا إلى جنب. يمكنك تنفيذ المقارنة بسرعة بـ<a href="/tools/datahub.html#tool=excelcompare">أداة مقارنة ملفات Excel</a> بدل الفحص البصري المرهق والمعرض للخطأ.</p>
+<p>المقارنة الجيدة تبدأ بمفتاح مشترك ثابت بين الملفين، ككود المنتج أو رقم العميل، لا برقم الصف الذي يتغير مع أي فرز. قارن على مستويين: صفوف موجودة في ملف وغائبة عن الآخر، وصفوف موجودة في الاثنين لكن قيمها مختلفة كالسعر أو الكمية. ورتّب النتيجة بحيث ترى الفروق فقط، مع إظهار القيمة القديمة والجديدة جنبًا إلى جنب. يمكنك تنفيذ المقارنة بسرعة بـ<a href="/tools/pdfhub.html#tool=excelcompare">أداة مقارنة ملفات Excel</a> بدل الفحص البصري المرهق والمعرض للخطأ.</p>
 
 <h2>التحويل بين CSV وJSON وExcel</h2>
 <p>صيغة CSV نص بسيط تفصل فيه الفاصلة بين الأعمدة، وهي ممتازة للتبادل بين الأنظمة لكنها لا تحفظ التنسيقات ولا المعادلات ولا تعدد الأوراق. أما JSON فهي صيغة بيانات منظمة تناسب البرامج وواجهات الويب، وتستطيع تمثيل بنى متداخلة لا تستوعبها الجداول المسطحة. عند التحويل من جدول إلى JSON يتحول كل صف عادة إلى كائن مفاتيحه عناوين الأعمدة، وعند العكس يجب أن تتطابق مفاتيح الكائنات أو ستظهر أعمدة فارغة كثيرة.</p>
-<p>أخطر مشكلتين في التحويل: <b>الترميز</b> و<b>الفاصل</b>. النص العربي يحتاج ترميز UTF-8، وإلا ظهرت الحروف رموزًا مشوهة عند فتح الملف في برنامج آخر؛ وإذا فتحت ملف CSV عربيًا في Excel ووجدت التشويه، فالمشكلة غالبًا في الترميز لا في البيانات نفسها. أما الفاصل، فبعض الأنظمة تستخدم الفاصلة المنقوطة بدل الفاصلة لأن الفاصلة عندها علامة عشرية؛ فإذا ظهرت كل البيانات مكدسة في عمود واحد، فجرّب تغيير الفاصل قبل افتراض أن الملف تالف. نفّذ التحويل بـ<a href="/tools/datahub.html#tool=csvjson">محول CSV وJSON</a> وتحقق من الناتج بفتح عينة منه.</p>
+<p>أخطر مشكلتين في التحويل: <b>الترميز</b> و<b>الفاصل</b>. النص العربي يحتاج ترميز UTF-8، وإلا ظهرت الحروف رموزًا مشوهة عند فتح الملف في برنامج آخر؛ وإذا فتحت ملف CSV عربيًا في Excel ووجدت التشويه، فالمشكلة غالبًا في الترميز لا في البيانات نفسها. أما الفاصل، فبعض الأنظمة تستخدم الفاصلة المنقوطة بدل الفاصلة لأن الفاصلة عندها علامة عشرية؛ فإذا ظهرت كل البيانات مكدسة في عمود واحد، فجرّب تغيير الفاصل قبل افتراض أن الملف تالف. نفّذ التحويل بـ<a href="/tools/pdfhub.html#tool=csvjson">محول CSV وJSON</a> وتحقق من الناتج بفتح عينة منه.</p>
 
 <h2>مثال رقمي: تنظيف قائمة عملاء</h2>
 <p>افترض أنك استلمت قائمة فيها 1,200 صف، وبعد الفحص وجدت 47 صفًا مكررًا برقم الهاتف نفسه، و63 رقم هاتف مكتوبًا بمسافات أو بصيغة دولية مختلفة، و18 صفًا بلا رقم هاتف أصلًا. بعد إزالة التكرارات يصبح العدد 1,153 عميلًا فريدًا، وبعد توحيد صيغة الأرقام يصبح 1,135 رقمًا صالحًا للاستخدام و18 سجلًا يحتاج استكمال بيانات. لاحظ أن «عدد العملاء» تغيّر من 1,200 إلى 1,153 بمجرد التنظيف؛ ولهذا أي تقرير يُبنى قبل التنظيف يضخّم الأرقام ويقود لقرارات خاطئة، كطلب كمية مراسلات أكبر من الحاجة أو تقدير مبيعات مبالغ فيه.</p>
@@ -170,23 +168,23 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:26px 0
 </ul>
 
 <h2>الخلاصة</h2>
-<p>رتّب عملك دائمًا هكذا: نسخة أصلية محفوظة، ثم تنظيف التكرارات والنصوص والأرقام والتواريخ، ثم دمج أو مقارنة بمفتاح ثابت، ثم تحويل بالصيغة والترميز المناسبين، وتحقق أخير بعدّ الصفوف ومقارنة المجاميع قبل الاعتماد على الناتج. ابدأ من <a href="/tools/datahub.html#tool=exceltool">أداة Excel</a> لعمليات الجداول، واستكشف بقية أدوات البيانات في <a href="/tools/datahub.html">مركز أدوات البيانات</a>.</p>
+<p>رتّب عملك دائمًا هكذا: نسخة أصلية محفوظة، ثم تنظيف التكرارات والنصوص والأرقام والتواريخ، ثم دمج أو مقارنة بمفتاح ثابت، ثم تحويل بالصيغة والترميز المناسبين، وتحقق أخير بعدّ الصفوف ومقارنة المجاميع قبل الاعتماد على الناتج. ابدأ من <a href="/tools/pdfhub.html#tool=exceltool">أداة Excel</a> لعمليات الجداول، واستكشف بقية أدوات البيانات في <a href="/tools/pdfhub.html">مركز أدوات البيانات</a>.</p>
 <div class="note"><b>تنبيه خصوصية:</b> ملفات العملاء والموظفين تحمل بيانات شخصية؛ لا ترفعها إلى خدمات لا تثق بها، وفضّل الأدوات التي تعالج الملف على جهازك، واحذف النسخ المؤقتة بعد انتهاء العمل.</div>
 
-<h2>المصادر والمراجع</h2><p>اعتمد هذا الدليل في قواعده العامة على المصادر التالية، وتبقى حالتك الخاصة محكومة بظروفها ومرجعها المختص:</p><ul><li><a href="https://support.microsoft.com/en-us/excel/excel-functions-by-category" target="_blank" rel="noopener">Microsoft Support — دوال Excel بحسب الفئة</a></li><li><a href="https://support.microsoft.com/Excel/functions/xlookup-function" target="_blank" rel="noopener">Microsoft Support — دالة XLOOKUP</a></li></ul>
+<h2>المصادر والمراجع</h2><p>اعتمد هذا الدليل في قواعده العامة على المصادر التالية، وتبقى حالتك الخاصة محكومة بظروفها ومرجعها المختص:</p><ul><li><a href="https://support.microsoft.com/en-us/excel/top-ten-ways-to-clean-your-data" target="_blank" rel="noopener">Microsoft Support — أهم طرق تنظيف البيانات</a></li><li><a href="https://support.microsoft.com/en-us/excel/find-and-remove-duplicates" target="_blank" rel="noopener">Microsoft Support — البحث عن التكرارات وإزالتها</a></li></ul>
 <h2>أدوات مرتبطة بهذا الدليل</h2>
 <p>كل الأدوات التالية مجانية وتعمل من متصفحك مباشرة دون تسجيل:</p>
 <div class="grid">
-<a href="/tools/datahub.html#tool=exceltool">أداة Excel</a>
-<a href="/tools/datahub.html#tool=excelcompare">مقارنة ملفات Excel</a>
-<a href="/tools/datahub.html#tool=csvjson">محول CSV وJSON</a>
-<a href="/tools/datahub.html">أدوات البيانات</a>
+<a href="/tools/pdfhub.html#tool=exceltool">أداة Excel</a>
+<a href="/tools/pdfhub.html#tool=excelcompare">مقارنة ملفات Excel</a>
+<a href="/tools/pdfhub.html#tool=csvjson">محول CSV وJSON</a>
+<a href="/tools/pdfhub.html">أدوات البيانات</a>
 </div>
 <p style="margin-top:22px"><a class="btn" href="/tools.html">تصفح جميع الأدوات</a></p>
 </article></div></main>
 <footer><div class="wrap">
 <nav class="foot-links" aria-label="روابط مهمة"><a href="/about.html">من نحن</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">شروط الاستخدام</a><a href="/contact.html">تواصل معنا</a><a href="/tools.html">جميع الأدوات</a><a href="mailto:islam@islamalqaisar.live">islam@islamalqaisar.live</a></nav>
-<div class="foot-copy">© إسلام القيصر — جميع الحقوق محفوظة<br>أدوات القيصر: 17 أداة فيها 99 وظيفة، مجانية وبالعربي وبدون تسجيل.<br>النتائج والأدلة إرشادية — راجعها قبل الاعتماد عليها في قرارات مالية أو شرعية أو صحية مهمة.</div>
+<div class="foot-copy">© إسلام القيصر — جميع الحقوق محفوظة<br>أدوات القيصر: 12 أداة فيها 99 وظيفة، مجانية وبالعربي وبدون تسجيل.<br>النتائج والأدلة إرشادية — راجعها قبل الاعتماد عليها في قرارات مالية أو شرعية أو صحية مهمة.</div>
 </div></footer>
 </body>
 </html>

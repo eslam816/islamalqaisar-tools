@@ -151,7 +151,9 @@
     if (!Array.isArray(list)) return false;
     return list.some(function (x) {
       x = String(x);
-      return x === "*" || x === perm || x.indexOf(perm) > -1;
+      return x === "*" || x === perm ||
+        x.indexOf(perm + "_") === 0 || x.indexOf(perm + ":") === 0 ||
+        x.indexOf(perm + ".") === 0;
     });
   }
 

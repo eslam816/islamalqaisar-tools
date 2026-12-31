@@ -127,7 +127,7 @@
     <!-- استعادة كلمة السر: الرمز + كلمة سر جديدة -->
     <div id="resetView" class="hidden">
       <h1>كلمة سر جديدة</h1>
-      <p class="sub" id="resetSub">إن كان البريد مسجلًا عندنا، وصلك رمز تحقق من 6 أرقام صالح 5 دقائق.</p>
+      <p class="sub" id="resetSub">إن كان البريد مسجلًا عندنا، وصلك رمز تحقق من 6 أرقام صالح 10 دقائق.</p>
       <form id="resetForm">
         <label for="resetCode">رمز التحقق</label>
         <input type="text" id="resetCode" class="otp-input" inputmode="numeric"
@@ -230,7 +230,7 @@
         : err && err.data && err.data.needsVerification
           ? "الحساب لسه ما اتفعّلش — بعتنا رمز تحقق لبريدك، أكّده من صفحة إنشاء الحساب."
           : err && err.status === 403
-            ? "الحساب ده موقوف حاليًا، تواصل مع صاحب الموقع."
+            ? (err.serverMessage || "تعذر تسجيل الدخول حاليًا، جرّب تاني بعد شوية.")
             : A.errorText(err, "تعذر تسجيل الدخول، راجع البيانات وجرّب تاني.");
     }).then(function () {
       loginBusy = false;
@@ -284,7 +284,8 @@
         show("loginView");
         $("loginError").textContent = "البريد أو كلمة السر غير صحيحة، سجّل دخولك من الأول.";
       } else if (err && err.status === 403) {
-        $("totpError").textContent = "الحساب ده موقوف حاليًا، تواصل مع صاحب الموقع.";
+        $("totpError").textContent = err.serverMessage ||
+          "تعذر تسجيل الدخول حاليًا، جرّب تاني بعد شوية.";;
       } else {
         $("totpError").textContent =
           A.errorText(err, "تعذر إتمام التحقق، راجع الكود وجرّب تاني.");

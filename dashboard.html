@@ -719,7 +719,9 @@
       return sec.perm.split("|").some(function (alt) {
         return perms.some(function (x) {
           x = String(x);
-          return x === "*" || x.indexOf(alt) > -1;
+          return x === "*" || x === alt ||
+            x.indexOf(alt + "_") === 0 || x.indexOf(alt + ":") === 0 ||
+            x.indexOf(alt + ".") === 0;
         });
       });
     }
@@ -2377,6 +2379,12 @@
     $("backupError").textContent = "";
     var file = $("restoreFile").files && $("restoreFile").files[0];
     if (!file) return;
+    if (file.size > 512 * 1024) {
+      $("backupError").textContent =
+        "ملف النسخة أكبر من الحد الأقصى (512 كيلوبايت) — اختار ملف النسخة اللي نزلته من هنا.";
+      $("restoreFile").value = "";
+      return;
+    }
     var reader = new FileReader();
     reader.onload = function () {
       try {

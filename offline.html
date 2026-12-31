@@ -9,14 +9,22 @@
 <style>
 body{font-family:system-ui,sans-serif;background:#07493d;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;box-sizing:border-box;text-align:center}
 .card{max-width:420px}h1{font-size:28px;margin:0 0 12px}p{line-height:1.9;opacity:.92}
-a{display:inline-block;margin-top:16px;background:#f0b254;color:#07493d;font-weight:800;padding:12px 28px;border-radius:12px;text-decoration:none}
+a,button{display:inline-block;margin:16px 6px 0;background:#f0b254;color:#07493d;font-weight:800;padding:12px 28px;border:0;border-radius:12px;text-decoration:none;font:inherit;cursor:pointer}
+a.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
 </style>
 </head>
 <body>
 <div class="card">
 <h1>مفيش اتصال بالإنترنت</h1>
 <p>الصفحة دي مش محفوظة على جهازك. تأكد من الاتصال وحاول تاني — الأدوات اللي فتحتها قبل كده ممكن تشتغل من النسخة المحفوظة.</p>
+<button type="button" id="retryBtn">حاول تاني</button>
+<a class="ghost" href="/tools.html">الأدوات المحفوظة</a>
 <a href="/">ارجع للرئيسية</a>
 </div>
+<script>
+document.getElementById("retryBtn").addEventListener("click",function(){location.reload();});
+/* أول ما الاتصال يرجع، حدّث الصفحة تلقائياً بدل ما المستخدم يستنى */
+window.addEventListener("online",function(){location.reload();});
+</script>
 </body>
 </html>

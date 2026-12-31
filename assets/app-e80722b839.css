@@ -14,7 +14,10 @@
 :root[data-theme="dark"]{--bg:#0a1512;--surface:#111f1a;--surface2:#182a21;--ink:#e9f3ef;--muted:#9db8ae;--line:#234034;--brand:#14a98a;--brand-ink:#04150f;--brand-dark:#0b6e5d;--brand-deep:#06362c;--accent:#f0b254;--accent-ink:#2a1c02;--danger:#ff8a80;--ok:#2fd3ae;--shadow-sm:0 2px 10px rgba(0,0,0,.35);--shadow:0 14px 36px rgba(0,0,0,.5)}
 :root[data-theme="light"]{--bg:#f3f7f5;--surface:#ffffff;--surface2:#e8f0ec;--ink:#0e201b;--muted:#4f6a62;--line:#d9e4de;--brand:#0b6e5d;--brand-ink:#ffffff;--brand-dark:#07493d;--brand-deep:#053a30;--accent:#e8a13a;--accent-ink:#3a2703;--danger:#b3372f;--ok:#0b6e5d;--shadow-sm:0 2px 10px rgba(7,60,48,.07);--shadow:0 14px 36px rgba(7,60,48,.13)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+/* fix21 CLS guard: media never forces layout shift while loading */
+img,video,canvas{max-width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 body{margin:0;display:flex;flex-direction:column;min-height:100vh;background:var(--bg);color:var(--ink);
   font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
