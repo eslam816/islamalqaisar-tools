@@ -12,43 +12,11 @@ registerTools([
    r.push(["هل بلغت النصاب؟",a>=nisab?"أيوه، الزكاة واجبة لو عدى عليه حول كامل":"لسه ما بلغتش النصاب"]);}
   else r.push(["النصاب","دخّل سعر جرام الذهب عيار 21 عشان نتحقق هل بلغت النصاب (85 جرام خالص) ولا لأ"]);
   return out+rows(r)+note("الزكاة تجب إذا بلغ المال النصاب ومرّ عليه حول قمري كامل. دي حاسبة إرشادية، وللحالات الخاصة اسأل أهل العلم.");}},
-{id:"discount",cat:"money",hot:1,title:"حاسبة الخصم والعروض",desc:"اعرف السعر النهائي بعد الخصم وقيمة اللي وفّرته في أي عرض.",kw:"خصم تخفيض عرض سعر بعد الخصم سيل",
- fields:[F.n("price","السعر الأصلي (جنيه)"),F.n("pct","نسبة الخصم %")],
- run:function(v){var p=pos(num(v.price),"السعر"),d=pos(num(v.pct),"نسبة الخصم");
-  if(d>100)throw "نسبة الخصم ما ينفعش تعدّي 100%.";
-  var save=p*d/100;return big("السعر بعد الخصم: "+fmt(p-save)+" جنيه")+rows([["قيمة التوفير",fmt(save)+" جنيه"],["السعر الأصلي",fmt(p)+" جنيه"]]);}},
-{id:"percent",cat:"money",title:"حاسبة النسبة المئوية",desc:"احسب أي نسبة من رقم، أو الزيادة والنقصان بالنسبة المئوية بين رقمين.",kw:"نسبة مئوية في المية زيادة نقصان",
- fields:[F.s("mode","عايز تحسب إيه؟",[["of","نسبة من رقم"],["change","التغير بين رقمين %"],["ratio","رقم يمثل كام % من رقم"]]),
-         F.n("a","الرقم الأول"),F.n("b","الرقم الثاني / النسبة %")],
- run:function(v){var a=need(num(v.a),"الرقم الأول"),b=need(num(v.b),"الرقم الثاني");
-  if(v.mode==="of")return big(fmt(b)+"% من "+fmt(a)+" = "+fmt(a*b/100));
-  if(v.mode==="ratio"){if(b===0)throw "الرقم الثاني ما ينفعش يكون صفر.";return big(fmt(a)+" يمثل "+fmt(a/b*100)+"% من "+fmt(b));}
-  if(a===0)throw "الرقم الأول ما ينفعش يكون صفر في حساب التغير.";
-  var ch=(b-a)/a*100;return big((ch>=0?"زيادة ":"نقصان ")+fmt(Math.abs(ch))+"%")+rows([["الفرق",fmt(b-a)],["من",fmt(a)],["إلى",fmt(b)]]);}},
-{id:"salary",cat:"money",title:"حاسبة المرتب",desc:"حوّل مرتبك الشهري لسنوي ويومي وأجر الساعة، واعرف صافي بعد أي خصومات.",kw:"مرتب راتب أجر ساعة يومي سنوي صافي",
- fields:[F.n("monthly","المرتب الشهري (جنيه)"),Object.assign(F.n("days","أيام الشغل في الشهر","","26"),{adv:1}),Object.assign(F.n("hours","ساعات الشغل في اليوم","","8"),{adv:1}),Object.assign(F.n("deduct","خصومات شهرية (اختياري)","","0"),{adv:1})],
- run:function(v){var m=pos(num(v.monthly),"المرتب"),d=num(v.days)||26,h=num(v.hours)||8,ded=num(v.deduct)||0;
-  var net=m-ded;return big("الصافي الشهري: "+fmt(net)+" جنيه")+rows([
-   ["المرتب السنوي",fmt(net*12)+" جنيه"],["أجر اليوم",fmt(net/d)+" جنيه"],
-   ["أجر الساعة",fmt(net/d/h)+" جنيه"],["أجر الدقيقة",fmt(net/d/h/60)+" جنيه"]]);}},
-{id:"savings",cat:"money",title:"حاسبة الادخار لهدف",desc:"خطط لهدفك: ادّخر مبلغ ثابت كل شهر واعرف هتوصل لهدفك امتى، أو محتاج تدّخر كام شهرياً.",kw:"ادخار توفير هدف شهري تجميع مبلغ",
- fields:[F.n("goal","هدف الادخار (جنيه)"),F.n("saved","اللي معاك دلوقتي (جنيه)","","0"),F.n("monthly","هتدّخر كام كل شهر؟ (جنيه)")],
- run:function(v){var goal=pos(num(v.goal),"الهدف"),saved=num(v.saved)||0,pm=pos(num(v.monthly),"الادخار الشهري");
-  var left=Math.max(0,goal-saved);
-  if(left===0)return big("مبروك، وصلت لهدفك أصلاً!")+rows([["هدفك",fmt(goal)+" جنيه"],["اللي معاك",fmt(saved)+" جنيه"]]);
-  if(pm<=0)throw "دخّل مبلغ ادخار شهري أكبر من صفر.";
-  var months=Math.ceil(left/pm);
-  var when=new Date();when.setMonth(when.getMonth()+months);
-  return big("هتوصل لهدفك في "+fmt(months)+" شهر ("+fmt(months/12,1)+" سنة)")
-   +rows([["الناقص",fmt(left)+" جنيه"],["الموعد المتوقع",when.toLocaleDateString("ar-EG-u-nu-latn",{month:"long",year:"numeric"})],
-    ["ادخار شهري لو عايز توصل في سنة",fmt(left/12)+" جنيه"]])
-   +note("حساب ادخار مباشر: المبلغ بيزيد بمقدار ما تدّخره بس.");}},
-{id:"billsplit",cat:"money",title:"تقسيم الفاتورة",desc:"قسّم حساب مطعم أو خروجة على الصحاب بالعدل، مع البقشيش لو حابب.",kw:"فاتورة تقسيم حساب مطعم بقشيش صحاب",
- fields:[F.n("total","إجمالي الفاتورة (جنيه)"),F.n("people","عدد الأفراد"),F.n("tip","بقشيش % (اختياري)","","0")],
- run:function(v){var t=pos(num(v.total),"الفاتورة"),p=need(num(v.people),"عدد الأفراد"),tip=num(v.tip)||0;
-  p=Math.round(p);if(p<1)throw "عدد الأفراد لازم يكون واحد على الأقل.";
-  var grand=t*(1+tip/100);return big("كل واحد يدفع: "+fmt(grand/p)+" جنيه")+rows([
-   ["الإجمالي مع البقشيش",fmt(grand)+" جنيه"],["قيمة البقشيش",fmt(grand-t)+" جنيه"]]);}},
+
+
+
+
+
 
 
 /* ===== time ===== */
@@ -87,14 +55,8 @@ registerTools([
   var h=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"long",year:"numeric",weekday:"long"}).format(d);
   var g=d.toLocaleDateString("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   return big(h)+rows([["الميلادي",g]])+note("حسب تقويم أم القرى الحسابي، وقد يختلف يوم عن الرؤية الشرعية للهلال.");}},
-{id:"duration",cat:"time",title:"تحويل الوقت",desc:"حوّل بين الثواني والدقائق والساعات والأيام والأسابيع.",kw:"تحويل وقت دقائق ساعات ثواني ايام",
- fields:[F.n("value","القيمة"),F.s("unit","الوحدة",[["s","ثانية"],["m","دقيقة"],["h","ساعة"],["d","يوم"],["w","أسبوع"]])],
- run:function(v){var x=pos(num(v.value),"القيمة");
-  var sec=x*{s:1,m:60,h:3600,d:86400,w:604800}[v.unit];
-  return big(fmt(x)+" = "+fmt(sec)+" ثانية")+rows([
-   ["بالدقائق",fmt(sec/60)],["بالساعات",fmt(sec/3600)],["بالأيام",fmt(sec/86400)],["بالأسابيع",fmt(sec/604800)]]);}},
-{id:"pomodoro",cat:"time",title:"مؤقّت تركيز (بومودورو)",desc:"مؤقّت عدّ تنازلي للمذاكرة والشغل: ركّز فترة، وخد بريك، وكرر.",kw:"بومودورو مؤقت تركيز مذاكرة عد تنازلي",
- fields:[F.n("minutes","مدة التركيز (دقيقة)","","25")],custom:"pomodoro",runLabel:"ابدأ المؤقّت"},
+
+
 
 /* ===== text ===== */
 {id:"wordcount",cat:"text",hot:1,title:"عدّاد الكلمات والحروف",desc:"الصق أي نص واعرف عدد الكلمات والحروف والجمل ووقت القراءة والإلقاء بسرعة تختارها.",kw:"عد كلمات حروف نص مقال وقت قراءة القاء فيديو سكريبت كلمات دقيقة",
@@ -390,27 +352,8 @@ registerTools(
    ["فضتك",fmt(silver,1)+" جرام"],["نصاب الفضة","595 جرام"],
    ["إجمالي القيمة",fmt(total)+" جنيه"]])
    +note("الزكاة 2.5% إذا بلغ النصاب ومرّ حول كامل. حلي المرأة المعدّ للبس فيه خلاف معروف بين العلماء، فراجع من تثق به.");}},
-{id:"concrete",cat:"advanced",title:"حاسبة كميات الخرسانة",desc:"احسب حجم الخرسانة وعدد شكاير الأسمنت وكميات الرمل والزلط لأي صبة.",kw:"خرسانة اسمنت رمل زلط صبة كميات بناء سقف",
- fields:[F.n("length","الطول (متر)"),F.n("width","العرض (متر)"),F.n("thick","السمك (سم)")],
- run:function(v){var l=pos(num(v.length),"الطول"),w=pos(num(v.width),"العرض"),t=pos(num(v.thick),"السمك")/100;
-   if(l<=0||w<=0||t<=0)throw "الطول والعرض والسمك لازم يكونوا أكبر من صفر.";
-  var vol=l*w*t,dry=vol*1.54;
-  var cementKg=dry/7*1440;
-  return big("حجم الخرسانة: "+fmt(vol,2)+" م³")+rows([
-   ["أسمنت",fmt(Math.ceil(cementKg/50))+" شكارة (50 كجم)"],
-   ["رمل",fmt(dry*2/7,2)+" م³"],["زلط/سن",fmt(dry*4/7,2)+" م³"],
-   ["مياه خلط تقريبية",fmt(cementKg*0.5)+" لتر"]])
-   +note("لخلطة 1:2:4 التقليدية وبمعامل حجم جاف 1.54، من غير هالك أو حديد تسليح. الكميات النهائية وتصميم الخلطة مسؤولية المهندس المشرف.");}},
-{id:"acbtu",cat:"advanced",title:"حاسبة قدرة التكييف BTU",desc:"اعرف التكييف المناسب لمساحة أوضتك بالـBTU وطن التبريد قبل ما تشتري.",kw:"تكييف btu قدرة طن تبريد حصان غرفة مساحة",
- fields:[F.n("area","مساحة الغرفة (م²)"),Object.assign(F.n("height","ارتفاع السقف (متر)","","3"),{adv:1}),
-  F.s("sun","تعرض الغرفة للشمس",[["1","عادي"],["1.15","شمس مباشرة أغلب اليوم"],["1.3","آخر دور / سطح مكشوف"]])],
- run:function(v){var a=pos(num(v.area),"المساحة"),h=num(v.height);if(h===null)h=3;var f=parseFloat(v.sun);
-   if(a<=0||h<=0)throw "المساحة وارتفاع السقف لازم يكونوا أكبر من صفر.";
-  var btu=a*650*(h/3)*f;
-  return big("القدرة المناسبة: "+fmt(Math.round(btu/500)*500)+" BTU تقريباً")+rows([
-   ["بطن التبريد",fmt(btu/12000,2)+" طن"],
-   ["بالحصان التقريبي",fmt(btu/9000,1)+" حصان"]])
-   +note("تقدير استرشادي؛ العزل وعدد الأفراد والأجهزة والشبابيك بيغيّروا الاحتياج الفعلي.");}},
+
+
 {id:"pressure",cat:"advanced",title:"تحويل الضغط",desc:"حوّل بين البار وPSI والكيلوباسكال والأتموسفير ومتر عمود مياه.",kw:"ضغط بار psi تحويل كيلوباسكال عمود مياه",
  fields:[F.n("value","القيمة"),F.s("unit","من وحدة",[["bar","بار"],["psi","PSI"],["kpa","كيلوباسكال"],["atm","أتموسفير"],["mh2o","متر عمود مياه"]])],
  run:function(v){return convert(v,{bar:1,psi:0.0689476,kpa:0.01,atm:1.01325,mh2o:0.0980665},
@@ -476,22 +419,7 @@ registerTools(
 {id:"cvbuilder",cat:"business",hot:1,title:"مولد سيرة ذاتية CV احترافي",desc:"اكتب كل معلوماتك والذكاء يقسمها ويعبّي سيرتك تلقائيًا — 30 تصميمًا مقبولًا للشركات 2027، عربي وإنجليزي، PDF وDOCX.",kw:"سيرة ذاتية cv وظيفة تقديم عمل ats قوالب",
  fields:[{k:"cvapp",type:"html",html:'<div id="cvAppMount"></div>'}],
  custom:"cv",runLabel:"المعاينة والتحميل"},
-{id:"budget",cat:"money",hot:1,title:"مخطط ميزانية شهرية",desc:"قسّم دخلك على بنود المصروف واعرف الباقي، وقارن بقاعدة 50/30/20.",kw:"ميزانية مصروف دخل تخطيط شهري ادخار",
- fields:[F.n("income","الدخل الشهري (جنيه)"),F.n("rent","سكن وفواتير","","0"),
-  F.n("food","أكل ومواصلات","","0"),F.n("family","أسرة والتزامات","","0"),
-  F.n("fun","ترفيه ومشتريات","","0"),F.n("save","ادخار مخطط","","0"),F.n("other","أخرى","","0")],
- run:function(v){var inc=pos(num(v.income),"الدخل");
-  var items=[["سكن وفواتير",num(v.rent)||0],["أكل ومواصلات",num(v.food)||0],
-   ["أسرة والتزامات",num(v.family)||0],["ترفيه ومشتريات",num(v.fun)||0],
-   ["ادخار مخطط",num(v.save)||0],["أخرى",num(v.other)||0]];
-  var total=items.reduce(function(s,i){return s+i[1];},0),left=inc-total;
-  var r=items.filter(function(i){return i[1]>0;}).map(function(i){
-    return [i[0],fmt(i[1])+" جنيه ("+fmt(inc?i[1]/inc*100:0,1)+"%)"];});
-  r.push(["إجمالي المصروف المخطط",fmt(total)+" جنيه"]);
-  r.push(["قاعدة 50/30/20: احتياجات / رغبات / ادخار",
-    fmt(inc*.5)+" / "+fmt(inc*.3)+" / "+fmt(inc*.2)+" جنيه"]);
-  return big(left>=0?"الباقي من دخلك: "+fmt(left)+" جنيه":"عجز: "+fmt(-left)+" جنيه — راجع بنودك")
-   +rows(r)+note("قاعدة 50/30/20 استرشادية: 50% احتياجات، 30% رغبات، 20% ادخار وأهداف.");}},
+
 {id:"zakattotal",cat:"advanced",title:"حاسبة زكاة شاملة",desc:"زكاة كل أموالك: نقد وذهب وفضة وبضاعة ومبالغ ليك عند الناس، بعد خصم التزاماتك المستحقة.",kw:"زكاة شاملة مال ذهب بضاعة عروض تجارة",
  fields:[F.n("cash","نقد وحسابات بنكية (جنيه)","","0"),F.n("goldval","قيمة الذهب (جنيه)","","0"),
   F.n("silverval","قيمة الفضة (جنيه)","","0"),F.n("goods","بضاعة وعروض تجارة (جنيه)","","0"),
@@ -531,101 +459,14 @@ registerTools(
 );
 
 registerTools(
-{id:"tafqeet",cat:"advanced",hot:1,title:"تفقيط الأرقام بالعربي",desc:"حوّل أي رقم لمبلغ مكتوب بالحروف العربية — للشيكات والعقود والإيصالات.",kw:"تفقيط رقم بالحروف مبلغ كتابة شيك",
- fields:[F.n("amount","الرقم"),F.t("currency","العملة (اختياري)","جنيه")],
- run:function(v){var a=pos(num(v.amount),"الرقم");
-  if(a>999999999999)throw "الرقم أكبر من الحد المدعوم (999 مليار).";
-  var whole=Math.floor(a),frac=Math.round((a-whole)*100);
-  var words=tafqeet(whole);
-  var out=words+(v.currency?" "+esc(v.currency):"");
-  if(frac>0)out+=" و"+tafqeet(frac)+" قرشاً";
-  return big(out+" فقط لا غير")+note("راجع الصياغة النحوية حسب سياق المستند قبل الاعتماد الرسمي.");}},
-{id:"roi",cat:"advanced",title:"حاسبة ربح المشروع والاستثمار التجاري",desc:"احسب صافي ربح مشروعك أو تجارتك ونسبة الربح ومعدل نموها السنوي.",kw:"ربح مشروع تجارة استثمار تجاري roi نسبة ربح",
- fields:[F.n("initial","رأس المال المدفوع (جنيه)"),F.n("final","القيمة النهائية أو إجمالي ما رجع لك (جنيه)"),F.n("years","المدة (سنة)")],
- run:function(v){var i=need(num(v.initial),"المبلغ المستثمر"),f=pos(num(v.final),"القيمة النهائية"),y=need(num(v.years),"المدة");
-  if(i<=0||y<=0)throw "المبلغ والمدة لازم يكونوا أكبر من صفر.";
-  var roi=(f-i)/i*100,cagr=(Math.pow(f/i,1/y)-1)*100;
-  return big("نسبة الربح الكلية: "+fmt(roi,1)+"%")+rows([
-   ["صافي الربح",fmt(f-i)+" جنيه"],["معدل نمو الربح السنوي",fmt(cagr,2)+"%"]]);}},
-{id:"breakeven",cat:"advanced",title:"حاسبة نقطة التعادل للمشاريع",desc:"اعرف لازم تبيع كام وحدة عشان تغطي تكاليفك وتبدأ تكسب.",kw:"نقطة تعادل مشروع تكاليف ربح بيع",
- fields:[F.n("fixed","التكاليف الثابتة الشهرية (جنيه)"),F.n("price","سعر بيع الوحدة (جنيه)"),F.n("varcost","تكلفة الوحدة المتغيرة (جنيه)")],
- run:function(v){var f=pos(num(v.fixed),"التكاليف الثابتة"),p=need(num(v.price),"سعر البيع"),c=pos(num(v.varcost),"تكلفة الوحدة");
-  if(p<=c)throw "سعر البيع لازم يكون أكبر من تكلفة الوحدة، وإلا مفيش تعادل.";
-  var units=Math.ceil(f/(p-c));
-  return big("نقطة التعادل: "+fmt(units)+" وحدة في الشهر")+rows([
-   ["هامش مساهمة الوحدة",fmt(p-c)+" جنيه"],
-   ["إيراد التعادل الشهري",fmt(units*p)+" جنيه"]]);}},
-{id:"margin",cat:"advanced",title:"حاسبة هامش الربح والتسعير",desc:"سعّر منتجك بهامش ربح مستهدف، أو اعرف هامشك الحالي من التكلفة والسعر.",kw:"هامش ربح تسعير تكلفة سعر بيع تجارة",
- fields:[F.n("cost","تكلفة المنتج (جنيه)"),F.n("margin","هامش الربح المستهدف % من سعر البيع")],
- run:function(v){var c=pos(num(v.cost),"التكلفة"),m=need(num(v.margin),"الهامش");
-   if(c<=0)throw "التكلفة لازم تكون أكبر من صفر.";
-  if(m<0||m>=100)throw "الهامش لازم يكون بين 0 وأقل من 100%.";
-  var price=c/(1-m/100);
-  return big("سعر البيع المناسب: "+fmt(price)+" جنيه")+rows([
-   ["ربحك في الوحدة",fmt(price-c)+" جنيه"],
-   ["نسبة الزيادة على التكلفة",fmt((price-c)/c*100,1)+"%"]])
-   +note("الهامش بيتحسب من سعر البيع، وده مختلف عن نسبة الزيادة على التكلفة.");}},
-{id:"netsalary",cat:"advanced",title:"صافي الراتب بعد التأمينات والضريبة",desc:"احسب صافي مرتبك بنسب التأمينات والضريبة اللي تدخلها من مفردات مرتبك.",kw:"صافي راتب تأمينات ضريبة كسب عمل مرتب",
- fields:[F.n("gross","المرتب الإجمالي (جنيه)"),F.n("insurance","نسبة التأمينات %","","11"),
-  F.n("tax","نسبة الضريبة الفعلية %","","0"),Object.assign(F.n("other","خصومات ثابتة أخرى (جنيه)","","0"),{adv:1})],
- run:function(v){var g=pos(num(v.gross),"المرتب"),ins=num(v.insurance)||0,tax=num(v.tax)||0,other=num(v.other)||0;
-  var insVal=g*ins/100,taxVal=(g-insVal)*tax/100,net=g-insVal-taxVal-other;
-  return big("صافي مرتبك: "+fmt(net)+" جنيه")+rows([
-   ["التأمينات",fmt(insVal)+" جنيه"],["الضريبة",fmt(taxVal)+" جنيه"],
-   ["خصومات أخرى",fmt(other)+" جنيه"],["إجمالي الخصومات",fmt(g-net)+" جنيه"]])
-   +note("النسب من إدخالك لأنها بتختلف حسب جهة العمل والشريحة؛ راجع مفردات مرتبك.");}},
-{id:"stats",cat:"advanced",title:"حاسبة إحصاء: متوسط ووسيط وانحراف",desc:"الصق قائمة أرقام واحسب المتوسط والوسيط والمنوال والانحراف المعياري.",kw:"احصاء متوسط وسيط انحراف معياري ارقام",
- fields:[F.ta("nums","الأرقام (افصل بينها بمسافة أو فاصلة أو سطر)","12 15 9 20 15 18")],
- run:function(v){var toks=(v.nums||"").split(/[\s,;]+/).filter(Boolean);
-   var arr=toks.map(num);
-   if(arr.some(function(x){return x===null;}))throw "فيه قيمة مش رقم في القائمة — راجع الأرقام وافصل بينها بمسافة أو فاصلة.";
-  if(arr.length<2)throw "دخّل رقمين على الأقل.";
-  var sorted=arr.slice().sort(function(a,b){return a-b;});
-  var mean=arr.reduce(function(s,x){return s+x;},0)/arr.length;
-  var mid=Math.floor(sorted.length/2);
-  var median=sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2;
-  var ss=arr.reduce(function(s,x){return s+Math.pow(x-mean,2);},0);
-  var variance=ss/arr.length,sampleVariance=ss/(arr.length-1);
-  var freq={},mode=arr[0],best=0;
-  arr.forEach(function(x){freq[x]=(freq[x]||0)+1;if(freq[x]>best){best=freq[x];mode=x;}});
-  return big("المتوسط: "+fmt(mean,2))+rows([
-   ["عدد القيم",fmt(arr.length)],["الوسيط",fmt(median,2)],
-   ["المنوال",best>1?fmt(mode)+" (اتكرر "+fmt(best)+" مرة)":"لا يوجد تكرار"],
-   ["أصغر قيمة",fmt(sorted[0])],["أكبر قيمة",fmt(sorted[sorted.length-1])],
-   ["المدى",fmt(sorted[sorted.length-1]-sorted[0])],
-   ["الانحراف المعياري للمجتمع (كل القيم)",fmt(Math.sqrt(variance),2)],
-   ["الانحراف المعياري للعينة (n-1)",fmt(Math.sqrt(sampleVariance),2)]])
-   +note("لو الأرقام دي كل المجتمع استخدم الأول، ولو عينة منه استخدم التاني.");}},
-{id:"quadratic",cat:"advanced",title:"حل المعادلة التربيعية",desc:"حل أي معادلة من الدرجة الثانية ax² + bx + c = 0 بخطوات واضحة.",kw:"معادلة تربيعية حل جذور رياضيات",
- fields:[F.n("a","معامل x² (a)"),F.n("b","معامل x (b)"),F.n("c","الحد الثابت (c)")],
- run:function(v){var a=need(num(v.a),"a"),b=need(num(v.b),"b"),c=need(num(v.c),"c");
-  if(a===0)throw "معامل x² ما ينفعش يكون صفر في معادلة تربيعية.";
-  var disc=b*b-4*a*c;
-  var steps=[["المعادلة",fmt(a)+"x² + "+fmt(b)+"x + "+fmt(c)+" = 0"],
-   ["المميز Δ = b² - 4ac","("+fmt(b)+")² - 4×("+fmt(a)+")×("+fmt(c)+") = "+fmt(disc)]];
-  if(disc<0)return big("لا توجد حلول حقيقية")+rows(steps)
-    +note("المميز سالب، فالجذور مركبة (فيها جزء تخيلي √"+fmt(-disc)+"i).");
-  var sq=Math.sqrt(disc),r1=(-b+sq)/(2*a),r2=(-b-sq)/(2*a);
-  steps.push(["√Δ",fmt(sq,4)]);
-  steps.push(["x = (-b ± √Δ) ÷ 2a","("+fmt(-b)+" ± "+fmt(sq,4)+") ÷ "+fmt(2*a)]);
-  return big(disc===0?"حل وحيد: x = "+fmt(r1,4):"x₁ = "+fmt(r1,4)+" ، x₂ = "+fmt(r2,4))
-   +rows(steps);}},
-{id:"baseconv",cat:"advanced",title:"تحويل أنظمة العد",desc:"حوّل بين العشري والثنائي والثماني والست عشري.",kw:"ثنائي ست عشري binary hex تحويل ارقام",
- fields:[F.t("value","الرقم","255"),F.s("from","من نظام",[["10","عشري"],["2","ثنائي"],["8","ثماني"],["16","ست عشري"]])],
- run:function(v){var raw=(v.value||"").trim();
-  if(!raw)throw "دخّل الرقم الأول.";
-  var base=parseInt(v.from,10);
-  var digits="0123456789abcdef".slice(0,base);
-  var body=raw.replace(/^-/,"").toLowerCase();
-  if(!body||body.split("").some(function(ch){return digits.indexOf(ch)<0;}))
-    throw "الرقم مش صحيح في النظام المختار — راجع الأرقام المسموحة فيه.";
-  var neg=raw.charAt(0)==="-",n=0n,B=BigInt(base);
-  body.split("").forEach(function(ch){n=n*B+BigInt(digits.indexOf(ch));});
-  if(neg)n=-n;
-  var dec=n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");
-  return big("العشري: "+dec)+rows([
-   ["ثنائي",n.toString(2)],["ثماني",n.toString(8)],["ست عشري",n.toString(16).toUpperCase()]])
-   +note("الحساب بدقة كاملة مهما كبر الرقم (من غير فقد دقة فوق 2^53).");}},
+
+
+
+
+
+
+
+
 {id:"extract",cat:"text",hot:1,title:"استخراج إيميلات وأرقام وروابط من نص",desc:"الصق أي نص طويل واستخرج منه الإيميلات وأرقام الموبايل والروابط من غير تكرار.",kw:"استخراج ايميلات ارقام موبايل روابط نص بيانات",
  fields:[F.ta("text","النص","الصق النص هنا…")],
  run:function(v){var t=v.text||"";if(!t.trim())throw "الصق النص الأول.";
@@ -670,56 +511,9 @@ registerTools(
     return keys.map(function(k){return o[k]===undefined?"":String(o[k]);}).join(",");})).join("\n");
   return big(fmt(parsed.length)+" سجل")
     +'<div class="out-text" dir="ltr" style="text-align:left">'+esc(csv)+"</div>";}},
-{id:"paint",cat:"advanced",title:"حاسبة كمية الدهان للحوائط",desc:"احسب لترات الدهان وعدد العبوات اللازمة لأي غرفة قبل ما تشتري.",kw:"دهان بوية حوائط كمية لتر غرفة تشطيب",
- fields:[F.n("length","طول الغرفة (متر)"),F.n("width","عرض الغرفة (متر)"),Object.assign(F.n("height","ارتفاع السقف (متر)","","3"),{adv:1}),
-  Object.assign(F.n("coats","عدد الأوجه","","2"),{adv:1}),Object.assign(F.n("coverage","تغطية اللتر الواحد (م²)","","10"),{adv:1})],
- run:function(v){var l=pos(num(v.length),"الطول"),w=pos(num(v.width),"العرض"),h=num(v.height);if(h===null)h=3;
-  var coats=num(v.coats);if(coats===null)coats=2;var cov=num(v.coverage);if(cov===null)cov=10;
-  if(l<=0||w<=0||h<=0||coats<=0||cov<=0)throw "الأبعاد وعدد الأوجه والتغطية لازم يكونوا أكبر من صفر.";
-  var walls=2*(l+w)*h,liters=walls*coats/cov;
-  return big("محتاج حوالي "+fmt(liters,1)+" لتر دهان")+rows([
-   ["مساحة الحوائط",fmt(walls,1)+" م²"],
-   ["عبوات 9 لتر",fmt(Math.ceil(liters/9))+" عبوة"],
-   ["عبوات 3 لتر",fmt(Math.ceil(liters/3))+" عبوة"]])
-   +note("من غير خصم الشبابيك والأبواب، ففيه هامش أمان بسيط. راجع تغطية المنتج على العبوة.");}},
-{id:"tiles",cat:"advanced",title:"حاسبة السيراميك والبلاط",desc:"احسب عدد البلاطات والكراتين اللازمة لأي أرضية أو حمام مع نسبة هالك.",kw:"سيراميك بلاط كراتين ارضية حمام تشطيب",
- fields:[F.n("area","المساحة (م²)"),F.n("tw","عرض البلاطة (سم)"),F.n("th","طول البلاطة (سم)"),
-  Object.assign(F.n("waste","نسبة هالك %","","10"),{adv:1}),Object.assign(F.n("perbox","عدد البلاطات في الكرتونة (اختياري)"),{adv:1})],
- run:function(v){var a=pos(num(v.area),"المساحة"),tw=need(num(v.tw),"عرض البلاطة"),th=need(num(v.th),"طول البلاطة");
-  if(tw<=0||th<=0)throw "مقاس البلاطة لازم يكون أكبر من صفر.";
-  if(a<=0)throw "المساحة لازم تكون أكبر من صفر.";
-   var tileArea=tw*th/10000,waste=num(v.waste);if(waste===null)waste=10;
-   if(waste<0||waste>100)throw "نسبة الهالك لازم تكون بين 0 و100%.";
-  var count=Math.ceil(a*(1+waste/100)/tileArea);
-  var r=[["مساحة البلاطة الواحدة",fmt(tileArea,3)+" م²"]];
-  var per=num(v.perbox);
-  if(per!==null&&per<=0)throw "عدد البلاطات في الكرتونة لازم يكون أكبر من صفر، أو سيبه فاضي.";
-  if(per&&per>0)r.push(["عدد الكراتين",fmt(Math.ceil(count/per))+" كرتونة"]);
-  return big("محتاج "+fmt(count)+" بلاطة")+rows(r)
-   +note("شامل نسبة الهالك للقص والكسر. اشتري كرتونة زيادة من نفس التشغيلة احتياطي.");}},
-{id:"invoice",cat:"business",title:"مولد فاتورة بسيطة",desc:"اعمل فاتورة مرتبة ببنود وضريبة وخصم، جاهزة للنسخ والطباعة والإرسال.",kw:"فاتورة invoice بنود ضريبة خصم تجارة",
- fields:[F.t("seller","اسم المحل / الشركة",""),F.t("client","اسم العميل",""),
-  F.ta("items","البنود: كل سطر «الصنف ثم الكمية ثم السعر»","خدمة تصميم 1 1500\nطباعة 100 5"),
-  Object.assign(F.n("tax","ضريبة %","","0"),{adv:1}),Object.assign(F.n("discount","خصم %","","0"),{adv:1})],
- run:function(v){var lines=(v.items||"").split("\n").map(function(s){return s.trim();}).filter(Boolean);
-  if(!lines.length)throw "دخّل بند واحد على الأقل.";
-  var subtotal=0,rowsHtml=[];
-  lines.forEach(function(l,i){var p=l.split(/\s+/);
-    if(p.length<3)throw "السطر رقم "+(i+1)+" مش مظبوط: الصنف ثم الكمية ثم السعر.";
-    var price=num(p[p.length-1]),qty=num(p[p.length-2]),name=p.slice(0,-2).join(" ");
-    if(price===null||qty===null)throw "الكمية والسعر في السطر رقم "+(i+1)+" لازم يكونوا أرقام.";
-    subtotal+=qty*price;
-    rowsHtml.push([esc(name)+" × "+fmt(qty),fmt(qty*price)+" جنيه"]);});
-  var disc=subtotal*(num(v.discount)||0)/100;
-  var tax=(subtotal-disc)*(num(v.tax)||0)/100;
-  var total=subtotal-disc+tax;
-  var head=(v.seller?"<b>"+esc(v.seller)+"</b><br>":"")+(v.client?"العميل: "+esc(v.client)+"<br>":"")
-    +"التاريخ: "+new Date().toLocaleDateString("ar-EG-u-nu-latn");
-  rowsHtml.push(["المجموع قبل الضريبة والخصم",fmt(subtotal)+" جنيه"]);
-  if(disc)rowsHtml.push(["الخصم","-"+fmt(disc)+" جنيه"]);
-  if(tax)rowsHtml.push(["الضريبة",fmt(tax)+" جنيه"]);
-  return '<div class="note" style="margin:0 0 10px">'+head+"</div>"
-    +big("الإجمالي المستحق: "+fmt(total)+" جنيه")+rows(rowsHtml)+printBtn();}}
+
+
+
 );
 function tafqeet(n){
   if(n===0)return "صفر";
@@ -753,11 +547,7 @@ function tafqeet(n){
 /* ===== Smart Tools Hub expansion: run-only tools ===== */
 registerTools(
 /* --- money (halal) --- */
-{id:"vat",cat:"money",fresh:1,title:"حاسبة ضريبة القيمة المضافة",desc:"أضف الضريبة على أي سعر أو استخرجها من سعر شامل، بأي نسبة تدخلها.",kw:"ضريبة قيمة مضافة vat فاتورة سعر شامل",
- fields:[F.n("amount","المبلغ (جنيه)"),F.n("rate","نسبة الضريبة %","","14"),F.s("mode","الحساب",[["add","المبلغ قبل الضريبة، أضفها"],["extract","المبلغ شامل الضريبة، استخرجها"]])],
- run:function(v){var a=pos(num(v.amount),"المبلغ"),r=pos(num(v.rate),"النسبة");if(r>100)throw "نسبة الضريبة ما ينفعش تعدي 100%.";
-  if(v.mode==="add"){var tax=a*r/100;return big("الإجمالي شامل الضريبة: "+fmt(a+tax)+" جنيه")+rows([["قبل الضريبة",fmt(a)+" جنيه"],["قيمة الضريبة",fmt(tax)+" جنيه"]]);}
-  var net=a/(1+r/100);return big("قبل الضريبة: "+fmt(net)+" جنيه")+rows([["قيمة الضريبة داخل السعر",fmt(a-net)+" جنيه"],["شامل الضريبة",fmt(a)+" جنيه"]]);}},
+
 {id:"goldcalc",cat:"money",fresh:1,hot:1,title:"حاسبة سعر الذهب والمصنعية",desc:"احسب سعر قطعة ذهب بأي عيار من سعر جرام عيار 21، مع المصنعية والدمغة.",kw:"ذهب عيار 21 18 24 مصنعية سعر جرام شبكة",
  fields:[F.n("grams","الوزن (جرام)"),F.s("karat","العيار",[["21","عيار 21"],["18","عيار 18"],["24","عيار 24"],["22","عيار 22"]]),
   F.n("price21","سعر جرام عيار 21 اليوم (جنيه)"),F.n("making","مصنعية ودمغة للجرام (جنيه)","","0")],
@@ -765,52 +555,12 @@ registerTools(
   var gram=p*k/21,gold=g*gram,total=gold+g*mk;
   return big("إجمالي السعر: "+fmt(total)+" جنيه")+rows([["سعر جرام عيار "+k,fmt(gram)+" جنيه"],["قيمة الذهب بدون مصنعية",fmt(gold)+" جنيه"],["إجمالي المصنعية والدمغة",fmt(g*mk)+" جنيه"]])
    +note("سعر الجرام من إدخالك، فخده من مصدر موثوق في نفس اليوم.");}},
-{id:"inflation",cat:"money",fresh:1,title:"حاسبة التضخم والقوة الشرائية",desc:"اعرف فلوسك هتشتري إيه بعد سنين لو التضخم استمر بنسبة معينة، والعكس.",kw:"تضخم قوة شرائية قيمة فلوس غلاء",
- fields:[F.n("amount","المبلغ (جنيه)"),F.n("rate","معدل التضخم السنوي %"),F.n("years","عدد السنين")],
- run:function(v){var a=pos(num(v.amount),"المبلغ"),r=pos(num(v.rate),"التضخم"),y=need(num(v.years),"السنين");
-   if(a<=0)throw "المبلغ لازم يكون أكبر من صفر.";
-   if(y<0)throw "عدد السنين ما ينفعش يكون سالب.";
-  var future=a*Math.pow(1+r/100,y),power=a/Math.pow(1+r/100,y);
-  return big("بعد "+fmt(y)+" سنة هتحتاج "+fmt(future)+" جنيه عشان تشتري اللي بـ"+fmt(a)+" النهارده")
-   +rows([["القوة الشرائية الحقيقية لمبلغك وقتها (بقيمة النهارده)",fmt(power)+" جنيه"],["نسبة فقدان القيمة",fmt((1-power/a)*100,1)+"%"]])
-   +note("تقدير بافتراض معدل تضخم ثابت، وهو افتراض تبسيطي.");}},
-{id:"endservice",cat:"money",fresh:1,title:"حاسبة مكافأة نهاية الخدمة",desc:"تقدير مكافأتك من آخر أجر وسنين الخدمة، بمعامل شهور تحدده حسب عقدك وقانون بلدك.",kw:"نهاية خدمة مكافأة تقاعد استقالة سنين خدمة",
- fields:[F.n("salary","آخر أجر شهري شامل (جنيه)"),F.n("years","سنين الخدمة"),F.n("monthsPerYear","شهور مكافأة عن كل سنة (حسب عقدك)","","1"),F.n("extraMonths","شهور إضافية من العقد (اختياري)","","0")],
- run:function(v){var s=pos(num(v.salary),"الأجر"),y=pos(num(v.years),"السنين"),m=num(v.monthsPerYear)||1,ex=num(v.extraMonths)||0;
-  var total=s*(y*m+ex);
-  return big("مكافأة نهاية الخدمة التقديرية: "+fmt(total)+" جنيه")+rows([["إجمالي شهور المكافأة",fmt(y*m+ex,1)+" شهر"],["أجر السنة",fmt(s*12)+" جنيه"]])
-   +note("تقدير حسابي بالمعامل اللي دخلته، مش فتوى قانونية. الاستحقاق الفعلي بيختلف حسب القانون وسبب انتهاء الخدمة والعقد.");}},
-{id:"shipping",cat:"money",fresh:1,title:"حاسبة تكلفة الشحن",desc:"احسب شحن أي طرد بالوزن الفعلي والحجمي وسعر الكيلو اللي تدخله من شركة الشحن.",kw:"شحن طرد وزن حجمي كيلو توصيل",
- fields:[F.n("weight","الوزن الفعلي (كجم)"),F.n("l","الطول (سم)"),F.n("w","العرض (سم)"),F.n("h","الارتفاع (سم)"),
-  F.n("perkg","سعر الكيلو عند شركة الشحن (جنيه)"),Object.assign(F.n("base","رسوم ثابتة / حد أدنى (جنيه)","","0"),{adv:1})],
- run:function(v){var wt=pos(num(v.weight),"الوزن");
-  if(wt<=0)throw "الوزن لازم يكون أكبر من صفر.";
-  var dl=num(v.l),dw=num(v.w),dh=num(v.h);
-  if((dl!==null&&dl<0)||(dw!==null&&dw<0)||(dh!==null&&dh<0))throw "أبعاد الطرد ما ينفعش تكون سالبة.";
-  var vol=(dl||0)*(dw||0)*(dh||0)/5000;
-  var chargeable=Math.max(wt,vol),per=need(num(v.perkg),"سعر الكيلو"),base=num(v.base);if(base===null)base=0;
-  if(per<0||base<0)throw "سعر الكيلو والرسوم ما ينفعوش يكونوا سالبين.";
-  var cost=Math.max(base,chargeable*per);
-  return big("تكلفة الشحن التقديرية: "+fmt(cost)+" جنيه")+rows([["الوزن الحجمي",fmt(vol,2)+" كجم"],["الوزن المحاسَب عليه",fmt(chargeable,2)+" كجم"]])
-   +note("الوزن الحجمي = الطول×العرض×الارتفاع÷5000، وشركات الشحن بتحاسب على الأكبر بينه وبين الفعلي غالباً.");}},
-{id:"fuelcost",cat:"money",fresh:1,title:"حاسبة تكلفة المشوار والبنزين",desc:"احسب تكلفة أي مشوار بالعربية من المسافة واستهلاك البنزين وسعر اللتر، وقسّمها على الركاب.",kw:"بنزين مشوار سفر عربية تكلفة لتر استهلاك وقود طريق",
- fields:[F.n("km","المسافة (كيلومتر)"),F.n("per100","استهلاك العربية (لتر لكل 100 كم)","","8"),F.n("price","سعر لتر البنزين (جنيه)"),Object.assign(F.n("people","عدد الركاب للمشاركة (اختياري)","","1"),{adv:1}),F.s("roundtrip","المشوار",[["one","ذهاب فقط"],["round","ذهاب وعودة"]])],
- run:function(v){var km=pos(num(v.km),"المسافة"),per=need(num(v.per100),"الاستهلاك"),p=need(num(v.price),"سعر اللتر"),people=Math.max(1,num(v.people)||1);
-  if(per<=0)throw "استهلاك البنزين لازم يكون أكبر من صفر.";
-  var dist=v.roundtrip==="round"?km*2:km;
-  var liters=dist*per/100,cost=liters*p;
-  return big("تكلفة المشوار: "+fmt(cost)+" جنيه")+rows([["المسافة المحسوبة",fmt(dist)+" كم"],["البنزين المطلوب",fmt(liters,1)+" لتر"],
-   ["تكلفة الكيلومتر",fmt(cost/dist,2)+" جنيه"],["نصيب كل راكب ("+fmt(people)+")",fmt(cost/people)+" جنيه"]])
-   +note("الاستهلاك الفعلي بيختلف حسب الزحمة والتكييف وحالة العربية؛ دخّل متوسط استهلاك عربيتك.");}},
 
-{id:"productcost",cat:"money",fresh:1,title:"حاسبة تكلفة المنتج",desc:"اجمع خامات وتغليف وشحن وعمولات، واعرف تكلفة الوحدة وسعر بيع بهامشك.",kw:"تكلفة منتج خامات تغليف عمولة سعر بيع مشروع",
- fields:[F.n("materials","خامات الوحدة (جنيه)"),Object.assign(F.n("pack","تغليف الوحدة (جنيه)","","0"),{adv:1}),Object.assign(F.n("ship","شحن وتوصيل للوحدة (جنيه)","","0"),{adv:1}),
-  Object.assign(F.n("fees","عمولات ورسوم للوحدة (جنيه)","","0"),{adv:1}),F.n("margin","هامش ربح مستهدف % من سعر البيع","","30")],
- run:function(v){var cost=(num(v.materials)||0)+(num(v.pack)||0)+(num(v.ship)||0)+(num(v.fees)||0),m=num(v.margin)||0;
-  if(cost<=0)throw "دخّل تكلفة خامات الوحدة على الأقل عشان نحسب تكلفة المنتج.";
-  if(m<0||m>=100)throw "الهامش لازم يكون بين 0 وأقل من 100%.";
-  var price=m===0?cost:cost/(1-m/100);
-  return big("تكلفة الوحدة: "+fmt(cost)+" جنيه")+rows([["سعر بيع بهامش "+fmt(m)+"%",fmt(price)+" جنيه"],["ربح الوحدة",fmt(price-cost)+" جنيه"]]);}},
+
+
+
+
+
 
 /* --- text --- */
 
@@ -1135,101 +885,16 @@ registerTools(
    +"مع خالص التقدير،\n"+v.name;
   return big("خطاب التقديم جاهز")+'<div class="out-text">'+esc(letter)+"</div>"
    +note("راجعه وعدّل أي جملة عشان تبقى بصوتك قبل الإرسال.");}},
-{id:"letters",cat:"business",fresh:1,title:"منشئ الخطابات والإقرارات الرسمية",desc:"قوالب جاهزة: طلب إجازة، استقالة، شكوى، إقرار وتعهد، ببياناتك.",kw:"خطاب رسمي طلب اجازة استقالة شكوى اقرار تعهد نموذج",
- fields:[F.s("type","نوع المستند",[["leave","طلب إجازة"],["resign","استقالة"],["complaint","شكوى رسمية"],["pledge","إقرار وتعهد"]]),
-  F.t("name","اسمك بالكامل",""),F.t("to","موجه إلى (مدير/جهة)",""),F.ta("details","التفاصيل (السبب، المدة، الموضوع)",""),Object.assign(F.t("idnum","الرقم القومي (للإقرار، اختياري)",""),{adv:1})],
- run:function(v){if(!v.name)throw "دخّل اسمك على الأقل.";
-  var today=new Date().toLocaleDateString("ar-EG-u-nu-latn",{day:"numeric",month:"long",year:"numeric"});
-  var to=v.to||"السيد مدير الإدارة",details=(v.details||"").trim(),text="";
-  if(v.type==="leave")text="السيد/ "+to+"،\nتحية طيبة وبعد،\n\nأتقدم أنا "+v.name+" بطلب إجازة "+(details||"")+"، وأتعهد بإنهاء مهامي الحالية وتسليمها قبل بدء الإجازة.\n\nوتفضلوا بقبول فائق الاحترام.\n"+v.name+"\nالتاريخ: "+today;
-  else if(v.type==="resign")text="السيد/ "+to+"،\nتحية طيبة وبعد،\n\nأتقدم أنا "+v.name+" باستقالتي من عملي "+(details?"وذلك "+details:"")+"، مع استعدادي الكامل لتسليم مهامي خلال فترة الإشعار المتفق عليها.\n\nأشكركم على فترة العمل والدعم، وتفضلوا بقبول فائق الاحترام.\n"+v.name+"\nالتاريخ: "+today;
-  else if(v.type==="complaint")text="السادة/ "+to+"،\nتحية طيبة وبعد،\n\nأتقدم أنا "+v.name+" بهذه الشكوى بشأن: "+(details||"……")+"\n\nوأرجو التكرم بفحص الموضوع واتخاذ اللازم، وإفادتي بالنتيجة.\n\nوتفضلوا بقبول فائق الاحترام.\n"+v.name+"\nالتاريخ: "+today;
-  else text="إقرار وتعهد\n\nأقر أنا "+v.name+(v.idnum?"، الرقم القومي "+v.idnum:"")+"، بأنني "+(details||"……")+"، وأتعهد بالالتزام الكامل بما ورد في هذا الإقرار، وأتحمل المسؤولية عن أي إخلال به.\n\nالمقر بما فيه: "+v.name+"\nالتوقيع: …………………\nالتاريخ: "+today;
-  return big("المستند جاهز")+'<div class="out-text">'+esc(text)+"</div>"
-   +note("قالب استرشادي عام، راجعه قانونياً قبل استخدامه في أي التزام رسمي.");}},
-{id:"quote",cat:"business",fresh:1,title:"منشئ عرض سعر",desc:"اعمل عرض سعر احترافي ببنود وصلاحية وشروط دفع، جاهز للنسخ والإرسال.",kw:"عرض سعر quotation عميل مشروع خدمات",
- fields:[F.t("from","اسمك / شركتك",""),F.t("client","اسم العميل",""),
-  F.ta("items","البنود: كل سطر «البند ثم الكمية ثم السعر»","تصميم شعار 1 3000\nصفحات موقع 5 1000"),
-  Object.assign(F.n("valid","صلاحية العرض (يوم)","","14"),{adv:1}),Object.assign(F.t("terms","شروط الدفع","50% مقدم و50% عند التسليم"),{adv:1})],
- run:function(v){var lines=(v.items||"").split("\n").map(function(s){return s.trim();}).filter(Boolean);
-  if(!lines.length)throw "دخّل بند واحد على الأقل.";
-  var total=0,rowsHtml=[];
-  lines.forEach(function(l,i){var p=l.split(/\s+/);
-   if(p.length<3)throw "السطر رقم "+(i+1)+" مش مظبوط: البند ثم الكمية ثم السعر.";
-   var price=num(p[p.length-1]),qty=num(p[p.length-2]),name=p.slice(0,-2).join(" ");
-   if(price===null||qty===null)throw "الكمية والسعر في السطر "+(i+1)+" لازم يكونوا أرقام.";
-   total+=qty*price;rowsHtml.push([esc(name)+" × "+fmt(qty),fmt(qty*price)+" جنيه"]);});
-  var head="عرض سعر"+(v.from?" من "+esc(v.from):"")+(v.client?" إلى "+esc(v.client):"")
-   +"<br>التاريخ: "+new Date().toLocaleDateString("ar-EG-u-nu-latn")
-   +" — صالح لمدة "+fmt(num(v.valid)||14)+" يوم";
-  return '<div class="note" style="margin:0 0 10px">'+head+"</div>"
-   +big("الإجمالي: "+fmt(total)+" جنيه")+rows(rowsHtml)
-   +(v.terms?note("شروط الدفع: "+esc(v.terms)):"")+printBtn();}},
-{id:"freelancerate",cat:"business",fresh:1,title:"حاسبة سعر ساعة العمل الحر",desc:"احسب أقل سعر ساعة يغطي مصاريفك وهدف دخلك حسب ساعاتك القابلة للفوترة.",kw:"عمل حر فريلانسر سعر ساعة تسعير خدمات",
- fields:[F.n("monthlyGoal","هدف دخلك الشهري الصافي (جنيه)"),Object.assign(F.n("expenses","مصاريف شهرية للشغل (جنيه)","","0"),{adv:1}),
-  F.n("billable","ساعات قابلة للفوترة في الشهر","","80")],
- run:function(v){var goal=pos(num(v.monthlyGoal),"هدف الدخل"),exp=num(v.expenses);if(exp===null)exp=0;var hours=need(num(v.billable),"الساعات");
-   if(goal<=0)throw "هدف الدخل لازم يكون أكبر من صفر.";
-   if(exp<0)throw "المصاريف ما ينفعش تكون سالبة.";
-  if(hours<=0)throw "الساعات لازم تكون أكبر من صفر.";
-  var rate=(goal+exp)/hours;
-  return big("أقل سعر ساعة: "+fmt(rate)+" جنيه")+rows([["سعر يوم عمل 6 ساعات",fmt(rate*6)+" جنيه"],["مشروع 20 ساعة",fmt(rate*20)+" جنيه"]])
-   +note("الساعات القابلة للفوترة أقل من ساعات شغلك الكلية لأن فيها تسويق وإدارة ومراجعات.");}},
+
+
+
 /* --- health/time/units/advanced --- */
-{id:"pregnancy",cat:"health",fresh:1,hot:1,title:"حاسبة الحمل وموعد الولادة",desc:"احسبي أسبوع الحمل وموعد الولادة المتوقع من أول يوم لآخر دورة.",kw:"حمل ولادة اسبوع موعد متوقع حامل",
- fields:[F.d("lmp","أول يوم لآخر دورة شهرية")],
- run:function(v){if(!v.lmp)throw "اختاري تاريخ أول يوم لآخر دورة.";
-  var start=new Date(v.lmp+"T00:00:00"),now=new Date();now.setHours(0,0,0,0);
-  var days=Math.round((now-start)/864e5);
-  if(days<0)throw "التاريخ ما ينفعش يكون في المستقبل.";
-  if(days>320)throw "التاريخ بعيد قوي، راجعيه أو راجعي طبيبك.";
-  var due=new Date(start.getTime()+280*864e5);
-  var weeks=Math.floor(days/7),rem=days%7;
-  var trimester=weeks<14?"الأول":weeks<28?"الثاني":"الثالث";
-  return big("إنتِ في الأسبوع "+fmt(weeks+1)+" ("+fmt(weeks)+" أسبوع و"+fmt(rem)+" يوم)")
-   +rows([["الثلث الحالي",trimester],
-    ["موعد الولادة المتوقع",due.toLocaleDateString("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"})],
-    ["الأيام المتبقية تقريباً",fmt(Math.max(0,280-days))+" يوم"]])
-   +note("حساب تقريبي بقاعدة 280 يوم، والمتابعة والسونار مع الطبيب هما الأساس.");}},
-{id:"heartrate",cat:"health",fresh:1,title:"مناطق نبض القلب للتمرين",desc:"اعرف نبضك المستهدف لحرق الدهون واللياقة حسب سنك ونبض الراحة.",kw:"نبض قلب تمرين حرق دهون منطقة رياضة",
- fields:[F.n("age","السن"),Object.assign(F.n("rest","نبض الراحة (اختياري)","","70"),{adv:1})],
- run:function(v){var age=need(num(v.age),"السن"),rest=num(v.rest);if(rest===null)rest=70;
-  if(age<10||age>100)throw "دخّل سن صحيح.";
-  var max=220-age;
-  if(rest<30||rest>120||rest>=max)throw "نبض الراحة لازم يكون بين 30 و120 وأقل من أقصى نبض تقديري ("+fmt(max)+").";
-  var reserve=max-rest;
-  function zone(a,b){return fmt(Math.round(rest+reserve*a))+" – "+fmt(Math.round(rest+reserve*b))+" نبضة/دقيقة";}
-  return big("أقصى نبض تقديري: "+fmt(max)+" نبضة/دقيقة")+rows([
-   ["إحماء 50-60%",zone(.5,.6)],["حرق دهون 60-70%",zone(.6,.7)],
-   ["لياقة قلبية 70-80%",zone(.7,.8)],["أداء عالٍ 80-90%",zone(.8,.9)]])
-   +note("تقدير عام بمعادلة كارفونن، ولو عندك حالة قلبية استشر طبيبك قبل التمرين الشديد.");}},
 
-{id:"timezone",cat:"time",fresh:1,title:"محول فروق التوقيت بين المدن",desc:"اعرف الساعة دلوقتي في أهم المدن العربية والعالمية مقارنة بتوقيتك.",kw:"توقيت مدن فرق ساعة عالم القاهرة دبي",
- fields:[F.s("city","المدينة",[["Africa/Cairo","القاهرة"],["Asia/Riyadh","الرياض"],["Asia/Dubai","دبي"],["Asia/Kuwait","الكويت"],["Europe/London","لندن"],["Europe/Paris","باريس"],["America/New_York","نيويورك"],["Asia/Tokyo","طوكيو"]])],
- run:function(v){var now=new Date();
-  function timeIn(tz){return new Intl.DateTimeFormat("ar-EG-u-nu-latn",{timeZone:tz,hour:"2-digit",minute:"2-digit",weekday:"long",day:"numeric",month:"long"}).format(now);}
-  return big("الساعة في المدينة المختارة: "+timeIn(v.city))
-   +rows([["توقيت جهازك الحالي",timeIn(Intl.DateTimeFormat().resolvedOptions().timeZone)]])
-   +note("بيتحدث تلقائياً وانت فاتح الأداة، وبياخد التوقيت الصيفي في الاعتبار.");}},
 
-{id:"fractions",cat:"advanced",fresh:1,title:"حاسبة الكسور",desc:"اجمع واطرح واضرب واقسم كسرين، مع التبسيط والصورة العشرية.",kw:"كسور جمع طرح ضرب قسمة تبسيط رياضيات",
- fields:[F.n("a","بسط الأول"),F.n("b","مقام الأول"),F.s("op","العملية",[["+","جمع +"],["-","طرح −"],["*","ضرب ×"],["/","قسمة ÷"]]),
-  F.n("c","بسط الثاني"),F.n("d","مقام الثاني")],
- run:function(v){var a=need(num(v.a),"بسط الأول"),b=need(num(v.b),"مقام الأول"),c=need(num(v.c),"بسط الثاني"),d=need(num(v.d),"مقام الثاني");
-  if([a,b,c,d].some(function(x){return !Number.isInteger(x);}))throw "البسط والمقام لازم يكونوا أعداد صحيحة.";
-   if(b===0||d===0)throw "المقام ما ينفعش يكون صفر.";
-  var n,den;
-  if(v.op==="+"){n=a*d+c*b;den=b*d;}else if(v.op==="-"){n=a*d-c*b;den=b*d;}
-  else if(v.op==="*"){n=a*c;den=b*d;}
-  else{if(c===0)throw "ما ينفعش تقسم على كسر بسطه صفر.";n=a*d;den=b*c;}
-  if(den<0){n=-n;den=-den;}
-  var g=gcd(Math.abs(n),den)||1;
-  var whole=Math.trunc(n/den),rem=Math.abs(n%den);
-  var mixed=rem===0?fmt(n/den)
-    :(n<0?"-("+fmt(Math.abs(whole))+" و"+fmt(rem/g)+"/"+fmt(den/g)+")"
-         :fmt(whole)+" و"+fmt(rem/g)+"/"+fmt(den/g));
-  return big(fmt(a)+"/"+fmt(b)+" "+v.op+" "+fmt(c)+"/"+fmt(d)+" = "+fmt(n/g)+"/"+fmt(den/g))
-   +rows([["بالصورة العشرية",fmt(n/den,4)],["عدد كسري",mixed]]);}},
+
+
+
+
 );
 
 /* ===== custom (file/media) tools ===== */
@@ -1481,11 +1146,7 @@ registerTools(
   return "اكتب سيرة ذاتية احترافية بال"+v.lang+" من البيانات التالية، منظمة في أقسام واضحة: ملخص مهني، الخبرات، المهارات، التعليم. صياغة قوية بأفعال إنجاز، ومن غير اختراع أي معلومة مش موجودة في البيانات — لو قسم ناقص سيبه بره. "
    +(job?"ركّز الصياغة على وظيفة: "+job+".":"")
    +"\n\nالبيانات:\n"+aiNeed(v.data,"بياناتك وخبراتك");}},
-{id:"aiexplain",cat:"ai",fresh:1,title:"شارح مبسط بالذكاء الاصطناعي",desc:"أي موضوع صعب — علمي، تقني، اقتصادي — يتشرح لك ببساطة وبمثال من الحياة.",kw:"شرح مبسط تبسيط فهم موضوع صعب ذكاء اصطناعي",
- fields:[F.ta("topic","الموضوع اللي عايز تفهمه","مثال: إزاي بيشتغل الإنترنت؟ يعني إيه تضخم؟…"),
-  F.s("level","اشرح لمستوى",[["طفل صغير","طفل صغير"],["مبتدئ تمامًا","مبتدئ تمامًا"],["طالب مدرسة أو جامعة","طالب"],["شخص عايز العمق ببساطة","عايز العمق ببساطة"]])],
- custom:"ai",runLabel:"اشرح ببساطة",
- aiPrompt:function(v){return "اشرح الموضوع التالي بالعربية البسيطة لمستوى: "+v.level+". ابدأ بالفكرة الأساسية في سطر، وبعدين اشرح بمثال من الحياة اليومية، واختم بخلاصة في سطر واحد. تجنب المصطلحات الصعبة أو اشرحها فورًا لو لازم.\n\nالموضوع: "+aiNeed(v.topic,"الموضوع");}}
+
 );
 
 

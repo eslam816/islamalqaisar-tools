@@ -5,7 +5,7 @@
    - HTML: الشبكة أولًا ثم الكاش ثم صفحة الأوفلاين.
    - أصول بهاش /assets/ والأيقونات: الكاش أولًا (أسماؤها تتغير مع كل تحديث).
    - تحديث نظيف: نسخة جديدة تحذف كاشات النسخ القديمة وتتولى فورًا. */
-const VERSION = "v30-2026-12-31";
+const VERSION = "v31-2026-12-31";
 const STATIC_CACHE = "alqaisar-static-" + VERSION;
 const PAGES_CACHE = "alqaisar-pages-" + VERSION;
 const PRECACHE = [
