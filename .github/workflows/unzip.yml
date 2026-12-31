@@ -1,0 +1,19 @@
+name: unzip
+on:
+  push:
+    paths: ['publish-adsensefix22-2026-12-31.zip']
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o publish-adsensefix22-2026-12-31.zip
+          rm publish-adsensefix22-2026-12-31.zip .github/workflows/unzip.yml
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m "adsensefix22: live gold screen in main interface"
+          git push
