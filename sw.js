@@ -7,11 +7,11 @@
    - أصول بلا هاش (leaflet/ffmpeg/الصوت): كاش مع تحديث في الخلفية،
      عشان أي إصلاح فيها يوصل من غير انتظار نسخة SW جديدة.
    - تحديث نظيف: نسخة جديدة تحذف كاشات النسخ القديمة وتتولى فورًا.
-   fix25 v50: GA consent external, precache trimmed (no duplicate index, qibla voice runtime-cached).
+   fix26 v51: GA consent external, precache trimmed (no duplicate index, qibla voice runtime-cached).
    fix21: precache يشمل CSS/JS الأساسي (كان الأوفلاين بعد التثبيت فقط
    يفتح صفحة بلا تنسيق ولا وظائف)، حماية cache.put من ردود 206/الحصة،
    واستخدام navigation preload فعلياً بدل تفعيله بلا استعمال. */
-const VERSION = "v50-2026-12-31";
+const VERSION = "v51-2026-12-31";
 const STATIC_CACHE = "alqaisar-static-" + VERSION;
 const PAGES_CACHE = "alqaisar-pages-" + VERSION;
 const PRECACHE = [
