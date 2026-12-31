@@ -205,9 +205,16 @@ h2{color:#2fd3ae}.crumbs,footer{color:#9db8ae}.badge{background:#182a21;border-c
 <div class="gl-cell"><span>متوسط دولار البنوك (جنيه)</span><b id="glUsd">—</b></div>
 </div>
 <div class="gl-wide">كيلو ذهب عيار 24: <b id="glKilo">—</b> جنيه</div>
+<div class="gl-grid" id="glArab" style="display:none">
+<div class="gl-cell"><span>جرام 21 السعودية (ريال)</span><b id="glSAR">—</b></div>
+<div class="gl-cell"><span>جرام 21 الإمارات (درهم)</span><b id="glAED">—</b></div>
+<div class="gl-cell"><span>جرام 21 الكويت (دينار)</span><b id="glKWD">—</b></div>
+<div class="gl-cell"><span>جرام 21 الأردن (دينار)</span><b id="glJOD">—</b></div>
+</div>
+<p class="gl-time" id="glArabNote" style="display:none;margin-top:8px">تعذر جلب أسعار الدول العربية الآن — أسعار مصر أعلاه استرشادية كما هي.</p>
 <div class="gl-spread"><label>فرق البيع الاسترشادي % <input id="glSpread" type="number" step="0.05" min="0" max="5" value="0.75"></label>
 <button type="button" id="glRefresh">حدّث الآن</button></div>
-<p class="gl-note" id="glNote">الأسعار استرشادية محسوبة: جرام 24 = سعر الأونصة العالمي × سعر الدولار ÷ 31.1035، وبقية العيارات بنسبها، وسعر البيع = الشراء + الفرق أعلاه. سعر السوق المحلي الفعلي قد يختلف عن هذا الحساب، والمصنعية والدمغة تضاف عند الشراء من المحل. المصادر: <a href="https://gold-api.com" rel="noopener" target="_blank">Gold API</a> لسعر الأونصة، و<a href="https://www.exchangerate-api.com" rel="noopener" target="_blank">ExchangeRate-API</a> لسعر الدولار.</p>
+<p class="gl-note" id="glNote">الأسعار استرشادية محسوبة: جرام 24 = سعر الأونصة العالمي × سعر الدولار ÷ 31.1035، وبقية العيارات بنسبها، وسعر البيع = الشراء + الفرق أعلاه، وجرام 21 للدول العربية محسوب بنفس الطريقة بعملة كل دولة واسترشادي أيضاً. سعر السوق المحلي الفعلي قد يختلف عن هذا الحساب، والمصنعية والدمغة تضاف عند الشراء من المحل. المصادر: <a href="https://gold-api.com" rel="noopener" target="_blank">Gold API</a> لسعر الأونصة، و<a href="https://www.exchangerate-api.com" rel="noopener" target="_blank">ExchangeRate-API</a> لسعر الدولار.</p>
 </section>
 <section class="iq-standalone" aria-label="استخدام الأداة مباشرة">
 <div id="toolView">
@@ -292,6 +299,17 @@ function render(d,stale){
  set("glPound",fmt(g24*21/24*8)); set("glOunceEgp",fmt(d.xauUsd*d.usdEgp));
  set("glScreen",fmt(d.xauUsd,2)); set("glUsd",fmt(d.usdEgp,2));
  set("glKilo",fmt(g24*1000));
+ /* Fix28: Arab-country gram-21 on the standalone screen too (was SPA-only) */
+ fetch("https://open.er-api.com/v6/latest/USD").then(function(r){return r.json();}).then(function(fx){
+   if(!fx||!fx.rates)throw 0;
+   var box=document.getElementById("glArab");if(box)box.style.display="grid";
+   var note=document.getElementById("glArabNote");if(note)note.style.display="none";
+   [["SAR","glSAR",2],["AED","glAED",2],["KWD","glKWD",3],["JOD","glJOD",3]].forEach(function(c){
+     if(fx.rates[c[0]])set(c[1],fmt(d.xauUsd*fx.rates[c[0]]/31.1035*21/24,c[2]));
+   });
+ }).catch(function(){
+   var note=document.getElementById("glArabNote");if(note)note.style.display="block";
+ });
  var t=new Date(d.fetchedAt);
  set("glTime",(stale?"آخر سعر معروف — ":"آخر تحديث: ")+t.toLocaleString("ar-EG")+(stale?" (تعذر جلب سعر جديد الآن)":""));
  var f=document.querySelector('input[name="price21"]');

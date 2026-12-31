@@ -11,7 +11,7 @@
    fix21: precache يشمل CSS/JS الأساسي (كان الأوفلاين بعد التثبيت فقط
    يفتح صفحة بلا تنسيق ولا وظائف)، حماية cache.put من ردود 206/الحصة،
    واستخدام navigation preload فعلياً بدل تفعيله بلا استعمال. */
-const VERSION = "v52-2026-12-31"; /* fix27: 99->58 composite tabs + enhancements */
+const VERSION = "v53-2026-12-31"; /* fix28: Arab gold prices on standalone goldcalc */
 const STATIC_CACHE = "alqaisar-static-" + VERSION;
 const PAGES_CACHE = "alqaisar-pages-" + VERSION;
 const PRECACHE = [
